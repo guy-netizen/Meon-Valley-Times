@@ -48,14 +48,14 @@ function art(sec, id) {
   const s = hash(id), [a, b] = SKY[sec] || SKY.news, g = 'g' + s;
   return `<svg class="drawn" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="stroke:none"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${g})"/><path d="${hill(s, 120, 46)}" fill="#9e842f"/>${subject(sec, s)}<path d="${hill(s + 7, 140, 34)}" fill="#b0d236" stroke="#fff" stroke-width="3"/><path d="${hill(s + 13, 160, 26)}" fill="#35401a" stroke="#fff" stroke-width="3"/></svg>`;
 }
-const pic = (a, badge = '') => `<div class="ph">${art(a.sec, a.id)}${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy">` : ''}${badge}</div>`;
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.ph')) e.target.remove(); }, true);
+const pic = (a, badge = '') => `<div class="ph">${a.photo ? `<img src="${esc(a.photo)}" alt="" loading="lazy">` : ''}${badge}</div>`;
+document.addEventListener('error', e => { const ph = e.target.tagName === 'IMG' && e.target.closest('.ph'); if (!ph) return; const card = ph.closest('.card'); if (card) { card.classList.add('no-img'); (ph.closest('a') || ph).remove(); } else ph.closest('figure')?.remove() ?? ph.remove(); }, true);
 
 /* ---------- Story building blocks ---------- */
 const saveBtn = a => `<button class="save" data-save="${a.id}" aria-pressed="${saved.has(a.id)}" aria-label="Save story"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>`;
 const kicker = a => `<span class="kicker">${esc(secOf(a.sec).name)}<span class="v">${esc(a.village)}</span></span>`;
 const link = a => `#a-${a.id}`;
-const card = (a, opts = {}) => `<article class="card">${opts.noImg ? '' : `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a, a.video ? '<span class="badge">&#9654; Video</span>' : '')}</a>`}${kicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><time>${when(a)}</time>${saveBtn(a)}</div></article>`;
+const card = (a, opts = {}) => `<article class="card${a.photo && !opts.noImg ? '' : ' no-img'}">${opts.noImg || !a.photo ? '' : `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a, a.video ? '<span class="badge">&#9654; Video</span>' : '')}</a>`}${kicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><time>${when(a)}</time>${saveBtn(a)}</div></article>`;
 const listItem = a => `<li><a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a><div class="meta"><span>${esc(a.village)}</span><time>${when(a)}</time></div></li>`;
 const secHead = (title, href, extra = '') => `<div class="sec-head"><h2>${href ? `<a href="${href}">${title}</a>` : title}</h2>${extra}${href ? `<a class="more" href="${href}">More &rsaquo;</a>` : ''}</div>`;
 const sponsor = name => `<p class="sponsor-line">Supported by <b>${esc(name)}</b> <span class="tag-ad">Sample partner</span></p>`;
@@ -163,7 +163,7 @@ function articleView(id) {
     <h1>${esc(a.title)}</h1><p class="standfirst">${esc(a.excerpt)}</p>
     <div class="byline"><span class="av">MV</span><div><b>Meon Valley Times reporter</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
-    <figure>${pic(a)}<figcaption>Picture: Meon Valley Times. Drawn illustration shown where a photo is unavailable in the prototype.</figcaption></figure>
+    ${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
     <div class="prose"><p>${esc(a.excerpt)}</p><p>${esc(a.body[0])}</p>
       <div class="inline-partner"><span class="mono">MA</span><div><span class="tag-ad">Partner message</span><br><b>Meon Accountancy</b> supports independent local journalism in the Meon Valley.</div></div>
       <p>${esc(a.body[1])}</p><blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div>

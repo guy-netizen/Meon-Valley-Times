@@ -74,5 +74,17 @@ window.MVT = (() => {
     { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services' },
   ];
 
+  // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
+  const photos = {
+    police: ['bw-robbery-charge', 'bw-knife-arrest', 'bw-arrest-video', 'mobile-police', 'wickham-burglary'],
+    council: ['planning-rules', 'visa-sponsorship', 'council-cuts', 'amazon-spend'],
+    support: ['stalking-funding'],
+    drone: ['drone-calendar'],
+    smoke: ['soberton-fire'],
+    volunteers: ['woodland-scheme', 'droxford-wildlife'],
+    nostalgia: ['nostalgia-droxford-station', 'nostalgia-wickham-square'],
+  };
+  for (const [file, ids] of Object.entries(photos)) for (const id of ids) { const x = articles.find(a => a.id === id); if (x) x.photo = 'assets/img/photos/' + file + '.jpg'; }
+
   return { SITE, sections, villages, articles, events, partners };
 })();
