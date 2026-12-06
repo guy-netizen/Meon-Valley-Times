@@ -21,33 +21,6 @@ const shortWhen = a => { const d = parseD(a.date), diff = Math.round((TODAY - d)
 const sorted = list => [...list].sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time));
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-/* ---------- Drawn fallback pictures: the logo's three hills, one subject per section ---------- */
-const SKY = { crime: ['#2a3550', '#6c7c9c'], council: ['#dbe7f0', '#f7f3e4'], environment: ['#cfe3bd', '#f4f6e6'], education: ['#e1ebf6', '#fbf6e6'], business: ['#f3e2c6', '#fbf4e6'], sport: ['#d2eaf4', '#eef7df'], goodnews: ['#ffe3a6', '#fff6df'], nostalgia: ['#ecd9b0', '#f8efdc'], opinion: ['#e6e3da', '#f5f3ee'], news: ['#d9e6ee', '#f5f4e9'] };
-function hill(seed, base, amp, w = 320) {
-  let p = `M0 ${base}`, x = 0, r = seed;
-  const rnd = () => ((r = (r * 1103515245 + 12345) >>> 0) / 4294967296);
-  while (x < w) { const nx = x + 60 + rnd() * 70, cy = base - amp * (0.4 + rnd() * 0.8); p += ` Q${(x + nx) / 2} ${cy} ${Math.min(nx, w + 40)} ${base - amp * 0.15 * rnd()}`; x = nx; }
-  return p + ` V180 H0Z`;
-}
-function subject(sec, s) {
-  const x = 60 + (s % 160);
-  switch (sec) {
-    case 'crime': return `<circle cx="${x + 18}" cy="62" r="26" fill="#5aa0ff" opacity=".35"/><rect x="${x + 6}" y="56" width="24" height="12" rx="3" fill="#2d6ae0"/><rect x="${x - 20}" y="66" width="76" height="26" rx="6" fill="#f4f6fb"/><rect x="${x - 20}" y="78" width="76" height="6" fill="#2d6ae0"/><circle cx="${x - 4}" cy="94" r="7" fill="#1b1f2a"/><circle cx="${x + 40}" cy="94" r="7" fill="#1b1f2a"/>`;
-    case 'council': return `<path d="M${x - 40} 70 L${x + 10} 46 L${x + 60} 70Z" fill="#e9e3d2"/><rect x="${x - 36}" y="70" width="92" height="44" fill="#f3efe3"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${x - 30 + i * 18}" y="74" width="7" height="40" fill="#d8d0bb"/>`).join('')}`;
-    case 'environment': return [0, 1, 2, 3].map(i => `<path d="M${x - 30 + i * 30} 112 v-24" stroke="#5b4a2a" stroke-width="4"/><circle cx="${x - 30 + i * 30}" cy="${76 - (i % 2) * 8}" r="${16 + (i % 2) * 4}" fill="${i % 2 ? '#3f6a2c' : '#58893a'}"/>`).join('');
-    case 'education': return `<rect x="${x - 30}" y="66" width="90" height="46" fill="#c9603f"/><path d="M${x - 36} 68 L${x + 15} 44 L${x + 66} 68Z" fill="#7a3a28"/><rect x="${x + 8}" y="86" width="14" height="26" fill="#3a2418"/>${[0, 1].map(i => `<rect x="${x - 20 + i * 62}" y="76" width="14" height="12" fill="#f3efe3"/>`).join('')}`;
-    case 'business': return `<rect x="${x - 34}" y="62" width="96" height="52" fill="#f6f1e6"/><path d="M${x - 40} 62 h108 l-6 14 h-96z" fill="#2f4f24"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${x - 34 + i * 16}" y="62" width="8" height="14" fill="#b0d236"/>`).join('')}<rect x="${x - 24}" y="84" width="34" height="24" fill="#cfe0ea"/><rect x="${x + 22}" y="84" width="18" height="30" fill="#5e4d18"/>`;
-    case 'sport': return `${[0, 1, 2].map(i => `<rect x="${x + i * 9}" y="70" width="4" height="40" fill="#f3efe3"/>`).join('')}<rect x="${x - 2}" y="67" width="26" height="3" fill="#f3efe3"/><circle cx="${x + 64}" cy="96" r="7" fill="#b3261e"/>`;
-    case 'goodnews': return `<circle cx="${x + 20}" cy="74" r="26" fill="#ffcf4a"/>${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<path d="M${x + 20 + Math.cos(a) * 34} ${74 + Math.sin(a) * 34} L${x + 20 + Math.cos(a) * 44} ${74 + Math.sin(a) * 44}" stroke="#ffcf4a" stroke-width="4"/>`; }).join('')}`;
-    case 'nostalgia': return `<rect x="${x - 40}" y="78" width="70" height="26" rx="4" fill="#3b3326"/><rect x="${x + 30}" y="64" width="34" height="40" fill="#3b3326"/><rect x="${x - 26}" y="62" width="10" height="16" fill="#3b3326"/><circle cx="${x - 22}" cy="48" r="9" fill="#fff" opacity=".7"/><circle cx="${x - 10}" cy="36" r="12" fill="#fff" opacity=".55"/>${[0, 1, 2, 3].map(i => `<circle cx="${x - 28 + i * 24}" cy="106" r="7" fill="#1e1a12"/>`).join('')}`;
-    case 'opinion': return `<text x="${x}" y="110" font-family="Georgia,serif" font-size="110" font-weight="700" fill="#2f4f24" opacity=".85">&#8220;</text>`;
-    default: return `<rect x="${x}" y="66" width="44" height="48" fill="#ece6d4"/><rect x="${x + 44}" y="50" width="16" height="64" fill="#e0d8c2"/><path d="M${x + 44} 50 L${x + 52} 22 L${x + 60} 50Z" fill="#b9ae92"/><path d="M${x - 4} 66 L${x + 22} 46 L${x + 48} 66Z" fill="#8f8467"/>`;
-  }
-}
-function art(sec, id) {
-  const s = hash(id), [a, b] = SKY[sec] || SKY.news, g = 'g' + s;
-  return `<svg class="drawn" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="stroke:none"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${g})"/><path d="${hill(s, 120, 46)}" fill="#9e842f"/>${subject(sec, s)}<path d="${hill(s + 7, 140, 34)}" fill="#b0d236" stroke="#fff" stroke-width="3"/><path d="${hill(s + 13, 160, 26)}" fill="#35401a" stroke="#fff" stroke-width="3"/></svg>`;
-}
 const pic = (a, badge = '') => `<div class="ph">${a.photo ? `<img src="${esc(a.photo)}" alt="" loading="lazy">` : ''}${badge}</div>`;
 document.addEventListener('error', e => { const ph = e.target.tagName === 'IMG' && e.target.closest('.ph'); if (!ph) return; const card = ph.closest('.card'); if (card) { card.classList.add('no-img'); (ph.closest('a') || ph).remove(); } else ph.closest('figure')?.remove() ?? ph.remove(); }, true);
 
@@ -57,7 +30,7 @@ const kicker = a => `<span class="kicker">${esc(secOf(a.sec).name)}<span class="
 const link = a => `#a-${a.id}`;
 const card = (a, opts = {}) => a.partner ? partnerCard(a, opts) : `<article class="card${a.photo && !opts.noImg ? '' : ' no-img'}">${opts.noImg || !a.photo ? '' : `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a, a.video ? '<span class="badge">&#9654; Video</span>' : '')}</a>`}${kicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><time>${when(a)}</time>${saveBtn(a)}</div></article>`;
 const partnerKicker = a => `<span class="kicker partner-k"><span class="tag-pc">Partner content</span><span class="v">with ${esc(a.partner)}</span></span>`;
-const partnerCard = (a, opts = {}) => `<article class="card partner-card"><a href="${link(a)}" tabindex="-1" aria-hidden="true"><div class="ph">${art(a.sec, a.id)}</div></a>${partnerKicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><span>Paid for by ${esc(a.partner)}</span></div></article>`;
+const partnerCard = (a, opts = {}) => `<article class="card partner-card${a.photo ? '' : ' no-img'}">${a.photo ? `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a)}</a>` : ''}${partnerKicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><span>Paid for by ${esc(a.partner)}</span></div></article>`;
 const listItem = a => `<li><a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a><div class="meta"><span>${esc(a.village)}</span><time>${when(a)}</time></div></li>`;
 const secHead = (title, href, extra = '') => `<div class="sec-head"><h2>${href ? `<a href="${href}">${title}</a>` : title}</h2>${extra}${href ? `<a class="more" href="${href}">More &rsaquo;</a>` : ''}</div>`;
 const sponsor = name => `<p class="sponsor-line">Supported by <b>${esc(name)}</b> <span class="tag-ad">Sample partner</span></p>`;
@@ -168,7 +141,7 @@ function articleView(id) {
     <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'In partnership with ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
     ${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
-    ${a.partner ? `<figure><div class="ph">${art(a.sec, a.id)}</div><figcaption>Illustration for the prototype.</figcaption></figure><div class="prose">${a.partnerBody.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
+    ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
     : `<div class="prose"><p>${esc(a.excerpt)}</p><p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p>
       <aside class="inline-partner" aria-label="Partner message"><span class="mono">MA</span><div><span class="tag-ad">Partner message</span><p><b>Meon Accountancy</b> supports independent local journalism in the Meon Valley. Self-assessment due on 31 January? Book a free 20-minute tax review at our Wickham office.</p><a class="btn-line sm" href="#support-local">Book a free review</a><small>Why am I seeing this? Local partners help keep this story free to read.</small></div></aside>
       <blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div>`}

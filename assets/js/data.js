@@ -92,6 +92,7 @@ window.MVT = (() => {
     smoke: ['soberton-fire'],
     volunteers: ['woodland-scheme', 'droxford-wildlife'],
     nostalgia: ['nostalgia-droxford-station', 'nostalgia-wickham-square'],
+    'chalk-stream': ['partner-chalk-stream'],
   };
   for (const [file, ids] of Object.entries(photos)) for (const id of ids) { const x = articles.find(a => a.id === id); if (x) x.photo = 'assets/img/photos/' + file + '.jpg'; }
 
