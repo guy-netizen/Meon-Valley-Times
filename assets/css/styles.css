@@ -104,7 +104,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .ex{color:var(--ink2);margin:8px 0 0;font-size:15.5px}
 .meta{font-size:12.5px;color:var(--muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ph{position:relative;overflow:hidden;background:var(--bg2);border-radius:2px;aspect-ratio:16/9}
-.ph svg.drawn{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .badge{position:absolute;left:10px;bottom:10px;background:rgba(10,14,10,.78);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:2px;display:flex;gap:6px;align-items:center}
 .save{margin-left:auto;background:none;border:0;padding:6px;min-width:36px;min-height:36px;color:var(--muted)}
@@ -201,7 +200,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .nost{background:light-dark(#f4efe1,#1e1b12);margin-top:44px}
 .nost .sec-head{border-top-color:var(--olive)}
 .nost .sec-head h2,.nost .kicker{color:var(--olive)}
-.nost .ph svg.drawn{filter:sepia(.75) saturate(.8)}
 
 /* partners */
 .partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

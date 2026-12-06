@@ -3,7 +3,7 @@
 A clickable, responsive redesign of [meonvalleytimes.co.uk](https://meonvalleytimes.co.uk) that also installs as a Progressive Web App.
 Static HTML, CSS and JavaScript with no build step, ready for Netlify.
 
-**Content:** headlines, dates and excerpts are taken from the live site (6 December 2026). Article bodies, events beyond the first three, partner businesses and adverts are sample content. The logo is the Meon Valley Times logo; where a story photo can't load (for example in the preview), a drawn valley illustration built from the logo's three hills stands in.
+**Content:** headlines, dates and excerpts are taken from the live site (6 December 2026). Article bodies, events beyond the first three, partner businesses and adverts are sample content. The logo is the Meon Valley Times logo. All pictures are photo-real AI images with people (`assets/img/photos/`); there are no drawn or vector illustrations. A story whose photo is missing simply shows no picture.
 
 ## Run it
 
