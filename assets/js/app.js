@@ -254,7 +254,9 @@ function render() {
   main.innerHTML = html;
   $('#live').hidden = h !== 'home';
   document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === h); if (k === h) el.setAttribute('aria-current', 'page'); });
-  document.querySelector('[data-nav][aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const cur = document.querySelector('[data-nav][aria-current]'), sl = $('#secLinks');
+  if (cur && sl.scrollWidth > sl.clientWidth) { const l = cur.offsetLeft - sl.offsetLeft; if (l < sl.scrollLeft || l + cur.offsetWidth > sl.scrollLeft + sl.clientWidth) sl.scrollLeft = l - 24; }
+  navFade();
   const t = h.startsWith('a-') ? byId(h.slice(2))?.title : null;
   document.title = t ? t + ' | Meon Valley Times' : 'Meon Valley Times';
   window.scrollTo(0, 0);
@@ -307,6 +309,9 @@ $('#nlForm').addEventListener('submit', e => { e.preventDefault(); $('#nlMsg').t
 
 /* sticky header state + reading progress */
 const secnav = $('#secnav');
+function navFade() { const sl = $('#secLinks'); sl.classList.toggle('fade-l', sl.scrollLeft > 4); sl.classList.toggle('fade-r', sl.scrollLeft + sl.clientWidth < sl.scrollWidth - 4); }
+$('#secLinks').addEventListener('scroll', navFade, { passive: true });
+new ResizeObserver(navFade).observe($('#secLinks'));
 const io = new IntersectionObserver(([en]) => secnav.classList.toggle('stuck', !en.isIntersecting), { rootMargin: '-1px 0px 0px 0px' });
 io.observe($('.tagline'));
 window.addEventListener('scroll', () => { const p = $('#prog'); if (!p) return; const h = document.documentElement; p.style.width = Math.min(100, h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, { passive: true });
