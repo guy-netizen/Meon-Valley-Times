@@ -54,7 +54,9 @@ All paid placements are labelled and never sit inside headlines or the first par
 7. **Display**: one leaderboard between bands, one side panel (MPU) per page.
 8. **Reader support**: monthly supporter band (replaces the GoFundMe banner).
 
-The `#advertise` page sets out sample packages and the advertising promises to readers.
+The `#advertise` page sets out sample packages, a four-step sign-up, the community rate for charities and the advertising promises to readers.
+
+Worked examples of each stream (all sample content): a labelled partner feature (`#a-partner-chalk-stream`, also in More top stories), the in-article partner message below the third paragraph, the Support Local directory (`#support-local`), a sample Valley Briefing email with its partner slot and Charity of the month (`#briefing`), and the weather sponsor card on Near me (shown on phones too).
 
 ## PWA
 

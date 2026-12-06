@@ -52,6 +52,12 @@ window.MVT = (() => {
     a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Sample feature: readers share photographs from family albums.'),
     a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Sample column: why spending a little locally goes a long way.'),
     a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'Sample story: the cradle of cricket gets an all-weather training space.'),
+    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'Sample partner content: the family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
+      'When the Hall family opened their kitchen beside the Meon in 1976, Sunday lunch was the only meal they served. Fifty years on it is still the busiest day of the week, and almost everything on the plate comes from within ten miles of the river.',
+      'The beef is from a farm above Exton, the vegetables from growers in Hambledon and the bread from a bakehouse in Swanmore. "If we can see it from the Downs, we will buy it," says head chef Sam Hall.',
+      'This winter the kitchen is marking its anniversary with a set Sunday menu and a donation from every table to the Meon Valley Foodbank.',
+      'This is sample partner content for the prototype. In the live product it would be written with the partner, labelled clearly and kept separate from the newsroom’s own reporting.',
+    ] }),
     a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
   ];
 
@@ -66,12 +72,15 @@ window.MVT = (() => {
 
   // All partners and adverts are sample placements for the prototype.
   const partners = [
-    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink' },
-    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring' },
-    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts' },
-    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home' },
-    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets' },
-    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services' },
+    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink', village: 'Droxford', hours: 'Wed to Sun, 12 to 10pm', offer: 'Free dessert with Sunday lunch for supporters', featured: true },
+    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring', village: 'Droxford', hours: 'Mon to Sat, 8am to 5.30pm', offer: 'Winter car check £25' },
+    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts', village: 'Wickham', hours: 'Tue to Sat, 9am to 5pm', offer: 'Order wreaths by 18 Dec', featured: true },
+    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home', village: "Bishop's Waltham", hours: 'Mon to Fri, 8am to 6pm', offer: 'Free home survey' },
+    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
+    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', village: 'Wickham', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
+    { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
+    { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
+    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', village: "Bishop's Waltham", hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
   ];
 
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
