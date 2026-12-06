@@ -1,0 +1,72 @@
+# Meon Valley Times: new look website and app (prototype)
+
+A clickable, responsive redesign of [meonvalleytimes.co.uk](https://meonvalleytimes.co.uk) that also installs as a Progressive Web App.
+Static HTML, CSS and JavaScript with no build step, ready for Netlify.
+
+**Content:** headlines, dates and excerpts are taken from the live site (6 December 2026). Article bodies, events beyond the first three, partner businesses and adverts are sample content. The logo is the Meon Valley Times logo; where a story photo can't load (for example in the preview), a drawn valley illustration built from the logo's three hills stands in.
+
+## Run it
+
+```
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+On Netlify: connect this repo, no build command, publish directory `.` (already set in `netlify.toml`).
+
+## Design approach
+
+| Borrowed pattern | From | How it's used here |
+|---|---|---|
+| Centred masthead, thin rules, serif headlines, generous white space | NYT | Logo centred, Source Serif 4 headlines, 1px rules instead of boxes |
+| Lead story with linked follow-ups | NYT | Lead story carries "related" bullets so a developing story reads as one package |
+| "Latest" timeline with timestamps and a Live strip | BBC News | Right rail on desktop, Live banner for developing stories |
+| Numbered "Most read" | BBC / NYT | Right rail, large lime numerals |
+| Bottom tab bar, saved stories, personalised "for you" | BBC News app | Home, Near me, What's On, Saved, Menu on phones |
+| Section fronts with a clear lead + list | Both | Every section and the homepage blocks |
+
+Brand: white ground, ink `#141827`, valley green `#2f4f24`, lime `#b0d236` (one accent), olive `#9e842f` for Nostalgia. Inter for UI, Source Serif 4 for reading.
+
+## Information architecture
+
+The current site splits navigation into News by Area, Nostalgia by area, a separate category bar and several footer category lists, so the same story can be reached five ways and some (Crime, Good News) are hidden in a second row.
+
+Proposed structure:
+
+- **Home**: live strip, top stories, latest, **News near you** (personalised by village), most read, section blocks, What's On, Nostalgia, Support local, newsletter, support us.
+- **Near you**: one village picker (all 21 villages) replaces the two village menus. It's remembered on the device and drives the homepage module, the app tab and (later) push alerts. Villages become tags, not menus.
+- **Sections** (topics, one level): News, Crime & Courts, Council & Planning, Environment, Schools, Business, Sport, Good News, Nostalgia, Opinion.
+- **What's On**: listings with filters (This weekend, Free, Family) and "Add your event".
+- **Support local**: the business directory, merged from "Local Businesses / Find a Service / Advertising Features".
+- **About**: About, Write for us, Submit a story, Contact, Advertise, Support us (moved out of the main bar into the menu, footer and utility bar).
+
+Each article has one section and one village, shown as a breadcrumb, with "Follow" buttons for both.
+
+## Commercial opportunities (UX first)
+
+All paid placements are labelled and never sit inside headlines or the first paragraphs. At most one advert is in view at a time.
+
+1. **Section sponsorship**: "Supported by" line beside a section title (Environment, Good News & Sport in the demo).
+2. **What's On presenter**: listings page and homepage carousel.
+3. **Newsletter partner**: The Valley Briefing.
+4. **Weather sponsor**: utility bar.
+5. **Support local directory**: paid listings with featured partners on the homepage.
+6. **Partner content**: one labelled message mid-article.
+7. **Display**: one leaderboard between bands, one side panel (MPU) per page.
+8. **Reader support**: monthly supporter band (replaces the GoFundMe banner).
+
+The `#advertise` page sets out sample packages and the advertising promises to readers.
+
+## PWA
+
+`manifest.webmanifest` (icons, shortcuts to Near me / What's On / Saved), `sw.js` (offline shell), an install banner on phones, safe-area padding for the tab bar.
+
+## Files
+
+```
+index.html                 page shell (header, footer, overlays)
+assets/css/styles.css      all styles, light and dark
+assets/js/data.js          prototype content
+assets/js/app.js           views, routing (#home, #s-crime, #a-<id>, #whats-on, #near-me, #saved, #advertise)
+assets/img/                logo, white logo, hills mark, app icons
+manifest.webmanifest, sw.js, netlify.toml
+```
