@@ -373,7 +373,9 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
 /* ---------- Commercial examples (sample partner content) ---------- */
 .tag-pc{display:inline-block;white-space:nowrap;flex:none;font-size:11px;font-weight:700;letter-spacing:.02em;color:#3d4b12;background:#eef6d3;border-radius:3px;padding:2px 7px}
-.partner-k{display:flex;align-items:center;gap:8px}
+.partner-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.partner-k .v{flex:1 1 auto;min-width:0}
+.partner-k .v::before{content:none}
 .partner-card{background:light-dark(#f7faee,#1a2016);border-radius:6px;padding:0 0 14px;outline:1px solid light-dark(#e2ecc4,#2f3a24)}
 .partner-card .ph{border-radius:6px 6px 0 0}
 .partner-card>:not(:first-child){padding-inline:14px}
