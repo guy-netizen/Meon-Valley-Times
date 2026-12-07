@@ -113,7 +113,7 @@ function home() {
     <section class="sec" id="local">
       ${secHead('Discover local', '#discover-local', '<p class="sponsor-line">Business supporters who help fund independent news in the valley</p>')}
       <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.cat)}</span></a>`).join('')}</div>
-      <div class="list-biz"><span><b>Run a local business?</b> Grow your local presence, or become a community partner.</span><a class="btn-dark" href="#work-with-us">Work with us</a></div>
+      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Add your business to our directory for free.</span><span class="list-biz-btns"><a class="btn-dark" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Other ways to work with us</a></span></div>
     </section>
   </div>`;
 }
@@ -179,10 +179,11 @@ function directoryView(cat = 'All') {
   const l = partners.filter(p => cat === 'All' || p.cat === cat);
   const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
   return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Business</p><h1>Discover local</h1><p>Independent businesses, charities and local guides across the valley. Every business supporter helps fund independent local news.</p></header>
+  <section class="add-cta top" aria-labelledby="addTopH"><div><h2 id="addTopH">Is your business missing?</h2><p>We&rsquo;re building a comprehensive guide to our local business community. Make sure you&rsquo;re part of it.</p><p class="add-small">No charge. No obligation. Open to all eligible local businesses.</p></div><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a></section>
   <div class="ev-filters" role="group" aria-label="Filter by category">${cats.map(c => `<button class="chip" data-dirf="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('')}</div>
-  <section class="add-cta" aria-labelledby="addCtaH"><div><h2 id="addCtaH">Do you run a local business?</h2><p>Help us build the most comprehensive guide to local businesses, services and experiences across the Meon Valley.</p><p>Whether you&rsquo;re an independent retailer, a sole trader, a home-based business or an established local employer, we&rsquo;d love to include you.</p><p><b>Adding your business to our directory is completely free.</b></p></div><a class="btn-lime" href="#add-business">Add your business for free</a></section>
   ${cat === 'All' ? `<section class="sec" style="margin-top:8px">${secHead('Community partners')}<div class="feat">${partners.filter(p => p.featured).map(p => `<article class="feat-card"><span class="tag-ad">Community partner</span><span class="mono">${mono(p.name)}</span><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><p class="offer">${esc(p.offer)}</p><span class="muted small">${esc(p.village)} &middot; ${esc(p.cat)}</span></article>`).join('')}</div></section>` : ''}
   <section class="sec">${secHead(cat === 'All' ? 'All listings' : esc(cat))}<div class="dir">${l.map(p => `<article class="dir-card${p.charity ? ' charity' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li>${esc(p.village)}</li><li>${esc(p.hours)}</li>${p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity &middot; free listing' : 'Business supporter'}</span></article>`).join('')}</div></section>
+  <section class="add-cta" aria-labelledby="addCtaH"><div><h2 id="addCtaH">Do you run a local business?</h2><p>Help us build the most comprehensive guide to local businesses, services and experiences across the Meon Valley.</p><p>Whether you&rsquo;re an independent retailer, a sole trader, a home-based business or an established local employer, we&rsquo;d love to include you.</p><p><b>Adding your business to our directory is completely free.</b></p></div><a class="btn-lime" href="#add-business" data-src="directory-bottom">Add your business for free</a></section>
   <section class="list-cta"><div><h2>Grow your local presence</h2><p>Be discovered by readers across 21 villages, with your logo, opening hours, offers and a map. Options from around &pound;100 a year, and registered charities list free.</p></div><a class="btn-lime" href="#work-with-us">Work with us</a></section></div>`;
 }
 
@@ -198,6 +199,25 @@ function briefingView() {
   <div class="mail-ev"><h3>This weekend, presented by Brew House</h3>${ev.map(e => `<p><b>${esc(e.title)}</b> &middot; ${esc(e.time)}, ${esc(e.where)}</p>`).join('')}</div>
   <div class="mail-charity"><span class="tag-ad">Charity of the month</span><p><b>Meon Valley Foodbank</b> needs tins, toiletries and volunteers before Christmas. Donation points in six villages.</p></div>
   <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a reader supporter</a> &middot; Unsubscribe</p></div></div></div>`;
+}
+
+/* Admin review screen: a visual mock-up only. No real data, login or actions yet (see BACKEND.md). */
+function adminView() {
+  const rows = [
+    ['MVT-261207-K4QZ', 'Sample Bakery', 'Food & drink', 'Wickham', '7 Dec 2026', 'Pending approval', 'homepage', 'Enhanced business profiles', 'Yes', ''],
+    ['MVT-261206-P2LA', 'Sample Garden Services', 'Gardens & outdoors', 'Droxford', '6 Dec 2026', 'Pending approval', 'directory-top', '', 'No', 'Possible duplicate of an existing listing'],
+    ['MVT-261205-T9WE', 'Sample Yoga Studio', 'Sport & fitness', "Bishop's Waltham", '5 Dec 2026', 'More information requested', 'work-with-us', 'Community partnerships', 'Yes', ''],
+  ];
+  return `<div class="wrap admin"><header class="page-head"><p class="crumb">Admin &rsaquo; Directory submissions</p><h1>Directory submissions</h1><p class="mock-note"><b>Mock-up only.</b> This shows how the review screen could work. It has no login, no real submissions and the buttons do nothing. Sample entries are invented for illustration.</p></header>
+  <div class="adm-filters"><label>Search<input placeholder="Business name or reference"></label><label>Status<select><option>Pending approval</option><option>More information requested</option><option>Approved</option><option>Rejected</option><option>All</option></select></label><label>Category<select><option>All categories</option>${BIZ_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></label><label>Village<select><option>All villages</option>${villages.map(v => `<option>${esc(v)}</option>`).join('')}</select></label><label>Submitted<select><option>Last 30 days</option><option>Last 7 days</option><option>All time</option></select></label><button class="btn-line sm" type="button">Export CSV</button></div>
+  <div class="adm-table" role="region" aria-label="Submissions" tabindex="0"><table><thead><tr><th>Reference</th><th>Business</th><th>Category</th><th>Village</th><th>Submitted</th><th>Status</th><th>Source</th><th>Commercial interest</th><th>Marketing consent</th><th></th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b>${r[9] ? `<br><span class="adm-dup">${r[9]}</span>` : ''}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4]}</td><td><span class="adm-st">${r[5]}</span></td><td>${r[6]}</td><td>${r[7] || '&ndash;'}</td><td>${r[8]}</td><td><button class="btn-line sm" type="button">Review</button></td></tr>`).join('')}
+  </tbody></table></div>
+  <section class="adm-detail"><h2>Reviewing: Sample Bakery <span class="adm-st">Pending approval</span></h2>
+    <div class="adm-cols"><div><h3>Public listing (editable)</h3><p><b>Category:</b> Food & drink &middot; <b>Village:</b> Wickham</p><p><b>Description:</b> Sample description text as submitted, editable before approval.</p><p><b>Contact:</b> phone and website as submitted</p><p><b>Address shown publicly:</b> No (home-based)</p></div>
+    <div class="adm-private"><h3>Private (never published)</h3><p><b>Submitted by:</b> sample name, owner</p><p><b>Verification email:</b> shown here only</p><p><b>Commercial interest:</b> Enhanced business profiles</p><p><b>Marketing consent:</b> Yes, with date and wording stored</p><label>Internal verification notes<textarea rows="3" placeholder="For example: checked Companies House and website"></textarea></label></div></div>
+    <p class="ab-btns"><button class="btn-dark" type="button">Approve and publish</button><button class="btn-line" type="button">Request more information</button><button class="btn-line" type="button">Reject</button></p>
+  </section></div>`;
 }
 
 /* Free business listing submission (Guy's brief, 7 Dec). Netlify Forms, front-end only. */
@@ -229,7 +249,7 @@ function addBusinessView() {
         <div>${f('linkedin', 'LinkedIn page URL', 'url', 'placeholder="https://linkedin.com/company/"')}</div>
       </div>
       <p class="form-err" id="ab-contact-err" role="alert"></p>
-      <label for="ab-logo">Business logo or photograph</label><p class="hint">JPG or PNG, up to 5MB.</p><input id="ab-logo" name="logo" type="file" accept="image/jpeg,image/png">
+      <label for="ab-logo">Business logo or photograph</label><p class="hint">JPG or PNG, up to 5MB.</p><input id="ab-logo" name="logo" type="file" accept="image/jpeg,image/png" aria-describedby="ab-logo-err"><p class="form-err" id="ab-logo-err" role="alert"></p>
     </fieldset>
 
     <fieldset><legend>Private verification information</legend><p class="fs-note private">This information is for verification and administration purposes only. It will not be published.</p>
@@ -243,8 +263,23 @@ function addBusinessView() {
       <label class="check"><input type="checkbox" name="interest" value="Enhanced business profiles"> Enhanced business profiles</label>
       <label class="check"><input type="checkbox" name="interest" value="Promoting their business locally"> Promoting my business locally</label>
       <label class="check"><input type="checkbox" name="interest" value="Community partnerships"> Community partnerships</label>
-      <label class="check"><input type="checkbox" name="interest" value="Supporting independent local journalism"> Supporting independent local journalism</label>
+      <label class="check"><input type="checkbox" name="interest" value="Supporting local projects and initiatives"> Supporting local projects and initiatives</label>
     </fieldset>
+
+    <fieldset><legend>Keeping in touch</legend>
+      <label class="check"><input type="checkbox" name="marketing-consent" value="yes" id="ab-consent"> <span id="ab-consent-text">I&rsquo;d like to receive occasional Meon Valley Times business updates and marketing emails. I can unsubscribe at any time.</span></label>
+      <p class="hint">Optional. Your free listing does not depend on this.</p>
+      <input type="hidden" name="consent-wording"><input type="hidden" name="consent-date">
+    </fieldset>
+
+    <fieldset><legend>Confirm and submit</legend>
+      <p class="fs-note private">Every listing is reviewed by our team before it is published. We may contact you if we need more information.</p>
+      <label class="check"><input type="checkbox" name="confirm-authorised" value="yes" required> I am authorised to submit information on behalf of this business. <span class="req">required</span></label>
+      <label class="check"><input type="checkbox" name="confirm-accurate" value="yes" required> The information provided for publication is accurate. <span class="req">required</span></label>
+      <label class="check"><input type="checkbox" name="confirm-terms" value="yes" required> I accept the <a href="https://meonvalleytimes.co.uk/terms-conditions/" target="_blank" rel="noopener">directory listing terms</a> and acknowledge the <a href="https://meonvalleytimes.co.uk/privacy-policy/" target="_blank" rel="noopener">privacy notice</a>. <span class="req">required</span></label>
+      <label class="check"><input type="checkbox" name="confirm-images" value="yes" required> I have permission to provide any photographs or logos submitted for publication. <span class="req">required</span></label>
+    </fieldset>
+    <input type="hidden" name="reference"><input type="hidden" name="source"><input type="hidden" name="status" value="Pending approval">
 
     <p class="form-err" id="ab-err" role="alert"></p>
     <button class="btn-dark" type="submit">Submit my free listing</button>
@@ -316,6 +351,12 @@ function workView() {
     ${P('Every business is different. You might be looking to:')}
     <ul class="wk-ticks"><li>Attract more local customers.</li><li>Increase footfall or generate enquiries.</li><li>Build awareness and strengthen your reputation.</li><li>Promote a new product, service or event.</li><li>Attract and recruit local talent.</li><li>Demonstrate your commitment to sustainability.</li><li>Support local causes and community initiatives.</li><li>Establish a stronger presence within the Meon Valley.</li></ul>
     ${P('Whatever your ambitions, we&rsquo;d like to understand what matters to you and explore how we can help.')}</div></section>
+
+  <section class="ab-sec wk-free"><div class="ab-text">
+    <h2>Start with a free business listing</h2>
+    <p>You don&rsquo;t need a marketing budget to be part of the Meon Valley Times business community. Add your business to our local directory and help more people discover what you do.</p>
+    <p class="ab-btns"><a class="btn-dark" href="#add-business" data-src="work-with-us">Claim your free business listing</a></p>
+  </div></section>
 
   <section class="ab-band" id="wk-options"><div class="wrap">
     <div class="ab-text ab-flush"><h2>Find the right opportunity for your business</h2>
@@ -540,6 +581,7 @@ function render() {
   else if (h === 'briefing') html = briefingView();
   else if (h === 'about') html = aboutView();
   else if (h === 'add-business') html = addBusinessView();
+  else if (h === 'admin-listings') html = adminView();
   else if (h.startsWith('s-')) html = sectionView(h.slice(2));
   else if (h.startsWith('a-')) html = articleView(h.slice(2));
   else html = home();
@@ -603,22 +645,35 @@ document.addEventListener('input', e => {
   const n = e.target.value.trim().split(/\s+/).filter(Boolean).length, c = $('#ab-desc-count');
   c.textContent = `${n} of 100 words`; c.classList.toggle('over', n > 100);
 });
+document.addEventListener('click', e => { const t = e.target.closest('[data-src]'); if (t) sessionStorage.setItem('mvtSrc', t.dataset.src); });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'bizForm') return;
   e.preventDefault();
-  const f = e.target, err = $('#ab-err'), cerr = $('#ab-contact-err');
-  err.textContent = cerr.textContent = '';
+  const f = e.target, err = $('#ab-err'), cerr = $('#ab-contact-err'), lerr = $('#ab-logo-err');
+  err.textContent = cerr.textContent = lerr.textContent = '';
   const words = f.description.value.trim().split(/\s+/).filter(Boolean).length;
   const contact = ['phone', 'business-email', 'website', 'facebook', 'instagram', 'linkedin'].some(n => f.elements[n].value.trim());
+  const file = f.logo.files[0];
+  const fileOk = !file || (['image/jpeg', 'image/png'].includes(file.type) && file.size <= 5 * 1024 * 1024);
   if (!contact) cerr.textContent = 'Please add at least one public contact method.';
-  if (words > 100) err.textContent = 'Please keep the business description to 100 words or fewer.';
-  if (!f.checkValidity() || !contact || words > 100) {
-    if (!f.checkValidity()) err.textContent = (err.textContent ? err.textContent + ' ' : '') + 'Please complete the required fields.';
-    (f.querySelector(':invalid') || (!contact && f.elements.phone) || f.description).focus(); f.reportValidity(); return;
+  if (!fileOk) lerr.textContent = 'Please choose a JPG or PNG image of 5MB or less.';
+  const msgs = [];
+  if (!f.checkValidity()) msgs.push('Please complete the required fields and confirmations.');
+  if (words > 100) msgs.push('Please keep the business description to 100 words or fewer.');
+  if (!contact) msgs.push('Add at least one public contact method.');
+  if (msgs.length || !fileOk) {
+    err.textContent = msgs.join(' ');
+    (f.querySelector(':invalid') || (!contact && f.elements.phone) || (!fileOk && f.logo) || f.description).focus(); return;
   }
+  const d = new Date(), ref = `MVT-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  f.reference.value = ref;
+  f.source.value = sessionStorage.getItem('mvtSrc') || 'direct';
+  f['consent-wording'].value = f['marketing-consent'].checked ? $('#ab-consent-text').textContent : '';
+  f['consent-date'].value = f['marketing-consent'].checked ? d.toISOString() : '';
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
   fetch('/', { method: 'POST', body: new FormData(f) })
-    .then(r => { if (!r.ok) throw 0; f.reset(); $('#ab-msg').textContent = 'Thank you. We&#8217;ll check your details and let you know when your listing is live.'.replace('&#8217;', '’'); $('#ab-msg').scrollIntoView({ block: 'center' }); })
-    .catch(() => { err.textContent = 'Sorry, that didn’t send. This is a prototype, so the form only works on the hosted site.'; });
+    .then(r => { if (!r.ok) throw 0; sessionStorage.removeItem('mvtSrc'); f.outerHTML = `<div class="biz-done" role="status" tabindex="-1" id="bizDone"><h2>Thank you, we&rsquo;ve received your listing</h2><p>Your reference is <b>${ref}</b>.</p><p>Our team reviews every listing before it is published. We may contact you if we need any further information.</p><p class="hint">Prototype note: the submission is stored in Netlify Forms. Confirmation and approval emails are not set up yet.</p><p><a class="btn-dark" href="#discover-local">Back to Discover local</a></p></div>`; $('#bizDone').focus(); })
+    .catch(() => { btn.disabled = false; err.textContent = 'Sorry, your listing could not be sent. Please try again, or email andrea.wilcox@meonvalleytimes.co.uk.'; });
 });
 document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); });
 document.addEventListener('submit', e => {

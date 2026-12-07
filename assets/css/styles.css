@@ -571,3 +571,29 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .form-err:empty{display:none}
 .biz-form .hp{position:absolute;left:-9999px}
 @media (max-width:700px){.add-cta{grid-template-columns:1fr;padding:28px 22px}.contact-grid{grid-template-columns:1fr}}
+
+.add-cta.top{margin:8px 0 24px}
+.add-small{font-size:15px!important;color:var(--lime)!important;font-weight:600}
+.biz-form label.check a{color:var(--green);text-decoration:underline}
+.biz-done{max-width:760px;font-size:18px;line-height:1.6;border-top:4px solid var(--lime);padding:24px 0 64px}
+.biz-done h2{font:700 28px/1.2 var(--serif);margin:0 0 12px}
+.list-biz-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.list-biz-more{font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+/* admin mock-up */
+.mock-note{background:#fff4d6;color:#5a4300;border-left:4px solid #d9a400;padding:12px 16px;border-radius:4px}
+.adm-filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:16px 0 20px}
+.adm-filters label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
+.adm-filters input,.adm-filters select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #8a8f80;border-radius:6px;background:var(--bg);color:var(--ink)}
+.adm-table{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+.adm-table table{border-collapse:collapse;width:100%;font-size:15px}
+.adm-table th,.adm-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+.adm-table th{background:light-dark(#f4f5ef,#1b2017);font-size:13px}
+.adm-st{display:inline-block;font-size:12px;font-weight:700;background:#eef6d3;color:#3d4b12;border-radius:3px;padding:2px 7px}
+.adm-dup{font-size:12px;font-weight:700;color:#8a2c0d}
+.adm-detail{margin:32px 0 64px;border-top:4px solid var(--lime);padding-top:16px}
+.adm-detail h2{font:700 24px/1.3 var(--serif);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adm-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.adm-private{background:light-dark(#f4f5ef,#1b2017);padding:16px 20px;border-radius:6px}
+.adm-private label{display:flex;flex-direction:column;font-weight:600;gap:6px}
+.adm-private textarea{font:inherit;padding:8px;border:1px solid #8a8f80;border-radius:6px}
+@media (max-width:800px){.adm-cols{grid-template-columns:1fr}}
