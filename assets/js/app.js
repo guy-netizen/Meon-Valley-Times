@@ -29,11 +29,11 @@ const saveBtn = a => `<button class="save" data-save="${a.id}" aria-pressed="${s
 const kicker = a => `<span class="kicker">${esc(secOf(a.sec).name)}<span class="v">${esc(a.village)}</span></span>`;
 const link = a => `#a-${a.id}`;
 const card = (a, opts = {}) => a.partner ? partnerCard(a, opts) : `<article class="card${a.photo && !opts.noImg ? '' : ' no-img'}">${opts.noImg || !a.photo ? '' : `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a, a.video ? '<span class="badge">&#9654; Video</span>' : '')}</a>`}${kicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><time>${when(a)}</time>${saveBtn(a)}</div></article>`;
-const partnerKicker = a => `<span class="kicker partner-k"><span class="tag-pc">Partner content</span><span class="v">with ${esc(a.partner)}</span></span>`;
+const partnerKicker = a => `<span class="kicker partner-k"><span class="tag-pc">Advertising feature</span><span class="v">for ${esc(a.partner)}</span></span>`;
 const partnerCard = (a, opts = {}) => `<article class="card partner-card${a.photo ? '' : ' no-img'}">${a.photo ? `<a href="${link(a)}" tabindex="-1" aria-hidden="true">${pic(a)}</a>` : ''}${partnerKicker(a)}<a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a>${opts.ex ? `<p class="ex">${esc(a.excerpt)}</p>` : ''}<div class="meta"><span>Paid for by ${esc(a.partner)}</span></div></article>`;
 const listItem = a => `<li><a href="${link(a)}"><h3 class="hl">${esc(a.title)}</h3></a><div class="meta"><span>${esc(a.village)}</span><time>${when(a)}</time></div></li>`;
 const secHead = (title, href, extra = '') => `<div class="sec-head"><h2>${href ? `<a href="${href}">${title}</a>` : title}</h2>${extra}${href ? `<a class="more" href="${href}">More &rsaquo;</a>` : ''}</div>`;
-const sponsor = name => `<p class="sponsor-line">Supported by <b>${esc(name)}</b> <span class="tag-ad">Sample partner</span></p>`;
+const sponsor = name => `<p class="sponsor-line">Supported by <b>${esc(name)}</b> <span class="tag-ad">Feature partner</span></p>`;
 const inSec = id => sorted(articles.filter(a => a.sec === id && !a.brief));
 
 const mpu = () => `<div class="mpu"><span class="ad-label">Advertisement</span><div class="mpu-in"><small>Sample advert</small><b>Square Flowers</b><span>Hand-tied Christmas wreaths, made in Wickham.</span><span class="btn-lime sm">Order for collection</span></div></div>`;
@@ -97,7 +97,7 @@ function home() {
       ${secHead('Opinion', '#s-opinion')}${inSec('opinion').map(a => card(a, { noImg: true, ex: true })).join('')}</div>
     </section>
     <section class="sec" id="whats-on-home">
-      ${secHead("What's On", '#whats-on', '<p class="sponsor-line">Presented by <b>Brew House</b> <span class="tag-ad">Sample partner</span></p><div class="car-ctl"><button data-car="-1" aria-label="Previous">&lsaquo;</button><button data-car="1" aria-label="Next">&rsaquo;</button></div>')}
+      ${secHead("What's On", '#whats-on', '<p class="sponsor-line">Presented by <b>Brew House</b> <span class="tag-ad">Feature partner</span></p><div class="car-ctl"><button data-car="-1" aria-label="Previous">&lsaquo;</button><button data-car="1" aria-label="Next">&rsaquo;</button></div>')}
       <div class="events" id="evCar" tabindex="0" aria-label="Upcoming events">${evSorted().map(e => eventCard(e)).join('')}</div>
     </section>
     <section class="sec grid-wrap">
@@ -111,9 +111,9 @@ function home() {
   </div></section>
   <div class="wrap">
     <section class="sec" id="local">
-      ${secHead('Support local', '#support-local', '<p class="sponsor-line">Businesses that help fund independent news in the valley</p>')}
-      <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#support-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.cat)}</span></a>`).join('')}</div>
-      <div class="list-biz"><span><b>Run a local business?</b> Get listed in the directory or sponsor a section readers love.</span><a class="btn-dark" href="#advertise">See packages</a></div>
+      ${secHead('Discover local', '#discover-local', '<p class="sponsor-line">Business supporters who help fund independent news in the valley</p>')}
+      <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.cat)}</span></a>`).join('')}</div>
+      <div class="list-biz"><span><b>Run a local business?</b> Grow your local presence, or become a community partner.</span><a class="btn-dark" href="#work-with-us">Work with us</a></div>
     </section>
   </div>`;
 }
@@ -137,13 +137,13 @@ function articleView(id) {
     <p class="crumb"><a href="#s-${s.id}">${esc(s.name)}</a> &rsaquo; <a href="#near-me" data-village-link="${esc(a.village)}">${esc(a.village)}</a></p>
     ${a.live ? '<span class="pill">Live updates</span>' : ''}
     ${a.partner ? '' : ''}<h1>${esc(a.title)}</h1><p class="standfirst">${esc(a.excerpt)}</p>
-    ${a.partner ? `<div class="pc-banner"><span class="tag-pc">Partner content</span><p><b>Written with ${esc(a.partner)}.</b> This feature was paid for by our partner and produced separately from the Meon Valley Times newsroom. <a href="#advertise">How partner content works</a></p></div>` : ''}
-    <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'In partnership with ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
+    ${a.partner ? `<div class="pc-banner"><span class="tag-pc">Advertising feature</span><p><b>Paid for by ${esc(a.partner)}.</b> This is advertising. It was written with the business and produced separately from the Meon Valley Times newsroom. <a href="#work-with-us">How we label paid content</a></p></div>` : ''}
+    <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'Advertising feature for ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
     ${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
     ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
     : `<div class="prose"><p>${esc(a.excerpt)}</p><p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p>
-      <aside class="inline-partner" aria-label="Partner message"><span class="mono">MA</span><div><span class="tag-ad">Partner message</span><p><b>Meon Accountancy</b> supports independent local journalism in the Meon Valley. Self-assessment due on 31 January? Book a free 20-minute tax review at our Wickham office.</p><a class="btn-line sm" href="#support-local">Book a free review</a><small>Why am I seeing this? Local partners help keep this story free to read.</small></div></aside>
+      <aside class="inline-partner" aria-label="Advertising"><span class="mono">MA</span><div><span class="tag-ad">Advertising</span><p><b>Meon Accountancy</b>, a community partner of the Meon Valley Times. Self-assessment due on 31 January? Book a free 20-minute tax review at our Wickham office.</p><a class="btn-line sm" href="#discover-local">Book a free review</a><small>Why am I seeing this? Paid advertising from local businesses helps keep this story free to read.</small></div></aside>
       <blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div>`}
     <div class="tagrow"><button class="chip" data-follow="${esc(a.village)}">+ Follow ${esc(a.village)}</button><button class="chip" data-follow="${esc(s.name)}">+ Follow ${esc(s.name)}</button></div>
     ${a.partner ? '' : `<div class="tips"><h3>Know more about this story?</h3><p class="muted" style="margin:0 0 12px">Send us information, photos or video in confidence.</p><a class="btn-dark" href="#newsletter">Contact the newsroom</a></div>`}
@@ -178,42 +178,48 @@ function directoryView(cat = 'All') {
   const cats = ['All', ...new Set(partners.map(p => p.cat))];
   const l = partners.filter(p => cat === 'All' || p.cat === cat);
   const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Business</p><h1>Support local</h1><p>Independent businesses and charities across the valley. Every paid listing helps fund local journalism.</p></header>
+  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Business</p><h1>Discover local</h1><p>Independent businesses, charities and local guides across the valley. Every business supporter helps fund independent local news.</p></header>
   <div class="ev-filters" role="group" aria-label="Filter by category">${cats.map(c => `<button class="chip" data-dirf="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('')}</div>
-  ${cat === 'All' ? `<section class="sec" style="margin-top:8px">${secHead('Featured partners')}<div class="feat">${partners.filter(p => p.featured).map(p => `<article class="feat-card"><span class="tag-ad">Featured partner</span><span class="mono">${mono(p.name)}</span><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><p class="offer">${esc(p.offer)}</p><span class="muted small">${esc(p.village)} &middot; ${esc(p.cat)}</span></article>`).join('')}</div></section>` : ''}
-  <section class="sec">${secHead(cat === 'All' ? 'All listings' : esc(cat))}<div class="dir">${l.map(p => `<article class="dir-card${p.charity ? ' charity' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li>${esc(p.village)}</li><li>${esc(p.hours)}</li>${p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity &middot; free listing' : 'Supports local news'}</span></article>`).join('')}</div></section>
-  <section class="list-cta"><div><h2>List your business from &pound;15 a month</h2><p>Add your logo, opening hours, offers and a map. Live within two working days, cancel any month. Registered charities list free.</p></div><a class="btn-lime" href="#advertise">Get listed</a></section></div>`;
+  ${cat === 'All' ? `<section class="sec" style="margin-top:8px">${secHead('Community partners')}<div class="feat">${partners.filter(p => p.featured).map(p => `<article class="feat-card"><span class="tag-ad">Community partner</span><span class="mono">${mono(p.name)}</span><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><p class="offer">${esc(p.offer)}</p><span class="muted small">${esc(p.village)} &middot; ${esc(p.cat)}</span></article>`).join('')}</div></section>` : ''}
+  <section class="sec">${secHead(cat === 'All' ? 'All listings' : esc(cat))}<div class="dir">${l.map(p => `<article class="dir-card${p.charity ? ' charity' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li>${esc(p.village)}</li><li>${esc(p.hours)}</li>${p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity &middot; free listing' : 'Business supporter'}</span></article>`).join('')}</div></section>
+  <section class="list-cta"><div><h2>List your business from &pound;15 a month</h2><p>Add your logo, opening hours, offers and a map. Live within two working days, cancel any month. Registered charities list free.</p></div><a class="btn-lime" href="#work-with-us">Get listed</a></section></div>`;
 }
 
 function briefingView() {
   const top = sorted(articles.filter(a => !a.brief && !a.partner)).slice(0, 4);
   const ev = evSorted().slice(0, 3);
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Newsletters</p><h1>The Valley Briefing</h1><p>A sample of the 7am email, with this week&rsquo;s partner slot.</p></header>
+  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Newsletters</p><h1>The Valley Briefing</h1><p>A sample of the 7am email, with this week&rsquo;s advertising slot.</p></header>
   <div class="mail"><div class="mail-head"><span><b>From</b> The Valley Briefing</span><span><b>Subject</b> Bishop&rsquo;s Waltham charge, panto week and your weekend</span></div>
   <div class="mail-body"><img src="assets/img/logo.png" alt="Meon Valley Times" class="mail-logo"><p class="mail-date">Sunday 6 December &middot; 7&deg;C, light rain</p><p>Good morning. Here&rsquo;s what&rsquo;s happening across the valley today.</p>
   ${top.slice(0, 2).map(a => `<div class="mail-story"><span class="kicker">${esc(secOf(a.sec).name)} &middot; ${esc(a.village)}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div>`).join('')}
-  <div class="mail-partner"><span class="tag-ad">This week&rsquo;s partner</span><div><span class="mono">MA</span><p><b>Meon Accountancy</b> &middot; Self-assessment due 31 January. Book a free 20-minute review in Wickham and file stress-free.</p></div><a class="btn-dark sm" href="#support-local">Book a review</a></div>
+  <div class="mail-partner"><span class="tag-ad">Advertising</span><div><span class="mono">MA</span><p><b>Meon Accountancy</b> &middot; Self-assessment due 31 January. Book a free 20-minute review in Wickham and file stress-free.</p></div><a class="btn-dark sm" href="#discover-local">Book a review</a></div>
   ${top.slice(2, 4).map(a => `<div class="mail-story"><span class="kicker">${esc(secOf(a.sec).name)} &middot; ${esc(a.village)}</span><h3>${esc(a.title)}</h3></div>`).join('')}
   <div class="mail-ev"><h3>This weekend, presented by Brew House</h3>${ev.map(e => `<p><b>${esc(e.title)}</b> &middot; ${esc(e.time)}, ${esc(e.where)}</p>`).join('')}</div>
   <div class="mail-charity"><span class="tag-ad">Charity of the month</span><p><b>Meon Valley Foodbank</b> needs tins, toiletries and volunteers before Christmas. Donation points in six villages.</p></div>
-  <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a supporter</a> &middot; Unsubscribe</p></div></div></div>`;
+  <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a reader supporter</a> &middot; Unsubscribe</p></div></div></div>`;
 }
 
-function advertiseView() {
-  const pk = [
-    ['Section sponsorship', 'Own a section readers return to, such as Good News, Sport or Nostalgia. Your name sits beside the section title on web, app and newsletter.', 'From £150 / month'],
-    ['Newsletter partner', 'One partner a week in the 7am Valley Briefing, with a short message and link.', 'From £95 / week'],
-    ["What's On presenter", 'Present the listings page and weekend round-up. Ideal for venues, pubs and attractions.', 'From £120 / month'],
-    ['Partner content', 'A clearly labelled feature written with you, promoted on the front page for a week.', 'From £250'],
-    ['Business directory', 'A listing in Support Local with your logo, opening hours, offers and map.', 'From £15 / month'],
-    ['Display advertising', 'One leaderboard and one side panel per page, never inside the story text.', 'From £9 CPM'],
+function workView() {
+  const routes = [
+    ['Become a community partner', 'Long-term relationships with established businesses that want to build their reputation, contribute to local life and support independent journalism.', 'Indicative annual value: £3,000–£6,000+', 'Community partners'],
+    ['Grow your local presence', 'Accessible opportunities for smaller businesses to be discovered, promote their services and connect with local customers, starting with a listing in Discover local.', 'Indicative annual value: £100–£600+', 'Business supporters'],
+    ['Make something happen', 'Support a specific community initiative, campaign, event or project that aligns with your organisation&rsquo;s ambitions and values.', 'Individually costed projects', 'Project partners'],
+    ['Support something useful', 'Become the recognised partner of a regular feature such as the weather, newsletter, What&rsquo;s On, local sport or heritage.', 'Recurring feature partnerships', 'Feature partners'],
+    ['Support independent local news', 'Voluntary monthly or annual contributions from readers who value having an independent voice for their community.', 'Illustrative contributions: £3, £5 or £10 a month', 'Reader supporters'],
   ];
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Business</p><h1>Advertise with the Meon Valley Times</h1><p>Reach the households of 21 villages, on a site readers trust.</p></header>
-  <section class="sec"><div class="grid3">${pk.map(([t, d, p]) => `<article class="pcard" style="display:block"><h3 class="hl" style="font-size:20px">${t}</h3><p class="ex">${d}</p><p style="margin:12px 0 0;font-weight:700;color:var(--green)">${p}</p></article>`).join('')}</div>
-  <div class="how"><h2>Get started in five minutes</h2><ol><li><b>Choose a package</b><span>From a &pound;15 listing to a section sponsorship.</span></li><li><b>Send your details</b><span>Logo, 40 words, a link, your village and category.</span></li><li><b>Pay by card or direct debit</b><span>Monthly, cancel any time.</span></li><li><b>Go live in two working days</b><span>With a simple monthly report on views and clicks.</span></li></ol></div>
-  <div class="community"><div><span class="tag-ad">Community rate</span><h3>Charities and community groups</h3><p>Free event listings and a free directory listing for registered charities, a monthly Charity of the month slot in the Valley Briefing, and 50% off sponsorship and partner features.</p></div><a class="btn-line" href="#support-local">See the directory</a></div>
-  <div class="tips"><h3>Our advertising promises to readers</h3><p class="muted" style="margin:0">Every paid placement is labelled. Adverts never sit inside a headline or interrupt the first paragraphs. At most one advert is in view at a time, and none of them autoplay. Prices above are sample figures for the prototype.</p></div>
-  <a class="btn-dark" href="#newsletter">Talk to our team</a></section></div>`;
+  const ads = [
+    ['Display advertising', 'One banner and one side panel per page, never inside the story text. Labelled &ldquo;Advertisement&rdquo;.'],
+    ['Advertising features', 'A feature written with your business, labelled &ldquo;Advertising feature&rdquo; and produced separately from the newsroom.'],
+    ['Newsletter advertising', 'One slot a week in the 7am Valley Briefing, labelled &ldquo;Advertising&rdquo;.'],
+  ];
+  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Work with us</p><h1>Work with the Meon Valley Times</h1><p>Business partnerships for organisations that want to be part of local life in the valley, and support the independent journalism that serves it.</p></header>
+  <section class="sec"><div class="grid3">${routes.map(([t, d, v, who], i) => `<article class="pcard" style="display:block"><span class="tag-ad" style="margin:0 0 10px">${who}</span><h3 class="hl" style="font-size:20px">${t}</h3><p class="ex">${d}</p><p style="margin:12px 0 0;font-weight:700;color:var(--green)">${v}</p>${i === 4 ? '<p style="margin:12px 0 0"><a class="btn-line sm" href="#support">Become a reader supporter</a></p>' : ''}</article>`).join('')}</div>
+  <p class="muted small" style="margin-top:14px">These are proposed routes rather than final packages. Values are indicative while we cost them and test demand.</p></section>
+  <section class="sec">${secHead('Promotional opportunities and advertising')}<p class="muted" style="margin:0 0 14px;max-width:62ch">When you are paying to promote your business, we call it advertising and label it that way, so readers can always tell it apart from our journalism.</p>
+  <div class="grid3">${ads.map(([t, d]) => `<article class="pcard" style="display:block"><span class="tag-ad" style="margin:0 0 10px">Advertising</span><h3 class="hl" style="font-size:20px">${t}</h3><p class="ex">${d}</p></article>`).join('')}</div></section>
+  <div class="community"><div><span class="tag-ad">Community rate</span><h3>Charities and community groups</h3><p>Free event listings and a free Discover local listing for registered charities, a monthly Charity of the month slot in the Valley Briefing, and reduced rates for project partnerships.</p></div><a class="btn-line" href="#discover-local">Discover local</a></div>
+  <div class="tips"><h3>How we label paid content</h3><p class="muted" style="margin:0">UK advertising rules (the CAP Code) say paid advertising must be obviously identifiable. So anything a business pays to promote is labelled &ldquo;Advertising&rdquo;, &ldquo;Advertisement&rdquo; or &ldquo;Advertising feature&rdquo;. &ldquo;Partner&rdquo; and &ldquo;Supporter&rdquo; only describe who backs a feature or the publication, never a paid promotion. Adverts never sit inside a headline or interrupt the first paragraphs, and none of them autoplay.</p></div>
+  <a class="btn-dark" href="#newsletter">Talk to our team</a></div>`;
 }
 
 /* ---------- Chrome: nav, menu, footer ---------- */
@@ -223,14 +229,14 @@ $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}"$
 $('#drawerBody').innerHTML = `
   <h3>Sections</h3><ul>${sections.map(s => `<li><a href="#s-${s.id}">${s.name}<small>&rsaquo;</small></a></li>`).join('')}</ul>
   <h3>Your village</h3><ul class="vgrid">${villages.map(v => `<li><a href="#near-me" data-village-link="${esc(v)}">${esc(v)}</a></li>`).join('')}</ul>
-  <h3>Listings &amp; community</h3><ul><li><a href="#whats-on">What&rsquo;s On</a></li><li><a href="#support-local">Support local directory</a></li><li><a href="#newsletter">Send us a story</a></li><li><a href="#s-opinion">Letters</a></li></ul>
-  <h3>About us</h3><ul><li><a href="#advertise">Advertise</a></li><li><a href="#support">Support us</a></li><li><a href="#newsletter">Newsletters</a></li><li><a href="#home">About &amp; contact</a></li></ul>`;
+  <h3>Listings &amp; community</h3><ul><li><a href="#whats-on">What&rsquo;s On</a></li><li><a href="#discover-local">Discover local</a></li><li><a href="#newsletter">Send us a story</a></li><li><a href="#s-opinion">Letters</a></li></ul>
+  <h3>About us</h3><ul><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Become a reader supporter</a></li><li><a href="#newsletter">Newsletters</a></li><li><a href="#home">About &amp; contact</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', sections.slice(0, 6).map(s => [s.name, '#s-' + s.id])],
   ['Community', [["What's On", '#whats-on'], ['Good News', '#s-goodnews'], ['Nostalgia', '#s-nostalgia'], ['Opinion & letters', '#s-opinion'], ['Sport', '#s-sport']]],
   ['Villages', ["Bishop's Waltham", 'Wickham', 'Droxford', 'Swanmore', 'Denmead', 'All 21 villages'].map(v => [v, '#near-me'])],
-  ['Business', [['Support local directory', '#support-local'], ['Advertise', '#advertise'], ['Partner content', '#advertise'], ['Sponsorship', '#advertise']]],
+  ['Work with us', [['Business partnerships', '#work-with-us'], ['Discover local', '#discover-local'], ['Community partners', '#discover-local'], ['Advertising', '#work-with-us'], ['Reader supporters', '#support']]],
   ['About', [['About us', '#home'], ['Write for us', '#newsletter'], ['Submit a story', '#newsletter'], ['Contact', '#newsletter'], ['Support us', '#support']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
 
@@ -254,8 +260,8 @@ function render() {
   else if (h === 'near-me') html = nearView();
   else if (h === 'whats-on') html = eventsView();
   else if (h === 'saved') html = savedView();
-  else if (h === 'advertise') html = advertiseView();
-  else if (h === 'support-local') html = directoryView();
+  else if (h === 'work-with-us' || h === 'advertise') html = workView();
+  else if (h === 'discover-local' || h === 'support-local') html = directoryView();
   else if (h === 'briefing') html = briefingView();
   else if (h.startsWith('s-')) html = sectionView(h.slice(2));
   else if (h.startsWith('a-')) html = articleView(h.slice(2));
