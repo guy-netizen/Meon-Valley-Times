@@ -199,27 +199,135 @@ function briefingView() {
   <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a reader supporter</a> &middot; Unsubscribe</p></div></div></div>`;
 }
 
+/* Work with us page. Copy from Guy's brief (7 Dec). Packages and values are unchanged; photos are placeholders. */
 function workView() {
+  const P = t => `<p>${t}</p>`;
   const routes = [
-    ['Become a community partner', 'Long-term relationships with established businesses that want to build their reputation, contribute to local life and support independent journalism.', 'Indicative annual value: £3,000–£6,000+', 'Community partners'],
-    ['Grow your local presence', 'Accessible opportunities for smaller businesses to be discovered, promote their services and connect with local customers, starting with a listing in Discover local.', 'Indicative annual value: £100–£600+', 'Business supporters'],
-    ['Make something happen', 'Support a specific community initiative, campaign, event or project that aligns with your organisation&rsquo;s ambitions and values.', 'Individually costed projects', 'Project partners'],
-    ['Support something useful', 'Become the recognised partner of a regular feature such as the weather, newsletter, What&rsquo;s On, local sport or heritage.', 'Recurring feature partnerships', 'Feature partners'],
-    ['Support independent local news', 'Voluntary monthly or annual contributions from readers who value having an independent voice for their community.', 'Illustrative contributions: £3, £5 or £10 a month', 'Reader supporters'],
+    ['Become a community partner', 'Long-term relationships with established businesses that want to build their reputation, contribute to local life and support independent journalism.', 'Indicative annual value: £3,000–£6,000+', 'Community partners', 'Established local employers and organisations wanting a lasting, visible role in local life.'],
+    ['Grow your local presence', 'Accessible opportunities for smaller businesses to be discovered, promote their services and connect with local customers, starting with a listing in Discover local.', 'Indicative annual value: £100–£600+', 'Business supporters', 'Independent shops, trades and services wanting more local customers.'],
+    ['Make something happen', 'Support a specific community initiative, campaign, event or project that aligns with your organisation&rsquo;s ambitions and values.', 'Individually costed projects', 'Project partners', 'Organisations with a cause, campaign or event they want to bring to life.'],
+    ['Support something useful', 'Become the recognised partner of a regular feature such as the weather, newsletter, What&rsquo;s On, local sport or heritage.', 'Recurring feature partnerships', 'Feature partners', 'Businesses wanting regular, trusted visibility alongside features readers use every week.'],
   ];
   const ads = [
     ['Display advertising', 'One banner and one side panel per page, never inside the story text. Labelled &ldquo;Advertisement&rdquo;.'],
     ['Advertisement features', 'A feature written with your business, labelled &ldquo;Advertisement feature&rdquo; and produced separately from the newsroom.'],
     ['Newsletter advertising', 'One slot a week in the 7am Valley Briefing, labelled &ldquo;Advertisement&rdquo;.'],
   ];
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Work with us</p><h1>Work with the Meon Valley Times</h1><p>Business partnerships for organisations that want to be part of local life in the valley, and support the independent journalism that serves it.</p></header>
-  <section class="sec"><div class="grid3">${routes.map(([t, d, v, who], i) => `<article class="pcard" style="display:block"><span class="tag-ad" style="margin:0 0 10px">${who}</span><h3 class="hl" style="font-size:20px">${t}</h3><p class="ex">${d}</p><p style="margin:12px 0 0;font-weight:700;color:var(--green)">${v}</p>${i === 4 ? '<p style="margin:12px 0 0"><a class="btn-line sm" href="#support">Become a reader supporter</a></p>' : ''}</article>`).join('')}</div>
-  <p class="muted small" style="margin-top:14px">These are proposed routes rather than final packages. Values are indicative while we cost them and test demand.</p></section>
-  <section class="sec">${secHead('Promotional opportunities and advertising')}<p class="muted" style="margin:0 0 14px;max-width:62ch">When you are paying to promote your business, we call it advertising and label it that way, so readers can always tell it apart from our journalism.</p>
-  <div class="grid3">${ads.map(([t, d]) => `<article class="pcard" style="display:block"><span class="tag-ad" style="margin:0 0 10px">Advertising</span><h3 class="hl" style="font-size:20px">${t}</h3><p class="ex">${d}</p></article>`).join('')}</div></section>
-  <div class="community"><div><span class="tag-ad">Community rate</span><h3>Charities and community groups</h3><p>Free event listings and a free Discover local listing for registered charities, a monthly Charity of the month slot in the Valley Briefing, and reduced rates for project partnerships.</p></div><a class="btn-line" href="#discover-local">Discover local</a></div>
-  <div class="tips"><h3>How we label paid content</h3><p class="muted" style="margin:0">UK advertising rules (the CAP Code) say paid advertising must be obviously identifiable. So anything a business pays to promote is labelled &ldquo;Advertisement&rdquo; or &ldquo;Advertisement feature&rdquo;, shown upfront. We don&rsquo;t use &ldquo;Sponsored&rdquo;. &ldquo;Partner&rdquo; and &ldquo;Supporter&rdquo; only describe who backs a feature or the publication, never a paid promotion. Adverts never sit inside a headline or interrupt the first paragraphs, and none of them autoplay.</p></div>
-  <a class="btn-dark" href="#newsletter">Talk to our team</a></div>`;
+  const stats = [['19,800', 'monthly active website users'], ['10,681', 'Facebook followers'], ['1,100', 'email edition subscribers'], ['33,000', 'Facebook engagements in November'], ['145,000', 'combined Facebook post reach in November']];
+  const themes = [
+    ['A greener Meon Valley', 'Explore opportunities to support environmental awareness, conservation, sustainability and greener living across our communities.', 'Meon Valley countryside or a local conservation project'],
+    ['Championing local businesses', 'Help residents discover independent shops, local food and drink, services and experiences, encouraging more people to spend locally.', 'An independent shop or local market'],
+    ['The next generation', 'Explore initiatives that celebrate young people, amplify their voices and connect them with educational, skills and career opportunities.', 'Young people at a local school or community event'],
+    ['Celebrating our heritage', 'Help preserve and celebrate the stories, places, traditions and people that make the Meon Valley distinctive.', 'A recognisable Meon Valley landmark'],
+  ];
+  const faq = [
+    ['Do I need to commit to an annual partnership?', 'No. There are different ways to work with us, from free business listings and individual promotional opportunities to longer-term commercial partnerships.'],
+    ['Can small independent businesses get involved?', 'Absolutely. We want the Meon Valley Times to be accessible to businesses of all sizes.'],
+    ['Can we develop a partnership around a particular cause or project?', 'Yes. We welcome conversations with organisations interested in supporting community initiatives that align with their priorities and values.'],
+    ['Does becoming a partner influence editorial coverage?', 'No. Editorial decisions remain independent. Paid promotional content is clearly identified.'],
+    ['How will I know whether my partnership is delivering value?', 'We will agree appropriate objectives and reporting arrangements depending on the nature of your partnership.'],
+  ];
+  return `<article class="about work">
+  <header class="ab-hero">${photoSlot('A vibrant Meon Valley high street, local business or community event', 'hero')}
+    <div class="ab-hero-in wrap"><p class="ab-eyebrow">Work with us</p><h1>Good for local business. Good for our community.</h1><p>Connect with local people. Grow your presence. Make a difference.</p>
+    <p class="ab-btns"><a class="btn-lime" href="#work-with-us" data-jump="wk-contact">Let&rsquo;s talk</a><a class="btn-ghost" href="#work-with-us" data-jump="wk-options">Explore our opportunities</a></p></div></header>
+
+  <section class="ab-sec"><div class="ab-text">
+    ${P('The Meon Valley is home to a thriving network of independent businesses, established employers, entrepreneurs and organisations that contribute to the character and success of our communities.')}
+    ${P('At the Meon Valley Times, we believe local businesses and local communities thrive together.')}
+    ${P('As an independent local newspaper, we bring people together through the stories we tell, the information we share and our understanding of local life.')}
+    ${P('We want to help businesses build meaningful connections with the people who live, work and spend their money here.')}
+    ${P('Whether you&rsquo;re looking to attract new customers, strengthen your local reputation or make a positive contribution to the community, there are many ways we can work together.')}
+  </div></section>
+
+  <section class="wk-stats-band"><div class="wrap">
+    <h2>Your connection to local life</h2>
+    <p class="wk-lede">The Meon Valley Times reaches an established and engaged audience across our website, email edition and social media channels.</p>
+    <ul class="wk-stats">${stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>
+    <p class="wk-note">Website figures are based on average monthly active users from September to November 2026. Social media figures relate to November 2026. Combined post reach is cumulative and does not represent unique individuals.</p>
+  </div></section>
+
+  <section class="ab-sec"><div class="wrap">
+    <div class="ab-text ab-flush"><h2>More than advertising</h2>
+    ${P('We believe the most valuable commercial relationships start with understanding what a business wants to achieve.')}
+    ${P('Our approach brings together three complementary opportunities.')}</div>
+    <div class="ab-pillars">
+      <div><h3>Grow your business</h3><p>Reach local customers, increase awareness of your products and services, and strengthen your reputation within the communities you serve.</p></div>
+      <div><h3>Strengthen our community</h3><p>Be part of meaningful projects, campaigns and initiatives that enrich local life and align with the things that matter to your organisation.</p></div>
+      <div><h3>Support independent local journalism</h3><p>Help secure the future of a trusted local voice, keeping reliable local news accessible to everyone.</p></div>
+    </div>
+  </div></section>
+
+  <section class="ab-split"><figure>${photoSlot('A local business owner serving customers in the Meon Valley')}</figure>
+    <div><h2>What matters to your business?</h2>
+    ${P('Every business is different. You might be looking to:')}
+    <ul class="wk-ticks"><li>Attract more local customers.</li><li>Increase footfall or generate enquiries.</li><li>Build awareness and strengthen your reputation.</li><li>Promote a new product, service or event.</li><li>Attract and recruit local talent.</li><li>Demonstrate your commitment to sustainability.</li><li>Support local causes and community initiatives.</li><li>Establish a stronger presence within the Meon Valley.</li></ul>
+    ${P('Whatever your ambitions, we&rsquo;d like to understand what matters to you and explore how we can help.')}</div></section>
+
+  <section class="ab-band" id="wk-options"><div class="wrap">
+    <div class="ab-text ab-flush"><h2>Find the right opportunity for your business</h2>
+    ${P('From accessible opportunities for independent businesses to longer-term partnerships with established organisations, there are many ways to work with the Meon Valley Times.')}
+    ${P('You can start with a free business directory listing, develop your local presence through promotional opportunities, support a regular feature or work with us on a wider community initiative.')}</div>
+    <div class="wk-routes">${routes.map(([t, d, v, who, best]) => `<div class="wk-route"><p class="wk-who">${who}</p><h3>${t}</h3><p>${d}</p><p class="wk-best"><b>Best for:</b> ${best}</p><p class="wk-val">${v}</p></div>`).join('')}</div>
+    <h3 class="wk-sub">Promotional opportunities and advertising</h3>
+    <p class="wk-subp">When you are paying to promote your business, we call it advertising and label it that way, so readers can always tell it apart from our journalism.</p>
+    <div class="wk-ads">${ads.map(([t, d]) => `<div><p class="wk-who">Advertising</p><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="wk-tailored"><div><h3>Charities and community groups</h3><p>Free event listings and a free Discover local listing for registered charities, a monthly Charity of the month slot in the Valley Briefing, and reduced rates for project partnerships.</p></div>
+      <div><h3>Need something different?</h3><p>If none of these fit, we&rsquo;d be happy to talk about a tailored partnership built around what you want to achieve.</p><a class="btn-dark" href="#work-with-us" data-jump="wk-contact">Talk to us about a tailored partnership</a></div></div>
+    <p class="wk-note">These are proposed routes rather than final packages. Values are indicative while we cost them and test demand. Readers can also <a href="#support">become reader supporters</a>.</p>
+  </div></section>
+
+  <section class="ab-sec"><div class="wrap">
+    <div class="ab-text ab-flush"><h2>Together, we could make something happen</h2>
+    ${P('We want to develop opportunities that bring local businesses, residents and community organisations together around shared interests.')}
+    ${P('From sustainability and education to local heritage and independent businesses, there are many ways to make a positive contribution to local life.')}</div>
+    <div class="wk-themes">${themes.map(([t, d, img]) => `<div>${photoSlot(img)}<p class="wk-who">Potential future initiative</p><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <p class="wk-note ab-center">These are examples of potential future initiatives. We welcome conversations with businesses and organisations interested in helping bring them to life.</p>
+    <p class="ab-btns" style="justify-content:center"><a class="btn-dark" href="#work-with-us" data-jump="wk-contact">Explore a community partnership</a></p>
+  </div></section>
+
+  <section class="ab-band"><div class="ab-text">
+    <h2>A partnership that works for your business</h2>
+    ${P('We want our commercial relationships to deliver meaningful, ongoing value.')}
+    ${P('We&rsquo;ll work with you to understand your business, identify relevant opportunities and agree an approach that reflects your objectives, interests and budget.')}
+    ${P('Depending on the type of partnership, this could include:')}
+    <ul class="wk-ticks"><li>Visibility across our website, newsletter and social media channels.</li><li>Enhanced business profiles and promotional opportunities.</li><li>Opportunities to share your business stories and expertise.</li><li>Involvement in relevant community campaigns and initiatives.</li><li>Regular communication, reviews and performance reporting.</li></ul>
+    <p class="ab-pull">Our ambition is to build long-term relationships that benefit both your business and the wider community.</p>
+  </div></section>
+
+  <section class="ab-sec"><div class="ab-text">
+    <h2>Our independence matters</h2>
+    ${P('The trust of our readers is fundamental to the value of the Meon Valley Times.')}
+    ${P('Our commercial partnerships help support the future of independent local journalism, but they do not influence editorial decisions.')}
+    ${P('Paid promotional content is clearly identified and distinguished from independent editorial coverage.')}
+    ${P('We believe this transparency protects our readers, our publication and the businesses that choose to work with us.')}
+    <details class="wk-label"><summary>Commercial content policy: how we label paid content</summary><p>UK advertising rules (the CAP Code) say paid advertising must be obviously identifiable. Anything a business pays to promote is labelled &ldquo;Advertisement&rdquo; or &ldquo;Advertisement feature&rdquo;, shown upfront. We don&rsquo;t use &ldquo;Sponsored&rdquo;. &ldquo;Partner&rdquo; and &ldquo;Supporter&rdquo; only describe who backs a feature or the publication, never a paid promotion. Adverts never sit inside a headline or interrupt the first paragraphs, and none of them autoplay.</p></details>
+    <ul class="ab-links"><li><a href="#about">About us</a></li><li><a href="https://meonvalleytimes.co.uk/editorial-guidelines/">Editorial guidelines</a></li></ul>
+  </div></section>
+
+  <section class="ab-band" id="wk-contact"><div class="wrap wk-contact">
+    <div><h2>Let&rsquo;s start a conversation</h2>
+    ${P('Whether you&rsquo;re an independent business looking to reach more customers, an established local employer or an organisation with an idea for a community initiative, we&rsquo;d love to hear from you.')}
+    ${P('Tell us a little about your business and what you&rsquo;re looking to achieve. Together, we can explore the opportunities that are right for you.')}
+    <div class="wk-person"><b>Andrea Wilcox</b><span>Commercial partnerships</span><span>Meon Valley Times</span><a href="mailto:andrea.wilcox@meonvalleytimes.co.uk">andrea.wilcox@meonvalleytimes.co.uk</a></div>
+    <p class="ab-btns"><a class="btn-dark" href="mailto:andrea.wilcox@meonvalleytimes.co.uk">Get in touch</a><a class="btn-line" href="#work-with-us" data-jump="wk-options">Explore partnership opportunities</a></p></div>
+    <form class="wk-form" id="wkForm" name="work-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="work-enquiry"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+      <label for="wkName">Name</label><input id="wkName" name="name" required autocomplete="name">
+      <label for="wkOrg">Business or organisation</label><input id="wkOrg" name="organisation" required autocomplete="organization">
+      <label for="wkEmail">Email address</label><input id="wkEmail" name="email" type="email" required autocomplete="email">
+      <label for="wkTel">Telephone number <span>(optional)</span></label><input id="wkTel" name="telephone" type="tel" autocomplete="tel">
+      <label for="wkAim">What would you like to achieve?</label><textarea id="wkAim" name="aims" rows="5" required></textarea>
+      <label for="wkHeard">How did you hear about us? <span>(optional)</span></label><input id="wkHeard" name="heard">
+      <button class="btn-dark" type="submit">Send enquiry</button><p class="form-msg" id="wkMsg" role="status"></p>
+    </form>
+  </div></section>
+
+  <section class="ab-sec"><div class="ab-text">
+    <h2>Frequently asked questions</h2>
+    <div class="wk-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </div></section>
+  </article>`;
 }
 
 /* About us page. Copy from Guy's brief (7 Dec). Photos are placeholders until real Meon Valley Times photography is supplied. */
@@ -436,6 +544,15 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('#evCar'); if (c && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) c.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 260, behavior: 'smooth' }); });
 
+document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'wkForm') return;
+  e.preventDefault();
+  const f = e.target, msg = $('#wkMsg');
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+    .then(r => { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Thank you. Andrea will be in touch soon.'; })
+    .catch(() => { msg.textContent = 'Sorry, that didn\u2019t send. Please email andrea.wilcox@meonvalleytimes.co.uk.'; });
+});
 $('#nlForm').addEventListener('submit', e => { e.preventDefault(); $('#nlMsg').textContent = 'Thanks! This is a prototype, so no email was stored.'; });
 
 /* sticky header state + reading progress */
