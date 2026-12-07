@@ -1,5 +1,5 @@
 {
-const { sections, villages, articles, events, partners } = window.MVT;
+const { sections, villages, articles, events, partners, commercial } = window.MVT;
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const TODAY = new Date(2026, 11, 6); // prototype "today", matches scraped content
@@ -304,91 +304,75 @@ const pg = {
 };
 
 function workView() {
+  const C = commercial;
   const jump = (id, t, cls = 'btn-line') => `<a class="${cls}" href="#" data-jump="${id}">${t}</a>`;
-  const pkgs = [
-    { name: 'Free business listing', price: 'Free', freq: 'always', who: 'Any local business, sole trader or home-based business', desc: 'Make sure local people can find you in Discover local.', inc: ['Business name, description and category', 'Contact details, website and social links', 'Opening hours and areas served', 'Your logo or photograph', 'Reviewed by our team before publication'], cta: '<a class="btn-lime" href="#add-business" data-src="work-with-us">Add your business for free</a>', tag: 'Start here' },
-    { name: 'Grow your local presence', price: '£100–£600+', freq: 'a year, indicative', who: 'Independent shops, trades and services wanting more local customers', desc: 'Be discovered, promote your services and connect with local customers.', inc: ['Enhanced business profile in Discover local', 'Promotional opportunities across our website, newsletter and social media', 'Business supporter badge'], cta: jump('wk-contact', 'Enquire') },
-    { name: 'Become a community partner', price: '£3,000–£6,000+', freq: 'a year, indicative', who: 'Established local employers and organisations', desc: 'A long-term relationship that builds your reputation and supports local life.', inc: ['Visibility across our website, newsletter and social media', 'Opportunities to share your business stories and expertise', 'Involvement in community campaigns and initiatives', 'Regular reviews and performance reporting'], cta: jump('wk-contact', 'Enquire') },
-    { name: 'Make something happen', price: 'Individually costed', freq: 'per project', who: 'Organisations with a cause, campaign or event in mind', desc: 'Support a community initiative that matches your values.', inc: ['A project shaped around your objectives', 'Recognition as a project partner', 'Agreed reporting on the project'], cta: jump('wk-together', 'See project ideas') },
-  ];
-  const features = [
-    ['Weather', 'Daily weather on every page and in the app.'],
-    ['The Valley Briefing', 'Our 7am email edition, read by 1,100 subscribers.'],
-    ['What&rsquo;s on', 'The listings page and weekend round-up.'],
-    ['Local sport', 'Results, fixtures and stories from local clubs.'],
-    ['Nostalgia and heritage', 'Readers&rsquo; old photos and the valley&rsquo;s history.'],
-    ['Village in focus', 'A regular spotlight on one of our 21 villages.'],
-  ];
-  const ideas = [
-    ['A greener Meon Valley', 'Conservation, sustainability and greener living.', 'volunteers', 'Volunteers planting trees on a misty hillside'],
-    ['Championing local businesses', 'Encouraging more people to shop and spend locally.', 'chalk-stream', 'Staff serving Sunday lunch at a riverside restaurant'],
-    ['Meon Valley calendar', 'An annual calendar of the valley through the seasons.', 'drone', 'Rolling downland above a valley village'],
-  ];
-  const ideas2 = [['Meon Valley Heroes', 'Celebrating people who make a difference.'], ['Village in focus', 'Spotlighting each village&rsquo;s people and places.'], ['Community awards', 'Recognising local people, groups and businesses.'], ['Young Meon Valley', 'Young people&rsquo;s voices, skills and opportunities.']];
+  const gbp = n => '£' + n.toLocaleString('en-GB');
+  const price = k => k.monthly == null ? `<p class="wk3-price"><b>${k.priceLabel}</b><span class="wk3-or">No charge, no obligation</span></p>`
+    : `<p class="wk3-price"><b>${gbp(k.monthly)}</b><span>a month</span><span class="wk3-or">or ${gbp(k.annual)} a year</span></p>`;
   const faq = [
-    ['Do I need to commit to an annual partnership?', 'No. You can start with a free listing or a single promotional opportunity, as well as longer-term partnerships.'],
-    ['Can small independent businesses get involved?', 'Absolutely. We want the Meon Valley Times to be accessible to businesses of all sizes.'],
-    ['Can we build a partnership around a cause or project?', 'Yes. We welcome conversations about community initiatives that match your priorities and values.'],
-    ['Does becoming a partner influence editorial coverage?', 'No. Editorial decisions remain independent. Paid promotional content is clearly identified.'],
+    ['Do I need to commit to an annual partnership?', 'No. You can start with a free listing, a monthly package or a single promotion, as well as longer-term partnerships.'],
+    ['Can small independent businesses get involved?', 'Absolutely. We want the Meon Valley Times to be open to businesses of every size.'],
+    ['Does becoming a partner influence editorial coverage?', 'No. Editorial decisions remain independent, and paid promotional content is always clearly identified.'],
     ['How will I know whether my partnership is working?', 'We will agree objectives and reporting arrangements to suit your partnership.'],
   ];
-  return `<div class="wrap wk2">
-  <header class="wk2-hero"><p class="crumb"><a href="#home">Home</a> &rsaquo; Work with us</p>
+  const notes = `<p class="wk3-notes"><span>${C.vatNote}</span> <span>${C.status}</span></p>`;
+  return `<div class="wrap wk2 wk3">
+  <header class="wk3-hero"><div class="wk3-hero-txt"><p class="crumb"><a href="#home">Home</a> &rsaquo; Work with us</p>
     <h1>Good for local business. Good for our community.</h1>
-    <p class="standfirst">Connect with local customers, grow your reputation and help our communities thrive. From free business listings to long-term community partnerships, there are many ways to work with the Meon Valley Times.</p>
-    <p class="pg-btns">${jump('wk-packages', 'Explore our packages', 'btn-dark')}${jump('wk-contact', 'Let&rsquo;s talk')}</p>
-    <nav class="wk2-jump" aria-label="On this page">${[['wk-packages', 'Packages'], ['wk-features', 'Feature partnerships'], ['wk-together', 'Community initiatives'], ['wk-contact', 'Contact']].map(([id, t]) => `<a href="#" data-jump="${id}">${t}</a>`).join('')}</nav>
+    <p class="standfirst">Reach local people, grow your business and be part of something that makes a difference.</p>
+    <p class="wk3-lede">We believe thriving local businesses and thriving local communities go hand in hand. From free business listings to meaningful community partnerships, there are many ways to work with the Meon Valley Times.</p>
+    <p class="pg-btns">${jump('wk-packages', 'Explore business partnerships', 'btn-dark')}${jump('wk-contact', 'Get in touch')}</p></div>
+    <figure class="wk3-hero-img"><img src="assets/img/photos/chalk-stream.jpg" alt="Staff serving Sunday lunch at a riverside village restaurant"><figcaption>${AI_CAP}</figcaption></figure>
   </header>
 
-  <section class="wk2-stats" aria-label="Our audience"><ul>
-    <li><b>19,800</b><span>monthly active website users</span></li><li><b>10,681</b><span>Facebook followers</span></li><li><b>1,100</b><span>email edition subscribers</span></li></ul>
-    <details class="wk2-more"><summary>More audience figures</summary><ul><li><b>33,000</b> Facebook engagements in November 2026</li><li><b>145,000</b> combined Facebook post reach in November 2026. This is cumulative and does not represent unique individuals.</li></ul></details>
-    <p class="pg-note">Website users are the average monthly active users from September to November 2026. Social media figures relate to November 2026.</p>
+  <ul class="wk3-values" aria-label="Why work with us">
+    <li><b>Grow your business</b><span>Connect with local customers and strengthen your reputation.</span></li>
+    <li><b>Strengthen our community</b><span>Take part in projects that make a positive local difference.</span></li>
+    <li><b>Support independent journalism</b><span>Help keep trusted local news accessible to everyone.</span></li>
+  </ul>
+
+  <section class="wk3-stats" aria-label="Our audience"><ul>
+    <li><b>19,800</b> monthly website users</li><li><b>10,681</b> Facebook followers</li><li><b>1,100</b> email subscribers</li><li><b>33,000</b> Facebook engagements</li><li><b>145,000</b> Facebook post reach</li></ul>
+    <p class="pg-note">Website users are the average monthly active users, September to November 2026. Facebook figures are for November 2026; post reach is cumulative, not unique people.</p>
   </section>
 
-  <section class="wk2-sec" id="wk-packages"><h2 class="pg-h">Find the right opportunity for your business</h2>
-    <p class="wk2-intro">Whether you&rsquo;re a sole trader, an independent business or an established local employer, there&rsquo;s an opportunity to suit your ambitions and budget.</p>
-    <div class="wk2-pkgs">${pkgs.map(k => `<article class="wk2-pkg${k.tag ? ' free' : ''}">${k.tag ? `<p class="wk2-tag">${k.tag}</p>` : ''}<h3>${k.name}</h3><p class="wk2-price"><b>${k.price}</b> <span>${k.freq}</span></p><p class="wk2-who"><b>Best for:</b> ${k.who}</p><p class="wk2-desc">${k.desc}</p><details class="wk2-inc"${k.tag ? ' open' : ''}><summary>What&rsquo;s included</summary><ul>${k.inc.map(i => `<li>${i}</li>`).join('')}</ul></details><div class="wk2-cta">${k.cta}</div></article>`).join('')}</div>
-    <h3 class="pg-h3">Advertising</h3>
-    <ul class="wk2-list">
-      <li><div><b>Display advertising</b><span>One banner and one side panel per page, never inside the story text.</span></div><em>Price on enquiry</em></li>
-      <li><div><b>Advertisement features</b><span>A feature written with your business, produced separately from the newsroom.</span></div><em>Price on enquiry</em></li>
-      <li><div><b>Newsletter advertising</b><span>One slot a week in the 7am Valley Briefing.</span></div><em>Price on enquiry</em></li>
-    </ul>
-    <p class="pg-note">All paid placements are clearly labelled &ldquo;Advertisement&rdquo; or &ldquo;Advertisement feature&rdquo;. Registered charities get free event and directory listings and reduced project rates. Values shown are indicative while we cost packages and test demand.</p>
+  <nav class="wk2-jump wk3-jump" aria-label="On this page">${[['wk-packages', 'Business partnerships'], ['wk-features', 'Feature partnerships'], ['wk-together', 'Community projects'], ['wk-promote', 'Promote your business'], ['wk-contact', 'Get in touch']].map(([id, t]) => `<a href="#" data-jump="${id}">${t}</a>`).join('')}</nav>
+
+  <section class="wk2-sec" id="wk-packages"><h2 class="pg-h">Business partnerships</h2>
+    <p class="wk2-intro">Whether you&rsquo;re a sole trader, an independent shop or an established local employer, there&rsquo;s a way to suit your ambitions and budget. Start free and grow at your own pace.</p>
+    <div class="wk3-pkgs">${C.packages.map(k => `<article class="wk3-pkg wk3-${k.id}">${k.tag ? `<p class="wk2-tag">${k.tag}</p>` : ''}<h3>${k.name}</h3>${price(k)}<p class="wk2-who"><b>Best for:</b> ${k.who}</p><ul class="wk3-inc">${k.inc.map(i => `<li>${i}</li>`).join('')}</ul><div class="wk2-cta">${k.cta ? `<a class="btn-lime" href="${k.cta.href}" data-src="work-with-us">${k.cta.label}</a>` : jump('wk-contact', 'Enquire', k.id === 'principal' || k.id === 'community' ? 'btn-dark' : 'btn-line')}</div></article>`).join('')}</div>
+    ${notes}
   </section>
 
   <section class="wk2-sec" id="wk-features"><h2 class="pg-h">Support something useful</h2>
-    <p class="wk2-intro">Become the recognised partner of a regular feature that readers use every week.</p>
-    <ul class="wk2-list">${features.map(([t, d]) => `<li><div><b>${t}</b><span>${d}</span></div><em>Price on enquiry</em>${jump('wk-contact', 'Enquire', 'btn-line sm')}</li>`).join('')}</ul>
+    <p class="wk2-intro">Help us provide the everyday information and features that local people value, whilst building a consistent presence for your business.</p>
+    <div class="wk3-feats">${C.features.map(f => `<article><h3>${f.name}</h3><p>${f.desc}</p><p class="wk3-fprice"><b>${gbp(f.monthly)}</b> a month</p>${jump('wk-contact', 'Enquire', 'btn-line sm')}</article>`).join('')}</div>
+    <p class="wk3-notes"><span>${C.featureNote}</span> <span>${C.vatNote}</span> <span>${C.status}</span></p>
   </section>
 
   <section class="wk2-sec" id="wk-together"><h2 class="pg-h">Together, we could make something happen</h2>
-    <p class="wk2-intro">Work with us on projects that bring local people and businesses together around the things that matter to our communities.</p>
-    <p class="wk2-dev">Potential initiatives in development. None of these is a confirmed programme yet.</p>
-    <div class="wk2-ideas">${ideas.map(([t, d, img, alt]) => `<article><img src="assets/img/photos/${img}.jpg" alt="${alt}" loading="lazy"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
-    <ul class="wk2-ideas2">${ideas2.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>
-    <p class="pg-note">Photographs are illustrative images, generated with AI for this prototype.</p>
-    <p class="pg-btns">${jump('wk-contact', 'Explore project partnerships', 'btn-dark')}</p>
+    <p class="wk2-intro">Work with us on projects that bring local people and businesses together around shared interests and the things that matter to our communities.</p>
+    <p class="wk2-dev">Proposed initiatives in development. None of these is confirmed yet.</p>
+    <div class="wk3-projects">${C.projects.map(p => `<article class="${p.img ? '' : 'noimg'}">${p.img ? `<img src="assets/img/photos/${p.img}.jpg" alt="${p.alt}" loading="lazy">` : ''}<div><p class="wk3-prop">Proposed initiative</p><h3>${p.name}</h3><p>${p.desc}</p><dl>${p.prices.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('')}</div>
+    <p class="pg-note">Photographs are illustrative images, generated with AI for this prototype. ${C.vatNote}</p>
+    <p class="pg-btns">${jump('wk-contact', 'Talk to us about a project', 'btn-dark')}</p>
   </section>
 
-  <section class="wk2-sec wk2-split" id="wk-bespoke"><div><h2 class="pg-h">Have something else in mind?</h2>
-    <p>Every business is different. If you&rsquo;re looking to achieve something specific, we&rsquo;d love to explore how we could work together.</p></div>
-    <div class="wk2-person"><b>Andrea Wilcox</b><span>Commercial partnerships</span><a href="mailto:andrea.wilcox@meonvalleytimes.co.uk">andrea.wilcox@meonvalleytimes.co.uk</a>${jump('wk-contact', 'Send an enquiry', 'btn-dark sm')}</div>
-  </section>
-
-  <section class="wk2-sec" id="wk-why"><h2 class="pg-h">Why work with the Meon Valley Times?</h2>
-    <div class="wk2-why"><div><h3>Grow your business</h3><p>Connect with local customers and strengthen your reputation.</p></div><div><h3>Strengthen our community</h3><p>Get involved in meaningful local projects and initiatives.</p></div><div><h3>Support independent journalism</h3><p>Help secure the future of accessible, independent local news.</p></div></div>
-    <p class="wk2-ind">Commercial relationships never influence our editorial decisions, and paid promotional content is always clearly identified. <a href="#about">Read more about us and our independence</a>.</p>
+  <section class="wk2-sec" id="wk-promote"><h2 class="pg-h">Promote your business</h2>
+    <p class="wk2-intro">One-off opportunities to reach local people, with no ongoing partnership needed.</p>
+    <ul class="wk2-list wk3-promo">${C.promotions.map(([t, p]) => `<li><div><b>${t}</b></div><em>${p}</em></li>`).join('')}</ul>
+    ${notes}
+    <p class="pg-btns">${jump('wk-contact', 'Book a promotion', 'btn-dark')}</p>
   </section>
 
   <section class="wk2-sec" id="wk-faq"><h2 class="pg-h">Frequently asked questions</h2>
     <div class="pg-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </section>
 
-  <section class="wk2-sec wk2-split" id="wk-contact"><div><h2 class="pg-h">Let&rsquo;s talk</h2>
-    <p>Tell us a little about your business and what you&rsquo;d like to achieve, and Andrea will get back to you.</p>
-    <div class="wk2-person"><b>Andrea Wilcox</b><span>Commercial partnerships, Meon Valley Times</span><a href="mailto:andrea.wilcox@meonvalleytimes.co.uk">andrea.wilcox@meonvalleytimes.co.uk</a></div></div>
+  <section class="wk2-sec wk2-split" id="wk-contact"><div><h2 class="pg-h">Have something else in mind? Let&rsquo;s talk.</h2>
+    <p>Every business is different. We&rsquo;d love to understand what you&rsquo;re looking to achieve and explore the opportunities that are right for you.</p>
+    <div class="wk2-person"><b>Andrea Wilcox</b><span>Commercial partnerships, Meon Valley Times</span><a href="mailto:andrea.wilcox@meonvalleytimes.co.uk">andrea.wilcox@meonvalleytimes.co.uk</a></div>
+    <p class="wk2-ind">Commercial relationships never influence our editorial decisions, and paid content is always clearly labelled as advertising. <a href="#about">About us and our independence</a> &middot; <a href="https://meonvalleytimes.co.uk/editorial-guidelines/" rel="noopener">Editorial guidelines</a></p></div>
     <form class="pg-form" id="wkForm" name="work-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="work-enquiry"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
       <label for="wkName">Name</label><input id="wkName" name="name" required autocomplete="name">

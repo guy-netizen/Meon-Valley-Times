@@ -1,7 +1,7 @@
 // Offline support for the prototype.
 // Pages, manifest and icons: network first (so updates show straight away), cache as fallback.
 // Other same-origin files: cache first.
-const CACHE = 'mvt-v10';
+const CACHE = 'mvt-v11';
 const SHELL = ['./', 'index.html', 'assets/css/styles.css?v=10', 'assets/js/data.js?v=10', 'assets/js/app.js?v=10', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
