@@ -180,6 +180,7 @@ function directoryView(cat = 'All') {
   const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
   return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Business</p><h1>Discover local</h1><p>Independent businesses, charities and local guides across the valley. Every business supporter helps fund independent local news.</p></header>
   <div class="ev-filters" role="group" aria-label="Filter by category">${cats.map(c => `<button class="chip" data-dirf="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('')}</div>
+  <section class="add-cta" aria-labelledby="addCtaH"><div><h2 id="addCtaH">Do you run a local business?</h2><p>Help us build the most comprehensive guide to local businesses, services and experiences across the Meon Valley.</p><p>Whether you&rsquo;re an independent retailer, a sole trader, a home-based business or an established local employer, we&rsquo;d love to include you.</p><p><b>Adding your business to our directory is completely free.</b></p></div><a class="btn-lime" href="#add-business">Add your business for free</a></section>
   ${cat === 'All' ? `<section class="sec" style="margin-top:8px">${secHead('Community partners')}<div class="feat">${partners.filter(p => p.featured).map(p => `<article class="feat-card"><span class="tag-ad">Community partner</span><span class="mono">${mono(p.name)}</span><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><p class="offer">${esc(p.offer)}</p><span class="muted small">${esc(p.village)} &middot; ${esc(p.cat)}</span></article>`).join('')}</div></section>` : ''}
   <section class="sec">${secHead(cat === 'All' ? 'All listings' : esc(cat))}<div class="dir">${l.map(p => `<article class="dir-card${p.charity ? ' charity' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li>${esc(p.village)}</li><li>${esc(p.hours)}</li>${p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity &middot; free listing' : 'Business supporter'}</span></article>`).join('')}</div></section>
   <section class="list-cta"><div><h2>Grow your local presence</h2><p>Be discovered by readers across 21 villages, with your logo, opening hours, offers and a map. Options from around &pound;100 a year, and registered charities list free.</p></div><a class="btn-lime" href="#work-with-us">Work with us</a></section></div>`;
@@ -197,6 +198,58 @@ function briefingView() {
   <div class="mail-ev"><h3>This weekend, presented by Brew House</h3>${ev.map(e => `<p><b>${esc(e.title)}</b> &middot; ${esc(e.time)}, ${esc(e.where)}</p>`).join('')}</div>
   <div class="mail-charity"><span class="tag-ad">Charity of the month</span><p><b>Meon Valley Foodbank</b> needs tins, toiletries and volunteers before Christmas. Donation points in six villages.</p></div>
   <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a reader supporter</a> &middot; Unsubscribe</p></div></div></div>`;
+}
+
+/* Free business listing submission (Guy's brief, 7 Dec). Netlify Forms, front-end only. */
+const BIZ_CATS = ['Arts & crafts', 'Beauty & wellbeing', 'Building & trades', 'Childcare & education', 'Food & drink', 'Gardens & outdoors', 'Gifts & retail', 'Health & care', 'Home & interiors', 'Hospitality & accommodation', 'Leisure & attractions', 'Motoring', 'Pets & animals', 'Professional services', 'Sport & fitness', 'Other'];
+function addBusinessView() {
+  const opt = l => l.map(c => `<option>${esc(c)}</option>`).join('');
+  const f = (id, label, type = 'text', extra = '') => `<label for="ab-${id}">${label}</label><input id="ab-${id}" name="${id}" type="${type}" ${extra}>`;
+  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#discover-local">Discover local</a> &rsaquo; Add your business</p><h1>Add your business for free</h1><p>Tell us about your business and we&rsquo;ll add it to Discover local, our guide to businesses, services and experiences across the Meon Valley. Fields marked <span class="req">required</span> must be filled in.</p></header>
+  <form class="biz-form" id="bizForm" name="business-listing" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="business-listing"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+
+    <fieldset><legend>Public business information</legend><p class="fs-note">This is what readers will see in the directory.</p>
+      ${f('business-name', 'Business name <span class="req">required</span>', 'text', 'required autocomplete="organization"')}
+      <label for="ab-category">Business category <span class="req">required</span></label><select id="ab-category" name="category" required><option value="">Choose a category</option>${opt(BIZ_CATS)}</select>
+      <label for="ab-category2">Secondary business category <span class="opt">(optional)</span></label><select id="ab-category2" name="category-secondary"><option value="">None</option>${opt(BIZ_CATS)}</select>
+      <label for="ab-village">Village or town <span class="req">required</span></label><select id="ab-village" name="village" required><option value="">Choose a village or town</option>${opt([...villages, 'Other'])}</select>
+      <label for="ab-desc">Business description <span class="req">required</span></label><p class="hint" id="ab-desc-hint">Up to 100 words about what you do.</p><textarea id="ab-desc" name="description" rows="5" required aria-describedby="ab-desc-hint ab-desc-count"></textarea><p class="hint" id="ab-desc-count" aria-live="polite">0 of 100 words</p>
+      ${f('address', 'Business address <span class="opt">(optional)</span>', 'text', 'autocomplete="street-address"')}
+      <label class="check"><input type="checkbox" name="hide-address" value="yes"> Don&rsquo;t show my street address publicly (for example, if you work from home)</label>
+      ${f('areas-served', 'Areas served', 'text', 'placeholder="For example, Wickham, Droxford and Soberton"')}
+      ${f('opening-hours', 'Opening hours', 'text', 'placeholder="For example, Mon to Fri 9am to 5pm"')}
+      <h3 class="fs-sub">Public contact details</h3><p class="hint" id="ab-contact-hint">Please give at least one way for customers to contact you.</p>
+      <div class="contact-grid" role="group" aria-describedby="ab-contact-hint">
+        <div>${f('phone', 'Business telephone number', 'tel', 'autocomplete="tel"')}</div>
+        <div>${f('business-email', 'Business email address', 'email')}</div>
+        <div>${f('website', 'Website URL', 'url', 'placeholder="https://"')}</div>
+        <div>${f('facebook', 'Facebook page URL', 'url', 'placeholder="https://facebook.com/"')}</div>
+        <div>${f('instagram', 'Instagram profile URL', 'url', 'placeholder="https://instagram.com/"')}</div>
+        <div>${f('linkedin', 'LinkedIn page URL', 'url', 'placeholder="https://linkedin.com/company/"')}</div>
+      </div>
+      <p class="form-err" id="ab-contact-err" role="alert"></p>
+      <label for="ab-logo">Business logo or photograph</label><p class="hint">JPG or PNG, up to 5MB.</p><input id="ab-logo" name="logo" type="file" accept="image/jpeg,image/png">
+    </fieldset>
+
+    <fieldset><legend>Private verification information</legend><p class="fs-note private">This information is for verification and administration purposes only. It will not be published.</p>
+      ${f('submitter-name', 'Your name <span class="req">required</span>', 'text', 'required autocomplete="name"')}
+      ${f('submitter-role', 'Your position or relationship to the business <span class="req">required</span>', 'text', 'required placeholder="For example, owner, manager or marketing lead"')}
+      ${f('submitter-email', 'Your contact email address <span class="req">required</span>', 'email', 'required autocomplete="email"')}
+      ${f('submitter-phone', 'Your contact telephone number <span class="opt">(optional)</span>', 'tel', 'autocomplete="tel"')}
+    </fieldset>
+
+    <fieldset><legend>Optional: other ways we could work together</legend><p class="fs-note">Tick any you&rsquo;d like to hear more about. This is entirely optional and doesn&rsquo;t affect your free listing.</p>
+      <label class="check"><input type="checkbox" name="interest" value="Enhanced business profiles"> Enhanced business profiles</label>
+      <label class="check"><input type="checkbox" name="interest" value="Promoting their business locally"> Promoting my business locally</label>
+      <label class="check"><input type="checkbox" name="interest" value="Community partnerships"> Community partnerships</label>
+      <label class="check"><input type="checkbox" name="interest" value="Supporting independent local journalism"> Supporting independent local journalism</label>
+    </fieldset>
+
+    <p class="form-err" id="ab-err" role="alert"></p>
+    <button class="btn-dark" type="submit">Submit my free listing</button>
+    <p class="form-msg" id="ab-msg" role="status"></p>
+  </form></div>`;
 }
 
 /* Work with us page. Copy from Guy's brief (7 Dec). Packages and values are unchanged; photos are placeholders. */
@@ -486,6 +539,7 @@ function render() {
   else if (h === 'discover-local' || h === 'support-local') html = directoryView();
   else if (h === 'briefing') html = briefingView();
   else if (h === 'about') html = aboutView();
+  else if (h === 'add-business') html = addBusinessView();
   else if (h.startsWith('s-')) html = sectionView(h.slice(2));
   else if (h.startsWith('a-')) html = articleView(h.slice(2));
   else html = home();
@@ -544,6 +598,28 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('#evCar'); if (c && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) c.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 260, behavior: 'smooth' }); });
 
+document.addEventListener('input', e => {
+  if (e.target.id !== 'ab-desc') return;
+  const n = e.target.value.trim().split(/\s+/).filter(Boolean).length, c = $('#ab-desc-count');
+  c.textContent = `${n} of 100 words`; c.classList.toggle('over', n > 100);
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'bizForm') return;
+  e.preventDefault();
+  const f = e.target, err = $('#ab-err'), cerr = $('#ab-contact-err');
+  err.textContent = cerr.textContent = '';
+  const words = f.description.value.trim().split(/\s+/).filter(Boolean).length;
+  const contact = ['phone', 'business-email', 'website', 'facebook', 'instagram', 'linkedin'].some(n => f.elements[n].value.trim());
+  if (!contact) cerr.textContent = 'Please add at least one public contact method.';
+  if (words > 100) err.textContent = 'Please keep the business description to 100 words or fewer.';
+  if (!f.checkValidity() || !contact || words > 100) {
+    if (!f.checkValidity()) err.textContent = (err.textContent ? err.textContent + ' ' : '') + 'Please complete the required fields.';
+    (f.querySelector(':invalid') || (!contact && f.elements.phone) || f.description).focus(); f.reportValidity(); return;
+  }
+  fetch('/', { method: 'POST', body: new FormData(f) })
+    .then(r => { if (!r.ok) throw 0; f.reset(); $('#ab-msg').textContent = 'Thank you. We&#8217;ll check your details and let you know when your listing is live.'.replace('&#8217;', '’'); $('#ab-msg').scrollIntoView({ block: 'center' }); })
+    .catch(() => { err.textContent = 'Sorry, that didn’t send. This is a prototype, so the form only works on the hosted site.'; });
+});
 document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'wkForm') return;
