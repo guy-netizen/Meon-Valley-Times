@@ -1,11 +1,11 @@
 // Offline support for the prototype.
 // Pages, manifest and icons: network first (so updates show straight away), cache as fallback.
 // Other same-origin files: cache first.
-const CACHE = 'mvt-v4';
-const SHELL = ['./', 'index.html', 'assets/css/styles.css', 'assets/js/data.js', 'assets/js/app.js', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
+const CACHE = 'mvt-v5';
+const SHELL = ['./', 'index.html', 'assets/css/styles.css?v=5', 'assets/js/data.js?v=5', 'assets/js/app.js?v=5', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-const fresh = req => fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => caches.match(req));
+const fresh = req => fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => caches.match(req));
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
