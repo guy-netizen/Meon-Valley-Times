@@ -52,11 +52,11 @@ window.MVT = (() => {
     a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Sample feature: readers share photographs from family albums.'),
     a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Sample column: why spending a little locally goes a long way.'),
     a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'Sample story: the cradle of cricket gets an all-weather training space.'),
-    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'Sample partner content: the family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
+    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'Sample advertisement feature: the family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
       'When the Hall family opened their kitchen beside the Meon in 1976, Sunday lunch was the only meal they served. Fifty years on it is still the busiest day of the week, and almost everything on the plate comes from within ten miles of the river.',
       'The beef is from a farm above Exton, the vegetables from growers in Hambledon and the bread from a bakehouse in Swanmore. "If we can see it from the Downs, we will buy it," says head chef Sam Hall.',
       'This winter the kitchen is marking its anniversary with a set Sunday menu and a donation from every table to the Meon Valley Foodbank.',
-      'This is sample partner content for the prototype. In the live product it would be written with the partner, labelled clearly and kept separate from the newsroom’s own reporting.',
+      'This is a sample advertisement feature for the prototype. In the live product it would be written with the partner, labelled clearly and kept separate from the newsroom’s own reporting.',
     ] }),
     a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
   ];
@@ -96,5 +96,66 @@ window.MVT = (() => {
   };
   for (const [file, ids] of Object.entries(photos)) for (const id of ids) { const x = articles.find(a => a.id === id); if (x) x.photo = 'assets/img/photos/' + file + '.jpg'; }
 
-  return { SITE, sections, villages, articles, events, partners };
+  // Commercial proposition and pricing for Work with us.
+  // Working proposals only: every price here is to be approved before publication or payment.
+  // Edit prices in this one place. All prices exclude VAT.
+  const commercial = {
+    status: 'Proposed prices for this prototype, to be approved before publication.',
+    vatNote: 'All prices exclude VAT.',
+    packages: [
+      { id: 'basic', name: 'Basic business listing', monthly: null, annual: null, priceLabel: 'Free', tag: 'Start here',
+        who: 'Any local business, sole trader or home-based business',
+        inc: ['Business name, category and short description', 'Contact details, website and social links', 'Opening hours and areas served', 'Your logo or photograph', 'Checked by our team before publication'],
+        cta: { label: 'Add your business for free', href: '#add-business' } },
+      { id: 'enhanced', name: 'Enhanced business profile', monthly: 12, annual: 120,
+        who: 'Businesses that want to stand out in Discover local',
+        inc: ['Everything in the basic listing', 'Longer description and photo gallery', 'Featured offers and news on your profile', 'Higher placement in your category'] },
+      { id: 'supporter', name: 'Local business supporter', monthly: 60, annual: 600,
+        who: 'Independent shops, trades and services wanting more local customers',
+        inc: ['Everything in the enhanced profile', 'Business supporter badge', 'Regular promotional placements in our newsletter and on social media', 'Recognition as a supporter of independent local news'] },
+      { id: 'community', name: 'Community partner', monthly: 300, annual: 3000, tag: 'Partnership',
+        who: 'Established local employers and organisations',
+        inc: ['Everything in the business supporter package', 'Recognition as a community partner across our website and newsletter', 'Opportunities to share your stories and expertise', 'Involvement in community campaigns and initiatives', 'Regular reviews and performance reporting'] },
+      { id: 'principal', name: 'Principal partner', monthly: 600, annual: 6000, tag: 'Limited availability',
+        who: 'Organisations wanting the most prominent long-term presence',
+        inc: ['Everything in the community partner package', 'Principal partner recognition across the Meon Valley Times', 'A dedicated partnership plan agreed each year', 'First choice of feature and project partnerships', 'Quarterly reviews and reporting'] },
+    ],
+    features: [
+      { name: 'Weather', monthly: 100, desc: 'Be part of a daily check-in. Local weather appears on every page and in the app.' },
+      { name: 'The Valley Briefing', monthly: 125, desc: 'Start the day with local readers. Our 7am email edition goes straight to subscribers&rsquo; inboxes.' },
+      { name: 'What&rsquo;s on', monthly: 100, desc: 'Be there when people plan their week, on the listings page and the weekend round-up.' },
+      { name: 'Local sport', monthly: 100, desc: 'Back the clubs and teams at the heart of village life, with results, fixtures and stories.' },
+      { name: 'Nostalgia and heritage', monthly: 75, desc: 'Share in one of our most loved features: readers&rsquo; old photos and the valley&rsquo;s history.' },
+      { name: 'Local jobs and careers', monthly: 100, desc: 'Help local people find good work close to home, and be seen as a local employer.' },
+      { name: 'Discover local directory', monthly: 150, desc: 'Champion the whole local economy as the partner of our business directory.' },
+      { name: 'Meon Valley Heroes', monthly: 150, desc: 'Celebrate the people who make a difference, alongside stories readers love to share.' },
+    ],
+    featureNote: 'One exclusive partner per feature, subject to availability and agreed terms.',
+    projects: [
+      { name: 'A greener Meon Valley', desc: 'Support sustainability, environmental awareness and conservation in our communities.', img: 'volunteers', alt: 'Volunteers planting trees together on a misty hillside',
+        prices: [['Project partner', 'from £1,500'], ['Annual headline partner', 'from £3,000']] },
+      { name: 'Meon Valley Heroes', desc: 'Help celebrate the extraordinary people who make a difference to local life.', img: 'support', alt: 'A neighbour sharing a cup of tea with an older resident at her kitchen table',
+        prices: [['Annual feature partnership', '£1,800']] },
+      { name: 'Meon Valley calendar', desc: 'Celebrate the beauty and character of the Meon Valley through the eyes of local residents.', img: 'drone', alt: 'Rolling green downland and a chalk path above a valley village',
+        prices: [['Headline partner', 'from £500'], ['Supporting partner', 'from £100']] },
+      { name: 'Village in focus', desc: 'Celebrate the people, places and businesses that make our villages distinctive.',
+        prices: [['Village partner', 'from £350 per monthly feature'], ['Supporting opportunities', 'from £75']] },
+      { name: 'Meon Valley community awards', desc: 'Recognise the people, businesses and organisations making a positive local contribution.',
+        prices: [['Headline partner', '£2,500 (indicative)'], ['Category partnerships', 'from £350']] },
+      { name: 'Young Meon Valley', desc: 'Help give young people a voice and connect them with education, skills and career opportunities.',
+        prices: [['Project partner', 'from £1,000'], ['Annual programme partner', 'from £3,000']] },
+    ],
+    promotions: [
+      ['Basic event listing', 'Free'],
+      ['Featured event listing for seven days', '£25'],
+      ['Featured job listing for 30 days', '£50'],
+      ['Single newsletter promotional placement', '£35'],
+      ['Business announcement using supplied copy', '£95'],
+      ['Professionally written business feature', '£225'],
+      ['Business launch campaign', 'From £350'],
+      ['Seasonal promotional campaign', 'From £250'],
+    ],
+  };
+
+  return { SITE, sections, villages, articles, events, partners, commercial };
 })();
