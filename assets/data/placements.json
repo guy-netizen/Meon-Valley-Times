@@ -2006,6 +2006,50 @@
       "village": "Soberton"
     },
     {
+      "id": "VIL-SOUTHWICK-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Southwick: headline partner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Under the page introduction",
+      "format": "partner",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "After the first block of stories or listings",
+      "format": "leaderboard",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Southwick: sidebar rectangle",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB-2",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: lower banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Further down longer pages",
+      "format": "leaderboard",
+      "village": "Southwick"
+    },
+    {
       "id": "VIL-SWANMORE-PARTNER",
       "type": "exclusive",
       "house": null,
@@ -2224,50 +2268,6 @@
       "position": "Further down longer pages",
       "format": "leaderboard",
       "village": "West Meon"
-    },
-    {
-      "id": "VIL-WHITELEY-PARTNER",
-      "type": "exclusive",
-      "house": null,
-      "name": "Whiteley: headline partner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Under the page introduction",
-      "format": "partner",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "After the first block of stories or listings",
-      "format": "leaderboard",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-MREC",
-      "type": "rotating",
-      "house": "app",
-      "name": "Whiteley: sidebar rectangle",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Right-hand column on desktop",
-      "format": "mrec",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB-2",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: lower banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Further down longer pages",
-      "format": "leaderboard",
-      "village": "Whiteley"
     },
     {
       "id": "VIL-WICKHAM-PARTNER",

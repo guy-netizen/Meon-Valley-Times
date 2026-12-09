@@ -44,6 +44,13 @@ All configured in `assets/js/data.js`; existing placement references are unchang
 - **Village in focus** (`#village-in-focus`, `MVT.vifSchedule`): this month, next month with an invitation to contribute, list a business or partner, proposed schedule, and an archive that stays on each village page. Entries marked `proposed` are always labelled as not confirmed.
 - **Seasonal campaigns** (`MVT.campaigns`, `#c-<id>`): 18 time-bound campaigns hosted in existing sections. Only `launched` campaigns reach readers; active and starting-soon ones are highlighted on the homepage and their host page. After the end date, `archive` campaigns stay readable without a call to action. Each campaign with `ads` gets `CAMP-<ID>-PARTNER`, `-LB` and `-MREC` (Remembrance has none). The full programme is in `#inventory`.
 
+## About us and the coverage map (9 Dec)
+
+- `#about` follows Steve's current About us page (who we are, "This is our home too", funding, how to help, editorial commitments), adds Inform, Connect, Champion, the next chapter and the Local News Fund facts. It is marked as a draft for Steve: his original wording should replace these sentences where he prefers.
+- `coverageMap(id)` + `initMaps()` in `app.js` draw an interactive Leaflet map (vendored in `assets/vendor/leaflet`, BSD-2) on About us and Our villages, with an A to Z list as the accessible alternative. Markers are keyboard-focusable; Enter shows the name and a link to the village page.
+- Locations: `MVT.villageGeo` in `data.js`, converted from Ordnance Survey grid references (Wikipedia, BritishPlaceNames.uk). Tiles: `MVT.mapTiles`, currently OpenStreetMap's own server (attribution required, no guarantee, not for heavy use). Use a commercial or self-hosted tile provider for the live site.
+- The village list now matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
+
 ## Run it
 
 ```

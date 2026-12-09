@@ -307,6 +307,7 @@ function villagesView() {
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Our villages</p><h1>Our villages</h1><p>The Meon Valley is a collection of individual communities, each with its own character. Find news, events and businesses from yours.</p>
     <p class="pg-btns"><button class="btn-dark" data-open="villageSheet">${village ? 'Change my village' : 'Choose my village'}</button>${village ? `<a class="btn-line" href="${vLink(village)}">Go to ${esc(village)}</a>` : ''}</p></div>
     ${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
+  <section class="w-sec">${wHead('Explore the map')}${coverageMap('villagesMap', 'Map of our villages and towns')}</section>
   <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
   <p class="pg-note">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
   ${slot('VIL-HUB-LB')}
@@ -864,63 +865,113 @@ function workView() {
   </div>`;
 }
 
+/* ---------- Coverage map: reusable on About us and Our villages ----------
+   Leaflet (assets/vendor/leaflet, BSD-2) is loaded only when a map is on the page.
+   Every marker is a keyboard-focusable button; Enter opens the village name and a link to its page.
+   The alphabetical list underneath is the accessible alternative and works without the map. */
+let leafletP = null;
+const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, no) => {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/vendor/leaflet/leaflet.css'; document.head.appendChild(css);
+  const s = document.createElement('script'); s.src = 'assets/vendor/leaflet/leaflet.js'; s.onload = () => ok(window.L); s.onerror = no; document.head.appendChild(s);
+}));
+const BASE_VILLAGE = "Bishop's Waltham";
+const coverageMap = (id, title = 'Map of the communities we cover') => `<div class="cov">
+  <div class="cov-map" id="${id}" data-cov-map role="region" aria-label="${esc(title)}. Use the tab key to move between village markers, or use the list of villages below."><p class="cov-loading">Loading map&hellip;</p></div>
+  <p class="cov-note">Markers show the centre of each community, from Ordnance Survey grid references. The area shown is where we report most often, not a formal or administrative boundary. <span class="cov-key"><span class="mvt-pin base" aria-hidden="true"></span> Our base in Bishop&rsquo;s Waltham</span></p>
+  <nav class="cov-list" aria-label="Villages and towns we cover, A to Z"><h3>Villages and towns, A to Z</h3><ul>${[...villages].sort((a, b) => a.localeCompare(b)).map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul></nav></div>`;
+function initMaps() {
+  const els = [...document.querySelectorAll('[data-cov-map]:not(.ready)')]; if (!els.length) return;
+  loadLeaflet().then(L => els.forEach(el => {
+    if (!el.isConnected || el.classList.contains('ready')) return;
+    el.classList.add('ready'); el.innerHTML = '';
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    L.tileLayer(MVT.mapTiles.url, { attribution: MVT.mapTiles.attribution, maxZoom: MVT.mapTiles.maxZoom }).addTo(map);
+    const pts = villages.filter(v => MVT.villageGeo[v]).map(v => {
+      const g = MVT.villageGeo[v], n = inVillage(v).length, base = v === BASE_VILLAGE;
+      const m = L.marker([g.lat, g.lng], { title: v, alt: v, riseOnHover: true, icon: L.divIcon({ className: '', html: `<span class="mvt-pin${base ? ' base' : ''}"></span>`, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] }) }).addTo(map);
+      m.bindTooltip(esc(v), { direction: 'top', offset: [0, -10] });
+      m.bindPopup(`<div class="cov-pop"><b>${esc(v)}</b>${base ? '<span>Home of the Meon Valley Times</span>' : ''}<span>${n ? `${n} recent ${n === 1 ? 'story' : 'stories'}` : 'News, events and businesses'}</span><a href="${vLink(v)}">Go to the ${esc(v)} page &rsaquo;</a></div>`);
+      m.on('popupopen', () => m.getPopup().getElement()?.querySelector('a')?.focus({ preventScroll: true }));
+      const e = m.getElement(); if (e) { e.setAttribute('role', 'button'); e.setAttribute('aria-label', `${v}: show name and link`); }
+      return [g.lat, g.lng];
+    });
+    map.fitBounds(pts, { padding: [28, 28] });
+    // Wheel zoom only once someone has clicked or focused the map, so the page still scrolls past it.
+    map.on('focus click', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
+  })).catch(() => els.forEach(el => { el.innerHTML = '<p class="cov-loading">The map couldn&rsquo;t load. Use the list of villages below.</p>'; }));
+}
+
 function aboutView() {
-  const { P, sec, items, links, fig } = pg;
+  const { P, sec, links } = pg;
   const facts = [
-    ['Registered company name', 'Meon Valley Times Ltd'],
-    ['Company registration number', '<span class="tbc">[To be confirmed]</span>'],
-    ['Registered office address', '<span class="tbc">[To be confirmed]</span> Based in Bishop&rsquo;s Waltham.'],
-    ['Ownership', 'An independent commercial publication, founded and funded by its two founders. <span class="tbc">[Names to be confirmed]</span>'],
-    ['Local News Fund award', '<span class="tbc">[Details to be confirmed]</span>'],
-    ['Editorial responsibility', 'Steve Clark, Editor, has final responsibility for editorial decisions.'],
-    ['Editorial standards', 'We are not currently a member of the Independent Press Standards Organisation (IPSO). Our standards are informed by the Editors&rsquo; Code of Practice.'],
-    ['Editorial and commercial policies', '<a href="https://meonvalleytimes.co.uk/editorial-guidelines/">Editorial guidelines</a> &middot; <a href="#work-with-us">Commercial content and sponsorship policy</a>'],
-    ['Contact details', 'News and stories: <a href="mailto:newsdesk@meonvalleytimes.co.uk">newsdesk@meonvalleytimes.co.uk</a><br>Editor: <a href="mailto:editor@meonvalleytimes.co.uk">editor@meonvalleytimes.co.uk</a>'],
+    ['Company', 'Meon Valley Times Ltd, based in Bishop&rsquo;s Waltham'],
+    ['Company number and registered office', '<span class="tbc">[To be confirmed]</span>'],
+    ['Owners', 'The paper&rsquo;s two founders <span class="tbc">[names to be confirmed]</span>'],
+    ['Editor', 'Steve Clark, who has final responsibility for what we publish'],
   ];
-  const team = [['Steve Clark', 'Editor', 'editor@meonvalleytimes.co.uk'], ['Marie', '<span class="tbc">[Job title to be confirmed]</span>', ''], ['Andrea Wilcox', 'Commercial partnerships', 'andrea.wilcox@meonvalleytimes.co.uk']];
-  const toc = [['ab-purpose', 'Our purpose'], ['ab-more', 'More than local news'], ['ab-why', 'Why local journalism matters'], ['ab-future', 'A sustainable future'], ['ab-independence', 'Our independence'], ['ab-team', 'Meet the team'], ['ab-transparency', 'Ownership and funding'], ['ab-involved', 'Get involved']];
+  const toc = [['ab-who', 'Who we are'], ['ab-purpose', 'Our purpose'], ['ab-area', 'Our coverage area'], ['ab-next', 'The next chapter'], ['ab-funded', 'How we&rsquo;re funded'], ['ab-involved', 'Get involved'], ['ab-standards', 'Our editorial standards']];
+  const inv = [
+    ['Share your story', 'News, tips and things we should know about. We treat tips in confidence.', `<a href="${mail(contacts.news, 'Story for the Meon Valley Times')}">Email the newsdesk</a>`],
+    ['Submit a photograph', 'Through your lens is open all year.', '<a href="#t-lens">Share your photographs</a>'],
+    ['Write for us', 'Columns, reviews and community reports.', `<a href="${mail(contacts.editor, 'Writing for the Meon Valley Times')}">Email the editor</a>`],
+    ['Become a Community Correspondent', 'Report regularly on your own village. <span class="tbc">[Planned: not running yet]</span>', `<a href="${mail(contacts.editor, 'Community Correspondent')}">Register your interest</a>`],
+    ['Share your expertise', 'Know about council budgets, roads, planning or another specialist subject? Help us ask the right questions.', `<a href="${mail(contacts.editor, 'Specialist expertise')}">Email the editor</a>`],
+    ['Volunteer your time', 'Help with admin and the jobs behind the scenes.', `<a href="${mail(contacts.editor, 'Volunteering')}">Offer to help</a>`],
+    ['Tell us about a group or event', 'Free listings in What&rsquo;s on.', '<a href="#whats-on">Submit it on What&rsquo;s on</a>'],
+    ['Register your business for free', 'A free listing in Discover local.', '<a href="#add-business">Add your business</a>'],
+    ['Explore commercial partnerships', 'Advertising, sponsorship and business partnerships.', '<a href="#work-with-us">Work with us</a>'],
+    ['Subscribe to the newsletter', 'Free, every Friday.', '<a href="#newsletter">Sign up</a>'],
+    ['Support independent local journalism', 'Voluntary reader contributions.', '<a href="#support">Support MVT</a>'],
+  ];
   const main = `
-  <p class="pg-lede">Independent local news. Connected communities. Thriving local businesses.</p>
-  ${fig('assets/img/photos/drone.jpg', 'Rolling green downland and a chalk path above a valley village')}
-  ${P('The Meon Valley is home to a collection of individual communities, each with its own character, history and stories to tell. The Meon Valley Times exists to inform, connect and champion those communities.')}
-  ${P('We are an independent online newspaper, keeping local people informed, celebrating local achievements, asking important questions and giving a voice to the people, businesses and organisations that make this such a special place to live, work and visit.')}
-  ${P('Our journalism is free to read because we believe everyone should have access to reliable local news.')}
+  <p class="draft-note"><b>Draft for Steve.</b> This page follows the current About us page and keeps its sections and commitments. Wherever Steve prefers, his original wording should replace these sentences. Text in [brackets] is to be confirmed.</p>
 
-  ${sec('ab-purpose', 'Our purpose', items([['Inform', 'Providing independent, relevant and accessible local journalism, keeping people informed about the issues and decisions that affect their everyday lives.'], ['Connect', 'Bringing people, businesses and community organisations together, helping residents discover more of what&rsquo;s happening on their doorstep.'], ['Champion', 'Celebrating local life, supporting our local economy and giving a voice to the people and organisations making a positive difference in our communities.']]))}
+  ${sec('ab-who', 'Who we are', `${P('The Meon Valley Times is an independent online local newspaper for the Meon Valley and the communities around it. We&rsquo;re based in Bishop&rsquo;s Waltham.')}
+    ${P('We aren&rsquo;t part of a national newspaper group and we don&rsquo;t promote any political agenda. The paper is owned and run by people who live and work here, with real, personal connections to the villages and towns we write about.')}
+    ${P('We report fairly and accurately. We look into the issues that affect local people, and we hold councils and other public bodies to account. Just as importantly, we celebrate the people, businesses and organisations that make the valley what it is, and we give our communities a place to share their own stories and voices.')}
+    <blockquote class="home-too">This is our home too.</blockquote>`)}
 
-  ${sec('ab-more', 'More than local news', `${fig('assets/img/photos/volunteers.jpg', 'Volunteers planting trees together on a misty hillside')}
-    ${P('Being part of a community is about more than knowing what&rsquo;s happening. It&rsquo;s about feeling connected to the place you live and the people around you.')}
-    ${P('Our ambition is to make the Meon Valley Times an everyday resource for local life: somewhere you can discover what&rsquo;s happening in your village, find local businesses and services, explore places to visit, celebrate our heritage and get involved in community activities.')}
-    ${P('We want to help people discover more of what&rsquo;s on their doorstep and create more opportunities for residents, businesses and community organisations to connect.')}
-    ${links([['Discover local', '#discover-local'], ['What&rsquo;s on', '#whats-on'], ['Our villages', '#near-me'], ['Community news', '#s-goodnews']])}`)}
+  ${sec('ab-purpose', 'Our purpose: inform, connect, champion', `${P('Our editorial purpose is unchanged: independent, fair local news for the Meon Valley. These three principles describe how we put it into practice.')}
+    <dl class="principles"><dt>Inform</dt><dd>Keeping local people informed about what&rsquo;s happening on their doorstep, reporting on the decisions that affect their lives and asking important questions on behalf of our communities.</dd>
+    <dt>Connect</dt><dd>Bringing people, villages, community groups, schools and local organisations closer together, making it easier to discover what&rsquo;s happening and get involved.</dd>
+    <dt>Champion</dt><dd>Celebrating the people, places, stories and independent businesses that make the Meon Valley such a special place to live.</dd></dl>`)}
 
-  ${sec('ab-why', 'Why independent local journalism matters', `${P('Local journalism plays an important role in the life of a community. It helps people understand the decisions that affect them, holds those in positions of responsibility to account and shines a light on stories that might otherwise go untold.')}
-    ${P('It also celebrates the good things happening around us, from the achievements of local young people to the extraordinary contributions made by ordinary people every day. Without dedicated local journalism, many of these stories would never be told.')}
-    <blockquote>We believe our communities deserve an independent local voice and that everyone should be able to access it.</blockquote>`)}
+  ${sec('ab-area', 'Our coverage area', `${P('We cover 21 villages and towns in and around the Meon Valley, and we report on stories from further afield when they matter to people here. Explore the map, select a village and go straight to its page.')}
+    ${coverageMap('aboutMap')}`)}
 
-  ${sec('ab-future', 'Building a sustainable future', `${P('Producing independent local journalism takes time, expertise and resources. As an independent business, the Meon Valley Times is developing a sustainable model that brings together reader support, business partnerships and community initiatives.')}
-    ${P('We believe thriving local businesses and thriving local communities go hand in hand. By working together, we can create opportunities that help businesses grow, enrich local life and secure the future of independent journalism in the Meon Valley.')}
-    ${P('There are many ways to be part of that future, whether you&rsquo;re a reader who values local news, a small independent business looking to reach more customers or an established organisation wanting to make a meaningful contribution to the community.')}
-    <p class="pg-kicker">Good for local business. Good for our community.</p>
-    <p class="pg-btns"><a class="btn-dark" href="#support">Support local news</a><a class="btn-line" href="#work-with-us">Work with us</a></p>`)}
+  ${sec('ab-next', 'The next chapter', `${P('We&rsquo;re building on the foundations we&rsquo;ve already established to make the Meon Valley Times an even more useful part of everyday local life.')}
+    ${P('Alongside our independent news coverage, we want to create more opportunities for people to share their stories, discover their local area, celebrate the achievements of others and support the businesses and organisations that help our communities thrive.')}
+    ${P('From exploring the history of our villages to sharing photographs, celebrating local heroes and discovering what&rsquo;s happening nearby, we want everyone to feel they have a part to play.')}`)}
 
-  ${sec('ab-independence', 'Our commitment to independence', `${P('Editorial independence is fundamental to everything we do. Our editor is responsible for the stories we publish and the way they are reported. Our commercial partners, funding organisations and reader supporters do not determine our editorial decisions.')}
-    ${P('We are committed to accuracy, fairness, transparency and accountability. Paid promotional content is clearly identified and distinguished from independent editorial coverage. We welcome feedback from our readers and are committed to addressing concerns and correcting mistakes.')}
-    ${links([['Editorial guidelines', 'https://meonvalleytimes.co.uk/editorial-guidelines/'], ['Corrections and complaints', 'https://meonvalleytimes.co.uk/editorial-guidelines/'], ['Commercial content and sponsorship policy', '#work-with-us'], ['Contact the editorial team', 'mailto:editor@meonvalleytimes.co.uk']])}`)}
-
-  ${sec('ab-team', 'Meet the team', `${P('Behind the Meon Valley Times is a small, dedicated team with a shared passion for local journalism and community life. Together, we&rsquo;re working to build a publication that reflects the communities it serves, champions local life and secures a sustainable future for independent local journalism.')}
-    <div class="pg-team">${team.map(([n, r, e]) => `<div><div class="pg-portrait" role="img" aria-label="Photograph of ${n} to be supplied"></div><h3>${n}</h3><p class="pg-role">${r}</p><p class="tbc">[Biography to be supplied]</p>${e ? `<p class="pg-mail"><a href="mailto:${e}">${e}</a></p>` : ''}</div>`).join('')}</div>`)}
-
-  ${sec('ab-transparency', 'Ownership, funding and transparency', `${P('The Meon Valley Times is operated as an independent commercial publication. Our income comes from a combination of commercial partnerships, promotional opportunities, reader contributions and grant funding where available.')}
-    ${P('This income helps support the production of local journalism, the development of community resources and the ongoing operation of the publication. We believe transparency about how we operate and how we are funded is an important part of maintaining the trust of our readers and partners.')}
+  ${sec('ab-funded', 'How we&rsquo;re funded', `${P('We want to be open about how the paper is paid for. The Meon Valley Times was set up, and has so far been funded, by its two founders. Our aim has always been for it to be sustained by local advertising and sponsorship.')}
+    ${P('We have been awarded &pound;98,450 from the Local News Fund to help make the paper sustainable for the long term. The award pays for work on our digital systems, building commercial income, community engagement, journalism training and testing new ways of reaching readers. It does not pay for our day-to-day news reporting or routine running costs.')}
+    ${P('The award funds two temporary roles, a Community Engagement Editor and a Partnerships Manager, until the project ends in March 2027. We report on progress to the Department for Culture, Media and Sport. Our editorial decisions stay our own, independent of government and of any commercial partner.')}
+    <p><a href="https://meonvalleytimes.co.uk/local-news-fund-your-questions-answered/">Local News Fund: your questions answered</a></p>
+    <h3 class="ab-h3">What doesn&rsquo;t change</h3>
+    <ul class="pg-ticks"><li>Our news stays free to read, with no paywall.</li><li>No intrusive pop-up adverts and no clickbait.</li><li>Our journalism is independent. Advertisers, sponsors and funders have no say over what we report.</li><li>We&rsquo;re open about commercial relationships. Paid content is always labelled.</li></ul>
+    <h3 class="ab-h3">Good for local business. Good for our community.</h3>
+    ${P('Working with local businesses helps build a stronger, better-connected community, and it helps secure the long-term future of independent local journalism in the valley. There are two separate ways to help:')}
+    <dl class="routes"><dt><a href="#work-with-us">Work with us</a></dt><dd>Advertising, sponsorship and business partnerships. These are commercial arrangements, clearly labelled on the site.</dd>
+    <dt><a href="#support">Support MVT</a></dt><dd>Voluntary contributions from readers who value local news. They&rsquo;re kept separate from advertising and partnerships, and buy no commercial benefit.</dd></dl>
     <dl class="pg-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
 
-  ${sec('ab-involved', 'Be part of local life', `${P('The Meon Valley Times is here for everyone who lives, works, visits or runs a business in our communities. There are many ways to get involved.')}
-    ${items([['Stay informed', 'Sign up for our free newsletter and keep up to date with the stories that matter to you.', '<a class="btn-line sm" href="#newsletter">Sign up for free</a>'], ['Share your story', 'Tell us what&rsquo;s happening in your village, school, business or community organisation.', cfOpen('Tell us your story', 'news', { types: ['tip', 'news', 'letter', 'event', 'photo'], topic: 'About page' }, 'btn-line sm')], ['Discover local', 'Explore the businesses, places, events and experiences on your doorstep.', '<a class="btn-line sm" href="#discover-local">Explore the Meon Valley</a>'], ['Support local news', 'Help us keep independent local journalism accessible to everyone.', '<a class="btn-line sm" href="#support">Become a reader supporter</a>'], ['Work with us', 'Explore how your business or organisation can connect with local people, strengthen its presence and contribute to community life.', '<a class="btn-line sm" href="#work-with-us">Explore business partnerships</a>']])}
-    ${fig('assets/img/photos/nostalgia.jpg', 'A historic black and white photograph of a village market with families and a horse and cart', 'Illustrative image, generated with AI for this prototype.')}
-    <p class="pg-kicker">Together, we can help local life thrive.<br><span>Meon Valley Times &ndash; In the heart of your community.</span></p>`)}`;
-  const box = `<div class="pg-box"><h2>Got a story?</h2><p>Tell us what&rsquo;s happening in your village. We treat every tip in confidence.</p><p><a href="mailto:newsdesk@meonvalleytimes.co.uk">newsdesk@meonvalleytimes.co.uk</a></p><a class="btn-dark sm" href="#support">Support local news</a></div>`;
-  return pg.page('About us', 'About the Meon Valley Times', 'In the heart of your community. The independent local newspaper for the villages of the Meon Valley.', main, pg.side(toc, box));
+  ${sec('ab-involved', 'Get involved', `${P('The Meon Valley Times is written for the valley, and often with it. Here&rsquo;s how you can take part.')}
+    <ul class="involve">${inv.map(([t, d, l]) => `<li><b>${t}</b><span>${d}</span>${l}</li>`).join('')}</ul>`)}
+
+  ${sec('ab-standards', 'Our editorial standards', `${P('These are the commitments on our current About us page, in summary. The full wording is unchanged and stays available in our editorial guidelines. Nothing here replaces it.')}
+    <ul class="pg-ticks">
+      <li><b>Accuracy and corrections.</b> If we get something wrong, email us and we&rsquo;ll correct it quickly.</li>
+      <li><b>Fairness and independence.</b> We report fairly and we&rsquo;re politically independent.</li>
+      <li><b>Responsible reporting.</b> We don&rsquo;t name victims of crime or accidents until the police have formally released their details, and we take care with images of accidents and vehicles.</li>
+      <li><b>Complaints.</b> We acknowledge a complaint within seven working days and give a final decision within 21 working days.</li>
+      <li><b>The Editors&rsquo; Code.</b> We&rsquo;re not currently a member of IPSO, but our standards are informed by the Editors&rsquo; Code of Practice.</li>
+      <li><b>Comments.</b> Debate is welcome. Inappropriate comments are removed. Please don&rsquo;t name or speculate about victims.</li>
+      <li><b>Copyright.</b> Our content may not be reproduced without written permission, and we don&rsquo;t consent to scraping or AI training.</li></ul>
+    <p class="pg-btns"><a class="btn-dark" href="${contacts.guidelines}">Read our editorial guidelines</a><a class="btn-line" href="${contacts.guidelines}">Complaints policy</a></p>
+    <p class="tbc">[Complaints policy link to confirm: it currently sits with the editorial guidelines and the existing About us page.]</p>`)}`;
+  const box = `<div class="pg-box"><h2>Got a story?</h2><p>Tell us what&rsquo;s happening in your village. We treat every tip in confidence.</p><p><a href="${mail(contacts.news, 'Story for the Meon Valley Times')}">${contacts.news}</a></p><p>Editor: <a href="mailto:${contacts.editor}">${contacts.editor}</a></p></div>`;
+  return pg.page('About us', 'About the Meon Valley Times', 'In the heart of your community. An independent online newspaper for the Meon Valley, based in Bishop&rsquo;s Waltham.', main, pg.side(toc, box));
 }
 
 /* ---------- Get the app (reached from the strip, house promotions, menu and footer) ---------- */
@@ -999,6 +1050,7 @@ function render() {
   // Launched seasonal campaigns are highlighted on the page that hosts them.
   if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
   main.innerHTML = html;
+  initMaps();
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
   $('#support-band').hidden = h === 'support';
   const nk = NAV_OF(h); document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === nk); if (k === nk) el.setAttribute('aria-current', 'page'); });

@@ -29,7 +29,7 @@ window.MVT = (() => {
     { id: 'upper-meon', name: 'Upper Meon', villages: ['East Meon', 'West Meon', 'Warnford', 'Exton'] },
     { id: 'meon-centre', name: 'Droxford, Soberton and Hambledon', villages: ['Droxford', 'Meonstoke', 'Corhampton', 'Soberton', 'Newtown', 'Hambledon', 'Denmead'] },
     { id: 'bishops-waltham', name: "Bishop's Waltham and around", villages: ["Bishop's Waltham", 'Upham', 'Swanmore', 'Waltham Chase', 'Shirrell Heath', 'Shedfield', 'Curdridge'] },
-    { id: 'wickham', name: 'Wickham, Botley and Whiteley', villages: ['Wickham', 'Botley', 'Whiteley'] },
+    { id: 'wickham', name: 'Wickham, Botley and Southwick', villages: ['Wickham', 'Botley', 'Southwick'] },
   ];
   const villages = areas.flatMap(x => x.villages).sort((x, y) => x.localeCompare(y));
   const slug = v => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -161,6 +161,38 @@ window.MVT = (() => {
   const initiatives = [
     { id: 'village-in-focus', name: 'Village in focus', status: 'planned', intro: 'A recurring feature spending time in one village: its people, places, history and businesses.' },
   ];
+
+
+  /* ---------- Village locations for the coverage map ----------
+     Village centres converted from Ordnance Survey grid references (OSGB36 to WGS84, accurate to a few metres;
+     a 4-figure reference marks the centre of its 1 km square). src: 'wp' = the village's Wikipedia article,
+     'bpn' = BritishPlaceNames.uk. Checked 9 Dec 2026. They mark villages, not a formal coverage boundary. */
+  const villageGeo = {
+    "Bishop's Waltham": { lat: 50.95382, lng: -1.21195, grid: 'SU554174', src: 'wp' },
+    "Botley": { lat: 50.91278, lng: -1.261, grid: 'SU520128', src: 'wp' },
+    "Corhampton": { lat: 50.98074, lng: -1.13955, grid: 'SU6020', src: 'wp' },
+    "Curdridge": { lat: 50.92118, lng: -1.25061, grid: 'SU5277113792', src: 'wp' },
+    "Denmead": { lat: 50.90508, lng: -1.06486, grid: 'SU658121', src: 'wp' },
+    "Droxford": { lat: 50.96419, lng: -1.13647, grid: 'SU6073818662', src: 'wp' },
+    "East Meon": { lat: 50.99473, lng: -1.03171, grid: 'SU680221', src: 'wp' },
+    "Exton": { lat: 50.98472, lng: -1.13022, grid: 'SU611209', src: 'wp' },
+    "Hambledon": { lat: 50.93129, lng: -1.08141, grid: 'SU646150', src: 'wp' },
+    "Meonstoke": { lat: 50.97931, lng: -1.12889, grid: 'SU612203', src: 'wp' },
+    "Newtown": { lat: 50.91345, lng: -1.13234, grid: 'E461094 N113023', src: 'bpn' },
+    "Shedfield": { lat: 50.915, lng: -1.20913, grid: 'SU5569413135', src: 'wp' },
+    "Shirrell Heath": { lat: 50.92538, lng: -1.18617, grid: 'SU5729514307', src: 'wp' },
+    "Soberton": { lat: 50.94573, lng: -1.13021, grid: 'SU6120216615', src: 'wp' },
+    "Southwick": { lat: 50.8757, lng: -1.11117, grid: 'E462633 N108843', src: 'bpn' },
+    "Swanmore": { lat: 50.94282, lng: -1.18082, grid: 'SU576162', src: 'wp' },
+    "Upham": { lat: 50.97921, lng: -1.24428, grid: 'SU531202', src: 'wp' },
+    "Waltham Chase": { lat: 50.93663, lng: -1.19658, grid: 'SU565155', src: 'wp' },
+    "Warnford": { lat: 51.00436, lng: -1.11132, grid: 'SU624231', src: 'wp' },
+    "West Meon": { lat: 51.01227, lng: -1.08836, grid: 'SU640240', src: 'wp' },
+    "Wickham": { lat: 50.9006, lng: -1.18725, grid: 'SU572115', src: 'wp' },
+  };
+  /* Map tiles. OpenStreetMap's own tile server suits a prototype (attribution required, no service guarantee,
+     no heavy use). For the live site, switch url and attribution to a commercial or self-hosted provider. */
+  const mapTiles = { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 18 };
 
   /* ---------- Village in focus: rolling monthly feature ----------
      One entry per month. status: 'proposed' (not agreed, always labelled as such), 'confirmed', or 'published'.
@@ -308,5 +340,5 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, mapTiles };
 })();
