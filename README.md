@@ -36,6 +36,14 @@ Every invitation to contribute (homepage, Nostalgia, reader photographs, village
 
 A calm "Get the Meon Valley Times app" strip sits on the homepage (after Community contributions) and the Saved page, and readers can hide it. Unsold sidebar rectangles (every section, theme, guide, village and the article sidebar) fall back to an app house promotion. Every "Get the app" link uses the browser's own install prompt where it exists, otherwise it opens `#app`, which has steps for iPhone, Android and computers. None of it shows once the site is running as the installed app. The phone banner remains: phones only, third page view, dismissible.
 
+## Annual programme: photography, Village in focus, seasonal campaigns (9 Dec)
+
+All configured in `assets/js/data.js`; existing placement references are unchanged.
+
+- **Photography** (`#photography` in Local life) has two separate journeys. *Through your lens* (`#t-lens`, `MVT.lens`) is open all year: gallery with captions and credits, photograph of the month, in-page submission (Tally placeholder), optional partner. *Calendar photography competition* (`#t-calendar`, `MVT.competition`) is time-bound: dates, two age categories with six winners each, draft rules, judging, prizes, under-16 guardian permission, separate calendar reproduction permission, entry form placeholder, shortlist, winners and calendar sales sections. Unconfirmed values are `null` and show as "to be confirmed". Lens photos are never entered into the competition.
+- **Village in focus** (`#village-in-focus`, `MVT.vifSchedule`): this month, next month with an invitation to contribute, list a business or partner, proposed schedule, and an archive that stays on each village page. Entries marked `proposed` are always labelled as not confirmed.
+- **Seasonal campaigns** (`MVT.campaigns`, `#c-<id>`): 18 time-bound campaigns hosted in existing sections. Only `launched` campaigns reach readers; active and starting-soon ones are highlighted on the homepage and their host page. After the end date, `archive` campaigns stay readable without a call to action. Each campaign with `ads` gets `CAMP-<ID>-PARTNER`, `-LB` and `-MREC` (Remembrance has none). The full programme is in `#inventory`.
+
 ## Run it
 
 ```

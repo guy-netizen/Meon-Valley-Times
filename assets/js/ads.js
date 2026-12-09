@@ -72,6 +72,19 @@ window.MVT_ADS = (() => {
   add('VIL-HUB-LB', { name: 'Our villages: banner', page: 'Our villages', section: 'villages', position: 'Below the list of villages', format: 'leaderboard', house: 'listing' });
   add('VIF-PARTNER', { name: 'Village in focus: partner', page: 'Village in focus', section: 'villages', position: 'With each Village in focus feature', format: 'partner', type: 'exclusive' });
 
+  // Calendar photography competition: category and prize partners (the headline partner is LL-CALENDAR-PARTNER)
+  for (const [k, n] of [['U16', 'Under-16 category partner'], ['16PLUS', 'Age 16 and over category partner'], ['PRIZE', 'Prize partner']])
+    add(`LL-CALENDAR-${k}-PARTNER`, { name: `Calendar competition: ${n}`, page: SITE.themes.find(t => t.id === 'calendar').name, section: 'local-life', position: k === 'PRIZE' ? 'With the prizes' : 'With the category details', format: 'partner', type: 'exclusive', theme: 'calendar' });
+
+  // Seasonal campaigns: one partner, banner and rectangle per campaign, using the same components.
+  // Remembrance (ads: false) has none. Positions only appear while a campaign is launched.
+  for (const c of SITE.campaigns.filter(c => c.ads)) {
+    const k = `CAMP-${c.id.toUpperCase()}`, o = { page: c.name, section: 'campaigns', campaign: c.id };
+    add(`${k}-PARTNER`, { name: `${c.name}: campaign partner`, position: 'Under the campaign introduction', format: 'partner', type: 'exclusive', ...o });
+    add(`${k}-LB`, { name: `${c.name}: banner`, position: 'Between the campaign content blocks', format: 'leaderboard', ...o });
+    add(`${k}-MREC`, { name: `${c.name}: sidebar rectangle`, position: 'Right-hand column on desktop', format: 'mrec', house: 'app', ...o });
+  }
+
   /* ---------- Bookings (fictional samples) ----------
      kind        display (labelled Advertisement) or partner (labelled Supported by)
      placements  placement ids this booking can fill
@@ -82,7 +95,7 @@ window.MVT_ADS = (() => {
   const b = (o) => ({ kind: 'display', label: 'Advertisement', active: true, priority: 1, start: '2026-12-01', end: '2027-01-31', sample: true, desktopArt: null, mobileArt: null, url: '#', ...o });
   const bookings = [
     b({ id: 'BK-001', advertiser: 'Chalk Stream Kitchen', placements: ['HOME-TOP-SLB', 'DL-FOOD-LB'], priority: 3, creative: { img: img('chalk-stream'), head: 'Sunday roasts by the river', sub: 'Local beef, Hambledon veg, Swanmore bread. Book for Sundays in December.', cta: 'Book a table', tone: 'green' } }),
-    b({ id: 'BK-002', advertiser: 'Square Flowers', placements: ['HOME-RAIL-MREC-1', 'WO-HUB-LB', 'VIL-WICKHAM-LB'], priority: 2, creative: { img: img('florist'), head: 'Christmas wreaths, made in Wickham', sub: 'Order by 18 December for collection.', cta: 'Order a wreath', tone: 'red' } }),
+    b({ id: 'BK-002', advertiser: 'Square Flowers', placements: ['HOME-RAIL-MREC-1', 'WO-HUB-LB', 'VIL-WICKHAM-LB', 'CAMP-FESTIVE-EVENTS-LB'], priority: 2, creative: { img: img('florist'), head: 'Christmas wreaths, made in Wickham', sub: 'Order by 18 December for collection.', cta: 'Order a wreath', tone: 'red' } }),
     b({ id: 'BK-003', advertiser: 'Hillside Builders', placements: ['HOME-MID-LB', 'DL-HOMES-LB', 'DL-HUB-LB-2', 'LL-HEROES-LB'], priority: 2, creative: { img: img('builder'), head: 'Extensions and restorations, done properly', sub: 'Flint, brick and oak. Free home survey across the valley.', cta: 'Book a survey', tone: 'slate' } }),
     b({ id: 'BK-004', advertiser: 'Meon Accountancy', placements: ['ART-RAIL-MREC', 'VIL-WICKHAM-MREC', 'LL-HEROES-MREC'], categories: ['business', 'council', 'news', 'education', 'environment', 'sport', 'opinion', 'goodnews'], creative: { img: img('accountant'), head: 'Self-assessment, sorted', sub: 'Free 20-minute tax review in Wickham before 31 January.', cta: 'Book a review', tone: 'navy' } }),
     b({ id: 'BK-005', advertiser: 'Downland Motors', placements: ['ART-INLINE-MREC', 'DL-HUB-LB'], creative: { img: img('garage'), head: 'Winter car check, £25', sub: 'Tyres, battery, lights and fluids. Droxford.', cta: 'Book your check', tone: 'slate' } }),
@@ -101,6 +114,7 @@ window.MVT_ADS = (() => {
     b({ id: 'PT-005', kind: 'partner', label: 'Supported by', advertiser: 'The Drovers Arms', placements: ['WO-HUB-PARTNER'], logo: { text: 'The Drovers Arms', sub: 'West Meon', tone: 'olive' }, desc: 'Village pub and community venue.' }),
     b({ id: 'PT-006', kind: 'partner', label: 'Supported by', advertiser: 'Meon Accountancy', placements: ['DL-HUB-PARTNER'], logo: { text: 'Meon Accountancy', sub: 'Wickham', tone: 'navy' }, desc: 'Accountants to local sole traders and family firms.' }),
     b({ id: 'PT-007', kind: 'partner', label: 'Supported by', advertiser: 'Hillside Builders', placements: ['VIF-PARTNER'], logo: { text: 'Hillside Builders', sub: "Bishop's Waltham", tone: 'slate' }, desc: 'Builders restoring flint and brick homes across the valley.' }),
+    b({ id: 'PT-008', kind: 'partner', label: 'Supported by', advertiser: 'The Drovers Arms', placements: ['CAMP-CHRISTMAS-DINING-PARTNER'], start: '2026-11-01', end: '2026-12-31', logo: { text: 'The Drovers Arms', sub: 'West Meon', tone: 'olive' }, desc: 'Village pub serving Christmas lunches through December.' }),
   ];
 
   const house = {

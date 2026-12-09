@@ -86,7 +86,7 @@ window.MVT = (() => {
     { title: 'Christmas tree festival', when: '2026-12-13', time: '10am', where: "Bishop's Waltham", cat: 'Family', free: true, sample: true, seasonal: true },
     { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham', cat: 'Family', free: true, sample: true, seasonal: true },
     { title: 'Wreath-making evening', when: '2026-12-16', time: '7pm', where: 'Wickham', cat: 'Workshop', free: false, sample: true, seasonal: true, featured: 'Square Flowers' },
-    { title: 'New Year walk on the Meon Valley Trail', when: '2027-01-01', time: '10am', where: 'West Meon', cat: 'Outdoors', free: true, sample: true, seasonal: true },
+    { title: 'New Year walk on the Meon Valley Trail', when: '2027-01-01', time: '10am', where: 'West Meon', cat: 'Outdoors', free: true, sample: true, seasonal: true, tags: ['new-year'] },
   ];
 
   // All partners and adverts are sample placements for the prototype.
@@ -152,8 +152,8 @@ window.MVT = (() => {
     { id: 'heroes', name: 'Meon Valley Heroes', status: 'planned', img: 'support', alt: 'A neighbour sharing a cup of tea with an older resident at her kitchen table', intro: 'Celebrating the people who quietly make a difference.' },
     { id: 'our-stories', name: 'Our valley, our stories', status: 'planned', intro: 'Readers&rsquo; own stories, in their own words.' },
     { id: 'why-we-love', name: 'Why we love the Meon Valley', status: 'planned', intro: 'The places, people and moments that make it home.' },
-    { id: 'lens', name: 'Through your lens', status: 'planned', img: 'lens', intro: 'Readers&rsquo; photographs of the valley.' },
-    { id: 'calendar', name: 'Meon Valley photography calendar', status: 'planned', intro: 'A year of the valley, photographed by readers.' },
+    { id: 'lens', name: 'Through your lens', status: 'live', group: 'photography', img: 'lens', alt: 'A woman photographing misty downland at sunrise while her son points at the view', intro: 'Readers&rsquo; photographs of the valley, shared all year round. No competition, no deadlines.' },
+    { id: 'calendar', name: 'Meon Valley calendar photography competition', status: 'planned', group: 'photography', img: 'drone', alt: 'Aerial view of the Meon Valley in morning mist', intro: 'An annual competition to choose the photographs for next year&rsquo;s printed Meon Valley calendar.' },
     { id: 'young', name: 'Young Meon Valley', status: 'planned', intro: 'A voice for young people, and a route into local opportunities.' },
     { id: 'awards', name: 'Community awards', status: 'planned', intro: 'Recognising the people, businesses and groups making a positive local contribution.' },
     { id: 'groups', name: 'Community groups and volunteering', status: 'planned', intro: 'Clubs, societies and volunteering opportunities across the valley.' },
@@ -161,6 +161,75 @@ window.MVT = (() => {
   const initiatives = [
     { id: 'village-in-focus', name: 'Village in focus', status: 'planned', intro: 'A recurring feature spending time in one village: its people, places, history and businesses.' },
   ];
+
+  /* ---------- Village in focus: rolling monthly feature ----------
+     One entry per month. status: 'proposed' (not agreed, always labelled as such), 'confirmed', or 'published'.
+     articles: ids of the published feature's stories; they stay on the village page permanently as its archive. */
+  const vifSchedule = [
+    { month: '2026-12', village: 'Wickham', status: 'proposed', articles: [] },
+    { month: '2027-01', village: 'Droxford', status: 'proposed', articles: [] },
+    { month: '2027-02', village: 'Denmead', status: 'proposed', articles: [] },
+    { month: '2027-03', village: 'West Meon', status: 'proposed', articles: [] },
+  ];
+
+  /* ---------- Photography: two separate activities ----------
+     Through your lens is ongoing reader participation (online publication permission only).
+     The calendar competition is time-bound, has its own entry journey and separate reproduction permission.
+     Nothing sent to Through your lens is entered into the competition. */
+  const lens = {
+    tally: null, // Tally form id for photograph submissions, once built
+    // Sample gallery for the prototype: AI images standing in for approved reader photographs.
+    gallery: [
+      { img: 'drone', caption: 'Flying the drone above the frost', place: 'Old Winchester Hill', month: 'December 2026', approved: '2026-12-07' },
+      { img: 'chalk-stream', caption: 'Sunday lunch being plated by the river', place: 'Droxford', month: 'December 2026', approved: '2026-12-05' },
+      { img: 'carols', caption: 'Lights going up on the square', place: 'Wickham', month: 'December 2026', approved: '2026-12-03' },
+      { img: 'village', caption: 'Neighbours stopping for a chat in the lane', place: 'West Meon', month: 'November 2026', approved: '2026-11-28' },
+      { img: 'volunteers', caption: 'Planting day on the downs', place: 'Exton', month: 'November 2026', approved: '2026-11-24' },
+      { img: 'street', caption: 'Saturday morning on the high street', place: "Bishop's Waltham", month: 'November 2026', approved: '2026-11-20' },
+    ],
+    ofTheMonth: { img: 'drone', month: 'December 2026', caption: 'Flying the drone above the frost', place: 'Old Winchester Hill' },
+  };
+  const competition = {
+    id: 'calendar-2028', name: 'Meon Valley calendar photography competition', calendarYear: 2028, status: 'proposed',
+    // All dates are placeholders until agreed. null shows as "date to be confirmed".
+    dates: { opens: null, closes: null, shortlist: null, winners: null, calendarOnSale: null },
+    categories: [
+      { id: 'u16', name: 'Under 16', winners: 6, note: 'Entries need permission from a parent or guardian.' },
+      { id: '16plus', name: 'Age 16 and over', winners: 6, note: '' },
+    ],
+    prizes: null,        // to be confirmed
+    tally: null,         // dedicated entry form, once built
+    shortlist: [], winners: [],
+    calendar: { available: false, price: null, where: null },
+  };
+
+  /* ---------- Seasonal campaigns: the annual programme ----------
+     Time-bound and hosted inside existing sections (never new navigation).
+     launched: false keeps a campaign off the public site entirely. Dates are indicative until agreed;
+     moveable dates (Mothering Sunday, Easter, Father's Day) are set for 2027 and change each year.
+     ads: false means no advertising or partner positions (used for Remembrance).
+     After `end`, a launched campaign with archive: true stays readable but its call to action is removed. */
+  const campaigns = [
+    { id: 'new-year-wellbeing', name: 'New Year and wellbeing', host: 'g-health', start: '2027-01-01', end: '2027-01-31', intro: 'Fresh starts: walks, classes, local practitioners and ways to feel well this winter.', cta: ['Find local wellbeing', '#g-health'] },
+    { id: 'valentines', name: "Valentine's Day", host: 'g-food', start: '2027-02-01', end: '2027-02-14', intro: 'Somewhere local for a meal, and gifts from independent shops.', cta: ['Book somewhere local', '#g-food'] },
+    { id: 'mothers-day', name: "Mother's Day", host: 'g-shopping', start: '2027-02-21', end: '2027-03-07', intro: 'Mothering Sunday ideas from local florists, cafés and shops.', cta: ['Find a local gift', '#g-shopping'] },
+    { id: 'easter', name: 'Easter', host: 'whats-on', start: '2027-03-15', end: '2027-03-29', intro: 'Egg hunts, services and family days out across the valley.', cta: ['See Easter events', '#whats-on'] },
+    { id: 'spring-homes', name: 'Spring homes and gardens', host: 'g-homes', start: '2027-03-01', end: '2027-04-30', intro: 'Gardens, trades and home projects as the days get longer.', cta: ['Find local trades', '#g-homes'] },
+    { id: 'may-bank-holidays', name: 'May bank holidays', host: 'whats-on', start: '2027-04-26', end: '2027-05-31', intro: 'What&rsquo;s on over the two May bank holiday weekends.', cta: ['See what&rsquo;s on', '#whats-on'] },
+    { id: 'fathers-day', name: "Father's Day", host: 'g-shopping', start: '2027-06-06', end: '2027-06-20', intro: 'Gifts, pub lunches and days out for Father&rsquo;s Day.', cta: ['Find a local gift', '#g-shopping'] },
+    { id: 'fetes-festivals', name: 'Village fêtes and festivals', host: 'whats-on', start: '2027-06-01', end: '2027-09-15', intro: 'Every fête, show and festival we know about, village by village.', cta: ['List your fête', '#wo-submit'] },
+    { id: 'summer-holidays', name: 'Summer holidays', host: 'g-things-to-do', start: '2027-07-19', end: '2027-09-01', intro: 'Things to do with children over the long summer break.', cta: ['Plan a day out', '#g-things-to-do'] },
+    { id: 'back-to-school', name: 'Back to school', host: 's-education', start: '2027-08-16', end: '2027-09-15', intro: 'School news, uniforms, clubs and the new term across the valley.', cta: ['Read school news', '#s-education'] },
+    { id: 'harvest-autumn', name: 'Harvest and autumn', host: 'local-life', start: '2027-09-15', end: '2027-10-31', intro: 'Harvest festivals, farm shops and autumn walks.', cta: ['Share your harvest news', '#local-life'] },
+    { id: 'halloween', name: 'Halloween', host: 'whats-on', start: '2027-10-15', end: '2027-10-31', intro: 'Pumpkin picking, trails and family events.', cta: ['See Halloween events', '#whats-on'] },
+    { id: 'bonfire-night', name: 'Bonfire Night', host: 'whats-on', start: '2027-10-25', end: '2027-11-06', intro: 'Organised firework displays and bonfires near you.', cta: ['Find a display', '#whats-on'] },
+    { id: 'remembrance', name: 'Remembrance', host: 't-nostalgia', start: '2027-11-01', end: '2027-11-14', intro: 'Services, parades and the stories of those the valley remembers.', cta: ['Share a family story', '#t-nostalgia'], ads: false },
+    { id: 'christmas-shopping', name: 'Christmas shopping', host: 'g-shopping', start: '2026-11-15', end: '2026-12-24', intro: 'Shop local this Christmas: independent shops, makers and markets.', cta: ['Find local shops', '#g-shopping'] },
+    { id: 'christmas-dining', name: 'Christmas dining', host: 'g-food', start: '2026-11-01', end: '2026-12-31', intro: 'Christmas lunches, festive menus and places to book across the valley.', cta: ['Book Christmas dining', '#g-food'], launched: true, archive: true, guide: 'food' },
+    { id: 'festive-events', name: 'Festive events', host: 'whats-on', start: '2026-11-20', end: '2027-01-01', intro: 'Carols, lights, markets and pantomimes across the Meon Valley.', cta: ['List a festive event', '#wo-submit'], launched: true, archive: true, events: 'seasonal' },
+    { id: 'new-years-eve', name: "New Year's Eve", host: 'whats-on', start: '2026-12-20', end: '2027-01-01', intro: 'Parties, quiet pub nights and New Year&rsquo;s Day walks.', cta: ['List a New Year event', '#wo-submit'], launched: true, archive: true, events: 'new-year' },
+  ].map(c => ({ launched: false, archive: false, ads: true, indicative: true, ...c }));
+
 
   /* ---------- Discover local guides ---------- */
   const guides = [
@@ -239,5 +308,5 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, guides, tools, contacts };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts };
 })();

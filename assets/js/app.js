@@ -1,5 +1,5 @@
 {
-const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, guides, tools, contacts } = window.MVT;
+const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts } = window.MVT;
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const TODAY = new Date(2026, 11, 9); // prototype "today", matches scraped content
@@ -204,7 +204,7 @@ function home() {
       <ul><li><b>Inform</b> Independent local journalism you can trust.</li><li><b>Connect</b> Local people, businesses and communities.</li><li><b>Champion</b> The people and places that make local life special.</li></ul>
       <a class="more" href="#about">About the Meon Valley Times &rsaquo;</a></div>
   </div></section>
-  <div class="wrap">${slot('HOME-MID-LB')}</div>
+  <div class="wrap">${campStrip()}${slot('HOME-MID-LB')}</div>
 
   <div class="wrap">
     <section class="w-sec w-villages" aria-labelledby="hVil">
@@ -215,6 +215,7 @@ function home() {
           <div class="areas">${areaChips}</div>
           <button class="btn-line" data-open="villageSheet">${village ? 'Change my village' : 'Choose my village'}</button></div>
       </div>
+      ${vifNow().cur || vifNow().next ? `<div class="vif-home">${wHead('Village in focus', '#village-in-focus', '', 'About Village in focus')}${vifBlock()}</div>` : ''}
     </section>
   </div>
 
@@ -251,12 +252,12 @@ function home() {
 
   <div class="wrap">
     <section class="w-sec w-lens" aria-labelledby="hLens">
-      ${wHead('<span id="hLens">Reader photographs</span>')}
+      ${wHead('<span id="hLens">Reader photographs</span>', '#photography', '', 'Photography')}
       <div class="lens">
         ${photo('lens', 'A woman photographing misty downland at sunrise while her son points at the view', 'lens-img')}
         <div><h3>The valley through your lens</h3><p>Sunrise over the Downs, a heron on the Meon, the village fête in full swing. We&rsquo;d love to see the valley as you see it and share the best of your photographs with readers.</p>
-          <p class="note">We&rsquo;re planning a regular showcase of readers&rsquo; photographs. Until it launches, send yours to the newsdesk with your name and where it was taken.</p>
-          ${cfOpen('Send us a photograph', 'photo', { types: ['photo'], topic: 'Reader photographs' }, 'btn-dark')}</div>
+          <p class="note">Through your lens is open all year: no competition and no deadlines. Our annual <a href="#t-calendar">calendar photography competition</a> is separate, with its own entry form.</p>
+          <p class="pg-btns">${cfOpen('Share your photographs', 'photo', { types: ['photo'], topic: 'Through your lens' }, 'btn-dark')}<a class="btn-line" href="#t-lens">See readers&rsquo; photographs</a></p></div>
       </div>
     </section>
   </div>
@@ -309,7 +310,7 @@ function villagesView() {
   <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
   <p class="pg-note">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
   ${slot('VIL-HUB-LB')}
-  <section class="w-sec">${wHead('Village in focus')}<div class="planned"><p class="tag-dev">In development</p><p>${initiatives[0].intro} Each edition will appear on the village&rsquo;s own page and in the newsletter. It isn&rsquo;t running yet.</p>${cfOpen('Suggest your village', 'news', { types: ['news'], topic: 'Village in focus suggestion' }, 'btn-line sm')}</div>${preview() ? `<p class="preview-note">Preview: Village in focus partner recognition, shown with each feature once it launches.</p>${partnerBox('VIF-PARTNER')}` : ''}</section></div>`;
+  <section class="w-sec">${wHead('Village in focus', '#village-in-focus', '', 'About Village in focus')}${vifBlock()}${partnerBox('VIF-PARTNER', vifNow().cur ? { village: vifNow().cur.village } : {})}</section></div>`;
 }
 
 function villageView(s) {
@@ -320,12 +321,14 @@ function villageView(s) {
   const biz = partners.filter(p => p.village === v);
   return `<div class="wrap"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#villages">Our villages</a> &rsaquo; ${esc(area.name)}</p><h1>${esc(v)}</h1><p>News, events and local businesses from ${esc(v)}.</p>
     <p class="pg-btns">${village === v ? `<span class="chip" aria-pressed="true">Your village</span>` : `<button class="btn-line sm" data-village="${esc(v)}" data-set-home>Make ${esc(v)} my village</button>`}</p></header>
+  ${(() => { const { cur, next } = vifNow(); return cur && cur.village === v ? `<section class="vif-banner"><p class="kicker">Village in focus &middot; ${monthName(cur.month)}</p><h2>${esc(v)} is this month&rsquo;s Village in focus ${vifState(cur)}</h2><a class="btn-line sm" href="#village-in-focus">About Village in focus</a></section>` : next && next.village === v ? `<section class="vif-banner next"><div class="vif-pair one">${vifInvite(next)}</div></section>` : ''; })()}
   ${ads.partner(ctx)}
   <section class="two-col w-sec"><div>
     ${l.length ? `${wHead('Latest from ' + esc(v))}<div class="grid3 cards-soft">${l.slice(0, 6).map(a => card(a)).join('')}</div>` : ''}
     ${ads.lb(ctx)}
     ${near.length ? `${wHead(l.length ? 'Nearby' : 'Latest from nearby villages')}<div class="grid3 cards-soft">${near.slice(0, 3).map(a => card(a)).join('')}</div>` : ''}
   </div><aside class="rail">${ads.mrec(ctx)}${contributeBox('Something happening in ' + esc(v) + '?', 'Send us your news, photos and events. We read everything.', 'News from ' + v)}</aside></section>
+  ${vifSchedule.some(e => e.village === v && e.articles.length && e.month < TODAY_S.slice(0, 7)) ? `<section class="w-sec">${wHead('Village in focus archive')}${vifArchive(vifNow().past, v)}</section>` : ''}
   ${ev.length ? `<section class="w-sec">${wHead("What's on in " + esc(v), '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div></section>` : ''}
   ${biz.length ? `<section class="w-sec">${wHead('Local businesses', '#discover-local')}<div class="partners">${biz.map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div></a>`).join('')}</div></section>` : ''}
   ${ads.lb2(ctx)}
@@ -334,10 +337,10 @@ function villageView(s) {
 
 /* ---------- Local life hub ---------- */
 function localLifeView() {
-  const live = liveThemes(), planned = themes.filter(t => !live.includes(t));
+  const live = liveThemes().filter(t => !t.group), planned = themes.filter(t => !live.includes(t) && !t.group);
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Local life</p><h1>Local life</h1><p>Good news, heritage and the people and places that make the Meon Valley special.</p></div>
     ${photo('street', 'Neighbours sharing a laugh outside a greengrocer on a market town high street')}</header>
-  <section class="w-sec"><div class="theme-cards">${live.map(t => { const a = inTheme(t.id); return `<a class="theme-card ${t.tone || ''}" href="#t-${t.id}">${t.img ? `<img src="${P(t.img)}"${FB[t.img] ? ` data-fb="${P(FB[t.img])}"` : ''} alt="" loading="lazy">` : ''}<div><h2>${esc(t.name)}</h2><p>${t.intro}</p><small>${a.length} ${a.length === 1 ? 'story' : 'stories'}</small></div></a>`; }).join('')}</div>
+  ${campStrip('local-life')}<section class="w-sec"><div class="theme-cards"><a class="theme-card" href="#photography"><img src="${P('lens')}" alt="" loading="lazy"><div><h2>Photography</h2><p>Through your lens, open all year, and the annual calendar photography competition.</p><small>${lens.gallery.length} recent photographs</small></div></a>${live.map(t => { const a = inTheme(t.id); return `<a class="theme-card ${t.tone || ''}" href="#t-${t.id}">${t.img ? `<img src="${P(t.img)}"${FB[t.img] ? ` data-fb="${P(FB[t.img])}"` : ''} alt="" loading="lazy">` : ''}<div><h2>${esc(t.name)}</h2><p>${t.intro}</p><small>${a.length} ${a.length === 1 ? 'story' : 'stories'}</small></div></a>`; }).join('')}</div>
   <p class="pg-note">Pictures are illustrative images, generated with AI for this prototype.</p></section>
   <section class="w-sec">${wHead('In development')}<div class="planned"><p>We&rsquo;re developing more regular features for Local life. They aren&rsquo;t running yet, and each will appear here once it has its first stories.</p><ul class="dev-list">${planned.map(t => `<li><b>${esc(t.name)}</b><span>${t.intro}</span></li>`).join('')}</ul>${cfOpen('Suggest a story or idea', 'news', { types: ['news', 'tip'], topic: 'Local life idea' }, 'btn-line sm')}</div></section></div>`;
 }
@@ -347,6 +350,8 @@ function localLifeView() {
    introduction, image, automatically populated stories, partner recognition or advertising (optional, kept to the side),
    calls to action, Tally contribution form (when available) and newsletter sign-up. */
 function themeView(id) {
+  if (id === 'lens') return lensView();
+  if (id === 'calendar') return competitionView();
   const t = themeOf(id); if (!t) return localLifeView();
   const l = [...inTheme(id)].sort((x, y) => !!y.photo - !!x.photo), live = t.status === 'live' && l.length;
   const ads = S('LL-' + id.toUpperCase()), ctx = { theme: id };
@@ -363,14 +368,123 @@ function themeView(id) {
 }
 
 
+/* ---------- Annual programme: Village in focus, photography and seasonal campaigns ---------- */
+const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthName = m => `${MONTHS_L[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
+const fmtD = (d, tbc = 'Date to be confirmed') => d ? `${+d.slice(8, 10)} ${MONTHS_L[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : tbc;
+const daysTo = d => Math.round((new Date(d + 'T12:00') - new Date(TODAY_S + 'T12:00')) / 864e5);
+const propTag = (t = 'Proposed, not yet confirmed') => `<span class="tag-prop">${t}</span>`;
+
+/* Village in focus */
+const vifNow = () => { const m = TODAY_S.slice(0, 7), i = vifSchedule.findIndex(x => x.month === m); return { cur: vifSchedule[i], next: vifSchedule[i + 1], later: vifSchedule.slice(i + 2), past: vifSchedule.filter(x => x.month < m) }; };
+const vifState = e => e.status === 'proposed' ? propTag() : '';
+const vifInvite = (e, full = true) => `<div class="vif-card next"><p class="vif-when">Next month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
+  <p>Live, work or volunteer in ${esc(e.village)}? Help shape the feature: tell us about the people, groups, places and stories we shouldn&rsquo;t miss.</p>
+  <p class="pg-btns">${cfOpen('Contribute to the feature', 'news', { types: ['news', 'photo', 'tip', 'event'], topic: `Village in focus: ${e.village}, ${monthName(e.month)}` }, 'btn-dark sm')}</p>
+  ${full ? `<ul class="vif-more"><li><a href="#add-business" data-src="vif-${slug(e.village)}">Run a business in ${esc(e.village)}? List it free</a></li><li><a href="#work-with-us">Support the ${esc(e.village)} feature as a partner</a></li></ul>` : ''}</div>`;
+const vifCur = e => `<div class="vif-card"><p class="vif-when">This month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
+  <p>${e.articles.length ? `${e.articles.length} stories from ${esc(e.village)} this month.` : `Stories, people and places from ${esc(e.village)} will appear here and on the village page as the feature is published.`}</p><a class="btn-line sm" href="${vLink(e.village)}">Go to ${esc(e.village)}</a></div>`;
+const vifArchive = (list, v) => { const l = list.filter(e => e.articles.length && (!v || e.village === v)); return l.length ? `<ul class="vif-arch">${l.map(e => `<li><b>${esc(e.village)}, ${monthName(e.month)}</b>${e.articles.map(id => articles.find(a => a.id === id)).filter(Boolean).map(a => `<a href="${link(a)}">${esc(a.title)}</a>`).join('')}</li>`).join('')}</ul>` : `<p class="muted">Past features will be kept here and on each village&rsquo;s own page, so they stay part of the village archive.</p>`; };
+const vifBlock = () => { const { cur, next } = vifNow(); if (!cur && !next) return ''; return `<div class="vif-pair">${cur ? vifCur(cur) : ''}${next ? vifInvite(next, false) : ''}</div>`; };
+function vifView() {
+  const { cur, next, later, past } = vifNow(), ctx = cur ? { village: cur.village } : {};
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#villages">Our villages</a> &rsaquo; Village in focus</p><h1>Village in focus</h1><p>${initiatives[0].intro} A new village each month, chosen with the community.</p></div>${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
+  ${partnerBox('VIF-PARTNER', ctx)}
+  <section class="w-sec"><div class="vif-pair">${cur ? vifCur(cur) : ''}${next ? vifInvite(next) : ''}</div><p class="pg-note">Featured villages and months are a proposed schedule and may change.</p></section>
+  ${later.length ? `<section class="w-sec">${wHead('Coming up')}<ul class="vif-list">${later.map(e => `<li><span>${monthName(e.month)}</span><a href="${vLink(e.village)}">${esc(e.village)}</a>${vifState(e)}</li>`).join('')}</ul></section>` : ''}
+  <section class="w-sec">${wHead('Previous features')}${vifArchive(past)}</section>
+  <section class="w-sec">${wHead('How it works')}<div class="pg-items vif-how"><div><h3>Announced a month ahead</h3><p>Each month we name the next village, so residents, groups and businesses can get involved early.</p></div><div><h3>Written with the village</h3><p>Send us stories, photographs, events and people to meet. Everything is checked and edited by our journalists.</p></div><div><h3>Kept for good</h3><p>Every feature stays on the village&rsquo;s page as part of its permanent archive.</p></div></div></section></div>`;
+}
+
+/* Photography: two separate activities */
+const PHOTO_CREDIT = 'Reader&rsquo;s name';
+const lensFig = (g, cls = '') => `<figure class="lens-fig ${cls}"><img src="${P(g.img)}"${FB[g.img] ? ` data-fb="${P(FB[g.img])}"` : ''} alt="${esc(g.caption)}" loading="lazy"><figcaption><b>${esc(g.caption)}</b><span>${esc(g.place)} &middot; Photo: ${PHOTO_CREDIT}</span></figcaption></figure>`;
+const lensSample = '<p class="pg-note">Sample gallery: illustrative AI images standing in for readers&rsquo; photographs. Real entries will show the photographer&rsquo;s name.</p>';
+const compPromo = () => `<div class="give cross"><p class="kicker">Separate annual competition</p><h3>${esc(competition.name)}</h3><p>Once a year we choose twelve photographs for the printed Meon Valley calendar. It has its own entry form, rules and permissions. Photographs shared through Through your lens aren&rsquo;t entered automatically.</p><a class="btn-line sm" href="#t-calendar">About the competition</a></div>`;
+const lensPromo = () => `<div class="give cross"><p class="kicker">Open all year</p><h3>Through your lens</h3><p>Share any photograph of the valley, any time. No competition, no deadlines and no forms to sign.</p><a class="btn-line sm" href="#t-lens">Share your photographs</a></div>`;
+function photographyView() {
+  const c = competition;
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; Photography</p><h1>Photography</h1><p>The Meon Valley through readers&rsquo; eyes. Share photographs with us all year round, and look out for our annual calendar competition.</p></div>${photo('lens', 'A woman photographing misty downland at sunrise while her son points at the view')}</header>
+  <section class="w-sec"><div class="photo-routes">
+    <a class="photo-route" href="#t-lens"><span class="stp on">Open all year</span><h2>Through your lens</h2><p>Share your photographs of the valley whenever you like. We publish the best with your name, and choose a photograph of the month.</p><ul><li>No competition or deadline</li><li>Published online with your credit</li></ul><span class="btn-dark sm">Share your photographs</span></a>
+    <a class="photo-route" href="#t-calendar"><span class="stp">${c.dates.opens ? 'Opens ' + fmtD(c.dates.opens) : 'Dates to be confirmed'}</span><h2>Calendar photography competition</h2><p>A time-bound annual competition to choose twelve photographs for the ${c.calendarYear} printed Meon Valley calendar, in two age categories.</p><ul><li>Opening and closing dates</li><li>Separate entry form and calendar permissions</li></ul><span class="btn-line sm">About the competition</span></a>
+  </div><p class="pg-note">The two are separate. Photographs sent to Through your lens are never entered into the competition.</p></section>
+  <section class="w-sec">${wHead('Recently shared', '#t-lens')}<div class="lens-grid">${lens.gallery.slice(0, 3).map(g => lensFig(g)).join('')}</div>${lensSample}</section></div>`;
+}
+function lensView() {
+  const t = themeOf('lens'), ads = S('LL-LENS'), ctx = { theme: 'lens' }, m = lens.ofTheMonth;
+  return `<div class="wrap theme"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; <a href="#photography">Photography</a> &rsaquo; Through your lens</p><h1>Through your lens</h1><p>${t.intro} Send us the valley as you see it, and we&rsquo;ll share the best with readers.</p>
+    <p class="pg-btns"><a class="btn-dark" href="#lens-submit" data-jump="lens-submit">Share your photographs</a></p></div>${photo('lens', t.alt)}</header>
+  ${ads.partner(ctx)}
+  <section class="w-sec">${wHead('Photograph of the month')}<div class="potm">${lensFig(m, 'big')}<div><p class="kicker">${m.month}</p><h3>${esc(m.caption)}</h3><p>Chosen by our editors from the photographs readers shared this month. ${esc(m.place)}.</p><p class="muted">Photo: ${PHOTO_CREDIT}</p></div></div></section>
+  <section class="two-col w-sec"><div>${wHead('Recently shared')}<div class="lens-grid">${lens.gallery.map(g => lensFig(g)).join('')}</div>${lensSample}${ads.lb(ctx)}</div>
+    <aside class="rail">${ads.mrec(ctx)}<div class="give"><h3>How it works</h3><ul class="pg-ticks sm"><li>Any photograph of the Meon Valley, any time of year.</li><li>No competition, deadline or entry rules.</li><li>We check every photograph before it appears.</li><li>If we publish it, we credit you by name.</li></ul></div></aside></section>
+  <section class="w-sec" id="lens-submit">${wHead('Share your photographs')}
+    <div class="tally-note"><b>Photograph submission form</b> <span>The Tally photograph form will sit here once it is built. The form below shows how it will work.</span></div>
+    <div class="cf-panel">${contribForm('photo', { types: ['photo'], topic: 'Through your lens' })}</div>
+    <p class="pg-note">By sharing a photograph you agree we may publish it on our website, newsletter and social media with your credit. It isn&rsquo;t entered into the calendar competition, and we won&rsquo;t print it in the calendar.</p></section>
+  <section class="w-sec">${compPromo()}</section>
+  ${ads.lb2(ctx)}<section class="w-sec">${nlInline('lens')}</section></div>`;
+}
+function competitionView() {
+  const c = competition, t = themeOf('calendar'), ads = S('LL-CALENDAR'), ctx = { theme: 'calendar' }, d = c.dates;
+  const open = d.opens && d.closes && d.opens <= TODAY_S && TODAY_S <= d.closes;
+  const dates = [['Entries open', d.opens], ['Entries close', d.closes], ['Shortlist announced', d.shortlist], ['Winners announced', d.winners], [`${c.calendarYear} calendar available`, d.calendarOnSale]];
+  return `<div class="wrap theme"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; <a href="#photography">Photography</a> &rsaquo; Calendar competition</p><h1>${esc(c.name)}</h1><p>${t.intro} Twelve winning photographs, six from each age category, become the ${c.calendarYear} Meon Valley calendar.</p>
+    <p class="pg-btns">${open ? `<a class="btn-dark" href="#comp-enter" data-jump="comp-enter">Enter the competition</a>` : `<span class="stp">${c.status === 'proposed' ? 'Proposed competition. Dates to be confirmed' : 'Entries not open'}</span><a class="btn-line sm" href="#newsletter">Hear when it opens</a>`}</p></div>${photo(t.img, t.alt)}</header>
+  ${ads.partner(ctx)}
+  <section class="two-col w-sec"><div>
+    ${wHead('Key dates')}<div class="adm-table"><table><tbody>${dates.map(([n, v]) => `<tr><th>${n}</th><td>${fmtD(v)}</td></tr>`).join('')}</tbody></table></div>
+    ${wHead('Two categories')}<div class="cat-pair">${c.categories.map(k => `<div class="give"><h3>${esc(k.name)}</h3><p>${k.winners} winning photographs.${k.note ? ' ' + esc(k.note) : ''}</p>${partnerBox(`LL-CALENDAR-${k.id.toUpperCase()}-PARTNER`, ctx)}</div>`).join('')}</div>
+    ${ads.lb(ctx)}
+    ${wHead('Rules')}<p class="muted">Draft rules, to be confirmed before the competition opens.</p><ul class="pg-ticks"><li>Photographs must be taken in the Meon Valley and be the entrant&rsquo;s own work.</li><li>Up to an agreed number of entries per person, sent through the competition entry form only.</li><li>Landscape format, at a resolution suitable for print (to be specified).</li><li>Enter the category for your age on the closing date.</li><li>Entrants under 16 need permission from a parent or guardian, who completes part of the entry form.</li><li>No heavy editing or composites. Recognisable people need to have agreed to be photographed.</li><li>Photographs shared through Through your lens are not entries. Enter them through this competition separately if you&rsquo;d like them considered.</li></ul>
+    ${wHead('Judging')}<p>A shortlist will be chosen by the Meon Valley Times editorial team and published here. A judging panel (to be announced) then picks six winners in each category, considering the valley, composition, the season and how the twelve months work together. Judges&rsquo; decisions are final.</p>
+    ${wHead('Prizes')}<p>${c.prizes ? esc(c.prizes) : 'Prizes to be confirmed.'} Every winner&rsquo;s photograph appears in the printed calendar with their name.</p>${partnerBox('LL-CALENDAR-PRIZE-PARTNER', ctx)}
+  </div><aside class="rail">${ads.mrec(ctx)}${lensPromo()}</aside></section>
+  <section class="w-sec" id="comp-enter">${wHead('Enter the competition')}
+    <div class="tally-note big"><b>Competition entry form placeholder</b><span>The dedicated competition entry form (Tally) will appear here when entries open. It is separate from the Through your lens form and will ask for:</span>
+    <ul class="pg-ticks sm"><li>Name, email and village</li><li>Category: under 16, or 16 and over</li><li>For under-16s: the parent or guardian&rsquo;s name, email and permission</li><li>The photograph, where and when it was taken, and a title</li><li>Calendar reproduction permission (below)</li></ul></div></section>
+  <section class="w-sec">${wHead('Calendar reproduction permission')}<p>Competition entries need a separate permission from ordinary reader photographs. Entrants (or a parent or guardian for under-16s) will be asked to agree that, if their photograph is shortlisted or wins, the Meon Valley Times may:</p><ul class="pg-ticks"><li>print it in the ${c.calendarYear} Meon Valley calendar, which will be sold;</li><li>use it to publicise the competition and the calendar, with credit;</li><li>publish the shortlist and winners online.</li></ul><p class="muted">The entrant keeps copyright. Wording to be confirmed.</p></section>
+  <section class="w-sec">${wHead('Shortlist and winners')}${c.winners.length || c.shortlist.length ? '' : `<p>The shortlist and the twelve winning photographs will be announced here${d.shortlist ? ' from ' + fmtD(d.shortlist) : ''}.</p>`}</section>
+  <section class="w-sec">${wHead(`The ${c.calendarYear} calendar`)}${c.calendar.available ? '' : '<p>Details of where to buy the calendar, and its price, will appear here once it is available.</p>'}</section>
+  ${ads.lb2(ctx)}<section class="w-sec">${nlInline('comp')}</section></div>`;
+}
+
+/* Seasonal campaigns: time-bound, hosted inside existing sections */
+const campState = c => TODAY_S < c.start ? (daysTo(c.start) <= 14 ? 'soon' : 'future') : TODAY_S <= c.end ? 'active' : 'ended';
+const campPublic = c => c.launched && campState(c) !== 'future' && (campState(c) !== 'ended' || c.archive);
+const campDates = c => `${fmtD(c.start).replace(/ \d{4}$/, c.start.slice(0, 4) === c.end.slice(0, 4) ? '' : ' ' + c.start.slice(0, 4))} to ${fmtD(c.end)}`;
+const campLabel = c => ({ active: 'On now', soon: 'Coming up', ended: 'Ended', future: 'Planned' })[campState(c)];
+const campCard = c => `<a class="camp-card ${campState(c)}" href="#c-${c.id}"><span class="stp${campState(c) === 'active' ? ' on' : ''}">${campLabel(c)}</span><h3>${esc(c.name)}</h3><p>${c.intro}</p><small>${campDates(c)}</small></a>`;
+const campLive = () => campaigns.filter(c => campPublic(c) && campState(c) !== 'ended').sort((a, b) => a.start.localeCompare(b.start));
+const campStrip = host => { const l = campLive().filter(c => !host || c.host === host); return l.length ? `<section class="camp-strip" aria-label="Seasonal"><p class="kicker">This season</p><div class="camp-cards">${l.map(campCard).join('')}</div></section>` : ''; };
+function campaignView(id) {
+  const c = campaigns.find(x => x.id === id); if (!c) return localLifeView();
+  if (!campPublic(c) && !preview()) { location.replace('#' + c.host); return ''; }
+  const st = campState(c), k = `CAMP-${c.id.toUpperCase()}`, ctx = {}, ads = c.ads ? { partner: () => partnerBox(k + '-PARTNER'), lb: () => slot(k + '-LB'), mrec: () => slot(k + '-MREC') } : { partner: () => '', lb: () => '', mrec: () => '' };
+  const host = c.host.startsWith('g-') ? guides.find(g => g.id === c.host.slice(2))?.name : c.host.startsWith('t-') ? themeOf(c.host.slice(2))?.name : c.host.startsWith('s-') ? sections.find(s => s.id === c.host.slice(2))?.name : ({ 'whats-on': "What's on", 'local-life': 'Local life' })[c.host];
+  const ev = c.events === 'seasonal' ? evSorted().filter(e => e.seasonal && e.when >= TODAY_S) : c.events ? evSorted().filter(e => (e.tags || []).includes(c.events)) : [];
+  const biz = c.guide ? partners.filter(p => guideOf(p) === guides.find(g => g.id === c.guide)) : [];
+  return `<div class="wrap">${!campPublic(c) ? `<p class="preview-note"><b>Preview of a campaign that isn&rsquo;t launched.</b> Readers don&rsquo;t see this page. Dates are indicative.</p>` : ''}
+  <header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#${c.host}">${esc(host || '')}</a> &rsaquo; ${esc(c.name)}</p><span class="stp${st === 'active' ? ' on' : ''}">${campLabel(c)}</span><h1>${esc(c.name)}</h1><p>${c.intro}</p><p class="muted">${campDates(c)}</p>
+    ${st === 'ended' ? `<p class="camp-ended">This campaign has ended. The stories and listings below are kept for reference.</p>` : `<p class="pg-btns"><a class="btn-dark sm" href="${c.cta[1]}"${c.cta[1] === '#wo-submit' ? '' : ''}>${c.cta[0]}</a></p>`}</header>
+  ${ads.partner()}
+  <section class="two-col w-sec"><div>
+    ${ev.length ? `${wHead('Events', '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div>` : ''}
+    ${biz.length ? `${wHead('Local places', '#' + c.host)}${dirCards(biz)}` : ''}
+    ${!ev.length && !biz.length ? '<div class="planned"><p>Related events, listings and stories appear here automatically while the campaign runs.</p></div>' : ''}
+    ${ads.lb()}
+  </div><aside class="rail">${ads.mrec()}${st === 'ended' ? '' : contributeBox('Part of ' + esc(c.name) + '?', 'Tell us about your event, offer or story and we&rsquo;ll consider it for the campaign.', c.name, 'Send it to us', 'event')}</aside></section></div>`;
+}
+
 /* ---------- Commercial inventory (for Andrea and the partnership visualiser) ---------- */
 function inventoryView(sec = 'home') {
-  const F = ADS.formats, secs = [['home', 'Homepage'], ['article', 'Articles'], ['news', 'News sections'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
+  const F = ADS.formats, secs = [['home', 'Homepage'], ['article', 'Articles'], ['news', 'News sections'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local'], ['campaigns', 'Seasonal campaigns']];
   const bookedOn = id => ADS.bookings.filter(b => b.placements.includes(id));
   const live = b => b.active && b.start <= TODAY_S && TODAY_S <= b.end;
   const rows = ADS.placements.filter(p => p.section === sec);
   const status = p => { const bs = bookedOn(p.id).filter(live); return bs.length ? `<span class="st on">Booked</span> ${bs.map(b => esc(b.advertiser)).join(', ')}` : p.house ? `<span class="st house">House promotion</span> ${p.house}` : '<span class="st">Available</span>'; };
-  const view = p => p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
+  const view = p => p.campaign ? '#c-' + p.campaign : p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
   const tree = [
     ['Home', '#home', 'live', ['Latest news', 'News in brief', 'Most read', 'In the Spotlight', 'Local life highlights', 'Village discovery', 'Upcoming events', 'Discover local', 'Newsletter registration', 'Reader contribution invitations']],
     ['News', '#news', 'live', sections.filter(s => !s.hidden).map(s => s.name)],
@@ -389,6 +503,11 @@ function inventoryView(sec = 'home') {
   <section class="w-sec">${wHead('Sample bookings')}<div class="adm-table"><table><thead><tr><th>Booking</th><th>Advertiser or partner</th><th>Label</th><th>Placements</th><th>Dates</th><th>Priority</th><th>Status</th></tr></thead><tbody>${ADS.bookings.map(b => `<tr><td><code>${b.id}</code></td><td>${esc(b.advertiser)}<br><small>Fictional sample</small></td><td>${esc(b.label)}</td><td>${b.placements.map(x => `<code>${x}</code>`).join(' ')}${b.categories ? `<br><small>Categories: ${b.categories.join(', ')}</small>` : ''}</td><td>${b.start} to ${b.end}</td><td>${b.priority}</td><td>${live(b) ? 'Running' : b.active ? 'Outside dates' : 'Inactive'}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="w-sec">${wHead('Site architecture')}<div class="arch">${tree.map(([n, h, st, kids]) => `<div class="arch-col"><h3><a href="${h}">${n}</a></h3><ul>${kids.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="pg-note">Sections marked &ldquo;in development&rdquo; exist in the structure and have their own placements, but readers don&rsquo;t see them until they have content. Turn on &ldquo;Show positions on the site&rdquo; to preview them.</p></section>
+  <section class="w-sec" id="inv-programme">${wHead('Annual programme')}
+    <p class="pg-note">Seasonal campaigns are hosted inside existing sections, never in the navigation. Only launched campaigns reach readers; after their end date, archived campaigns stay readable with no call to action. Dates are indicative until agreed.</p>
+    <div class="adm-table"><table><thead><tr><th>Campaign</th><th>Hosted in</th><th>Indicative dates</th><th>Launched</th><th>Today</th><th>Positions</th></tr></thead><tbody>${[...campaigns].sort((a, b) => a.start.localeCompare(b.start)).map(c => `<tr><td><a href="#c-${c.id}"><b>${esc(c.name)}</b></a></td><td><a href="#${c.host}">#${c.host}</a></td><td>${campDates(c)}</td><td>${c.launched ? 'Yes' : 'No'}</td><td>${campLabel(c)}</td><td>${c.ads ? `<code>CAMP-${c.id.toUpperCase()}-*</code>` : 'None (no advertising)'}</td></tr>`).join('')}</tbody></table></div>
+    <h3 class="inv-sub">Village in focus schedule</h3><div class="adm-table"><table><thead><tr><th>Month</th><th>Village</th><th>Status</th></tr></thead><tbody>${vifSchedule.map(e => `<tr><td>${monthName(e.month)}</td><td><a href="${vLink(e.village)}">${esc(e.village)}</a></td><td>${e.status}</td></tr>`).join('')}</tbody></table></div>
+    <h3 class="inv-sub">Calendar photography competition</h3><p>${esc(competition.name)} for the ${competition.calendarYear} calendar: ${competition.status}. Opens ${fmtD(competition.dates.opens).toLowerCase()}, closes ${fmtD(competition.dates.closes).toLowerCase()}. Partner positions <code>LL-CALENDAR-PARTNER</code>, <code>LL-CALENDAR-U16-PARTNER</code>, <code>LL-CALENDAR-16PLUS-PARTNER</code>, <code>LL-CALENDAR-PRIZE-PARTNER</code>.</p></section>
   <section class="w-sec">${wHead('Not built yet')}<ul class="pg-ticks"><li>Impression and click reporting (each slot carries <code>data-placement</code> and <code>data-booking</code> for it).</li><li>Booking, scheduling and payment. Dates and priorities are read from the configuration file.</li><li>Uploading artwork. Sample adverts are composed from a photo and text; finished artwork files can be set per booking (<code>desktopArt</code>, <code>mobileArt</code>).</li><li>Geographical targeting is by page only. Nothing tracks where readers are.</li></ul></section></div>`;
 }
 
@@ -818,20 +937,20 @@ function appView() {
 
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
+const NAV_OF = h => h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
   <ul class="drawer-main">${NAV.map(([h, n]) => `<li><a href="#${h}">${n}<small>&rsaquo;</small></a></li>`).join('')}</ul>
   <h3>News categories</h3><ul class="vgrid">${sections.filter(s => !s.hidden && s.id !== 'news').map(s => `<li><a href="#s-${s.id}">${s.name}</a></li>`).join('')}</ul>
   <h3>Our villages</h3><ul class="vgrid">${villages.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul>
-  <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}</ul>
+  <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}<li><a href="#photography">Photography</a></li><li><a href="#village-in-focus">Village in focus</a></li></ul>
   <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#app" data-install>Get the app</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
   ['Our villages', [...areas.map(x => [x.name, '#villages']), ['All 21 villages', '#villages']]],
-  ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ["What's on", '#whats-on'], ['Reader photographs', '#home']]],
+  ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
   ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', '#add-business'], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
   ['About', [['About us', '#about'], ['Editorial guidelines', contacts.guidelines], ['Support MVT', '#support'], ['Newsletter', '#newsletter'], ['Contact', '#contact']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
@@ -858,6 +977,9 @@ function render() {
   else if (h.startsWith('v-')) html = villageView(h.slice(2));
   else if (h === 'local-life') html = localLifeView();
   else if (h.startsWith('t-')) html = themeView(h.slice(2));
+  else if (h === 'photography') html = photographyView();
+  else if (h === 'village-in-focus') html = vifView();
+  else if (h.startsWith('c-')) html = campaignView(h.slice(2));
   else if (h === 'whats-on') html = eventsView();
   else if (h === 'saved') html = savedView();
   else if (h === 'app') html = appView();
@@ -874,6 +996,8 @@ function render() {
   else if (h.startsWith('s-')) html = sectionView(h.slice(2));
   else if (h.startsWith('a-')) html = articleView(h.slice(2));
   else html = home();
+  // Launched seasonal campaigns are highlighted on the page that hosts them.
+  if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
   main.innerHTML = html;
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
   $('#support-band').hidden = h === 'support';
