@@ -4,20 +4,35 @@
 window.MVT = (() => {
   const SITE = 'https://meonvalleytimes.co.uk';
 
+  // News categories, as on the live site (Business, Crime, Education, Environment, Good News, Leisure,
+  // Opinion, Spotlight, Sport, News in Brief). They live inside News, not in the main navigation.
   const sections = [
-    { id: 'news', name: 'News', desc: 'Everything happening across the Meon Valley' },
-    { id: 'crime', name: 'Crime & Courts', desc: 'Police, courts and community safety' },
-    { id: 'council', name: 'Council & Planning', desc: 'Decisions that shape where we live' },
+    { id: 'news', name: 'Latest news', desc: 'Everything happening across the Meon Valley' },
+    { id: 'crime', name: 'Crime and courts', desc: 'Police, courts and community safety' },
+    { id: 'council', name: 'Council and planning', desc: 'Decisions that shape where we live' },
     { id: 'environment', name: 'Environment', desc: 'Downs, rivers, wildlife and climate' },
-    { id: 'education', name: 'Schools', desc: 'Schools, colleges and young people' },
-    { id: 'business', name: 'Business', desc: 'Local firms, jobs and the high street' },
+    { id: 'education', name: 'Schools and education', desc: 'Schools, colleges and young people' },
+    { id: 'business', name: 'Business news', desc: 'Local firms, jobs and the high street' },
     { id: 'sport', name: 'Sport', desc: 'Clubs, fixtures and results' },
-    { id: 'goodnews', name: 'Good News', desc: 'Kindness, milestones and community wins' },
-    { id: 'nostalgia', name: 'Nostalgia', desc: 'The valley as it was' },
     { id: 'opinion', name: 'Opinion', desc: 'Columns and letters from readers' },
+    { id: 'spotlight', name: 'In the Spotlight', desc: 'Our pick of the stories worth your time' },
+    { id: 'brief', name: 'News in brief', desc: 'The shorter stories, at a glance' },
+    // Live-site categories kept as tags; their stories appear under Local life and in News.
+    { id: 'goodnews', name: 'Good news', desc: 'Kindness, milestones and community wins', hidden: true },
+    { id: 'leisure', name: 'Leisure', desc: 'Days out, clubs, arts and entertainment', hidden: true },
+    { id: 'nostalgia', name: 'Nostalgia', desc: 'The valley as it was', hidden: true },
   ];
 
-  const villages = ["Bishop's Waltham", 'Botley', 'Corhampton', 'Curdridge', 'Denmead', 'Droxford', 'East Meon', 'Exton', 'Hambledon', 'Meonstoke', 'Newtown', 'Shedfield', 'Shirrell Heath', 'Soberton', 'Swanmore', 'Upham', 'Waltham Chase', 'Warnford', 'West Meon', 'Wickham', 'Whiteley'];
+  // Coverage areas (the live site's "News by Area" list), grouped for Our villages.
+  // The groupings are a proposal for discussion with the editor.
+  const areas = [
+    { id: 'upper-meon', name: 'Upper Meon', villages: ['East Meon', 'West Meon', 'Warnford', 'Exton'] },
+    { id: 'meon-centre', name: 'Droxford, Soberton and Hambledon', villages: ['Droxford', 'Meonstoke', 'Corhampton', 'Soberton', 'Newtown', 'Hambledon', 'Denmead'] },
+    { id: 'bishops-waltham', name: "Bishop's Waltham and around", villages: ["Bishop's Waltham", 'Upham', 'Swanmore', 'Waltham Chase', 'Shirrell Heath', 'Shedfield', 'Curdridge'] },
+    { id: 'wickham', name: 'Wickham, Botley and Whiteley', villages: ['Wickham', 'Botley', 'Whiteley'] },
+  ];
+  const villages = areas.flatMap(x => x.villages).sort((x, y) => x.localeCompare(y));
+  const slug = v => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const body = [
     'This is sample article text for the prototype. The full story would appear here, set in a comfortable reading measure with generous line spacing so it reads well on a phone at the school gate or on a laptop at lunch.',
@@ -29,6 +44,7 @@ window.MVT = (() => {
   const a = (id, title, sec, village, date, time, img, excerpt, extra = {}) => ({ id, title, sec, village, date, time, img: img ? SITE + '/wp-content/uploads/' + img : '', excerpt, body, ...extra });
 
   const articles = [
+    a('bw-lidl', "Plans submitted for Lidl supermarket in Bishop's Waltham", 'council', "Bishop's Waltham", '2026-12-08', '15:20', 'LIdl-969x438.jpg', 'A proposal for a supermarket on farmland near the town has gone to Winchester City Council despite opposition from some residents.'),
     a('bw-robbery-charge', "Man charged with robbery following Bishop's Waltham armed police incident", 'crime', "Bishop's Waltham", '2026-12-03', '09:12', 'Police-1030x438.jpg', "A 21-year-old man has been charged with robbery and a series of other offences following an armed police operation in Bishop's Waltham.", { live: true, related: ['bw-arrest-video', 'bw-knife-arrest'] }),
     a('stalking-funding', 'More than £2.5m to tackle stalking and domestic abuse across Hampshire', 'crime', 'Hampshire', '2026-12-05', '07:40', 'Domestic-violence-Medium-1030x438.jpg', 'Government funding will be invested in two projects aimed at protecting stalking victims and tackling abuse within families across the county.'),
     a('planning-rules', 'Major developments could bypass elected councillors under new planning rules', 'council', 'Hampshire', '2026-12-04', '16:05', 'hampshire-county-council-regulatory-committee-1030x438.jpg', 'Applications for industrial plants, recycling facilities and quarry works are among the first set to be decided by council officers without a committee vote.'),
@@ -61,13 +77,16 @@ window.MVT = (() => {
     a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
   ];
 
+  // The first three are from the live What's On calendar (12 Dec); the rest are sample listings.
   const events = [
-    { title: 'Aladdin – The Pantomime', when: '2026-12-12', time: '7pm', where: 'Local village hall', cat: 'Theatre', free: false },
-    { title: "Brew House Santa's after party DJ night", when: '2026-12-13', time: '8pm', where: "Bishop's Waltham", cat: 'Music', free: false },
-    { title: 'Inferno: live ABBA tribute', when: '2026-12-19', time: '7.30pm', where: 'Meon Valley', cat: 'Music', free: false },
-    { title: 'Christmas tree festival', when: '2026-12-07', time: '10am', where: 'St Peter’s, Bishop’s Waltham', cat: 'Family', free: true },
-    { title: 'Winter work party on the Meon Valley Trail', when: '2026-12-10', time: '9.30am', where: 'Droxford car park', cat: 'Outdoors', free: true },
-    { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham Square', cat: 'Family', free: true },
+    { title: 'Aladdin – The Pantomime', when: '2026-12-12', time: '1.30pm', where: 'Meon Valley', cat: 'Theatre', free: false },
+    { title: 'Meon Voices sings in Christmas', when: '2026-12-12', time: '7pm', where: 'Meon Valley', cat: 'Music', free: false },
+    { title: "Brew House Santa's after party DJ night", when: '2026-12-12', time: '7pm', where: "Bishop's Waltham", cat: 'Music', free: false },
+    { title: 'Winter work party on the Meon Valley Trail', when: '2026-12-10', time: '9.30am', where: 'Droxford', cat: 'Outdoors', free: true, sample: true },
+    { title: 'Christmas tree festival', when: '2026-12-13', time: '10am', where: "Bishop's Waltham", cat: 'Family', free: true, sample: true, seasonal: true },
+    { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham', cat: 'Family', free: true, sample: true, seasonal: true },
+    { title: 'Wreath-making evening', when: '2026-12-16', time: '7pm', where: 'Wickham', cat: 'Workshop', free: false, sample: true, seasonal: true, featured: 'Square Flowers' },
+    { title: 'New Year walk on the Meon Valley Trail', when: '2027-01-01', time: '10am', where: 'West Meon', cat: 'Outdoors', free: true, sample: true, seasonal: true },
   ];
 
   // All partners and adverts are sample placements for the prototype.
@@ -79,6 +98,7 @@ window.MVT = (() => {
     { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
     { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', village: 'Wickham', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
     { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
+    { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
     { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
     { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', village: "Bishop's Waltham", hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
   ];
@@ -93,8 +113,70 @@ window.MVT = (() => {
     volunteers: ['woodland-scheme', 'droxford-wildlife'],
     nostalgia: ['nostalgia-droxford-station', 'nostalgia-wickham-square'],
     'chalk-stream': ['partner-chalk-stream'],
+    goodnews: ['bw-clubhouse'],
   };
   for (const [file, ids] of Object.entries(photos)) for (const id of ids) { const x = articles.find(a => a.id === id); if (x) x.photo = 'assets/img/photos/' + file + '.jpg'; }
+
+  /* ---------- Taxonomy ----------
+     Every article is published once, at one permanent address (#a-<id>), and appears wherever its tags say:
+     cats (news categories), villages (village pages), themes (Local life sections) and initiatives.
+     Nothing is duplicated: pages are built by filtering this one list. */
+  const tag = (id, t) => { const x = articles.find(a => a.id === id); if (x) for (const k in t) x[k] = [...new Set([...(x[k] || []), ...t[k]])]; };
+  for (const x of articles) { x.cats = [x.sec]; if (x.brief) x.cats.push('brief'); x.villages = villages.includes(x.village) ? [x.village] : []; x.themes = []; }
+  tag('drone-calendar', { cats: ['spotlight'], themes: ['good-news'] });
+  tag('droxford-wildlife', { themes: ['good-news', 'greener'] });
+  tag('woodland-scheme', { themes: ['greener'] });
+  tag('solar-homes', { themes: ['greener'] });
+  tag('bw-clubhouse', { cats: ['spotlight'], themes: ['good-news'] });
+  tag('business-bakery', { themes: ['good-news'] });
+  tag('sport-cricket-nets', { themes: ['good-news'] });
+  tag('nostalgia-droxford-station', { themes: ['nostalgia'] });
+  tag('nostalgia-wickham-square', { themes: ['nostalgia'] });
+  tag('swanmore-head', { cats: ['spotlight'] });
+  // Sensitive stories (serious crime, abuse, bereavement, safeguarding): no advertising is shown on them.
+  for (const id of ['bw-robbery-charge', 'bw-knife-arrest', 'bw-arrest-video', 'stalking-funding', 'wickham-burglary', 'fareham-school']) { const x = articles.find(a => a.id === id); if (x) x.sensitive = true; }
+
+  /* ---------- Local life ----------
+     One permanent section with room for every theme. Only themes with published stories ("live") are shown
+     to readers as sections; the rest are listed as in development and never presented as running. */
+  const themes = [
+    { id: 'good-news', name: 'Good news', status: 'live', img: 'goodnews', alt: 'Volunteers celebrating with tea and cake in a village hall',
+      intro: 'Kindness, milestones and the everyday achievements that make the valley a good place to live.',
+      cta: ['Know some good news?', 'Tell us about a milestone, a kind act or a community win and we&rsquo;ll share it.'], form: true },
+    { id: 'nostalgia', name: 'Nostalgia and heritage', status: 'live', img: 'nostalgia', alt: 'A historic black and white photograph of a village market with families and a horse and cart',
+      intro: 'The valley as it was: old photographs, village histories and the memories readers share with us.',
+      cta: ['Got a box of old photos?', 'Scan them on your phone and send them in. We&rsquo;ll share the best with the valley.'], tone: 'sepia' },
+    { id: 'greener', name: 'A greener Meon Valley', status: 'live', img: 'volunteers', alt: 'Volunteers planting trees together on a misty hillside',
+      intro: 'Rivers, downland, wildlife and the people working to look after them.',
+      cta: ['Running a green project?', 'Tell us about clean-ups, planting days and wildlife groups near you.'] },
+    { id: 'heroes', name: 'Meon Valley Heroes', status: 'planned', img: 'support', alt: 'A neighbour sharing a cup of tea with an older resident at her kitchen table', intro: 'Celebrating the people who quietly make a difference.' },
+    { id: 'our-stories', name: 'Our valley, our stories', status: 'planned', intro: 'Readers&rsquo; own stories, in their own words.' },
+    { id: 'why-we-love', name: 'Why we love the Meon Valley', status: 'planned', intro: 'The places, people and moments that make it home.' },
+    { id: 'lens', name: 'Through your lens', status: 'planned', img: 'lens', intro: 'Readers&rsquo; photographs of the valley.' },
+    { id: 'calendar', name: 'Meon Valley photography calendar', status: 'planned', intro: 'A year of the valley, photographed by readers.' },
+    { id: 'young', name: 'Young Meon Valley', status: 'planned', intro: 'A voice for young people, and a route into local opportunities.' },
+    { id: 'awards', name: 'Community awards', status: 'planned', intro: 'Recognising the people, businesses and groups making a positive local contribution.' },
+    { id: 'groups', name: 'Community groups and volunteering', status: 'planned', intro: 'Clubs, societies and volunteering opportunities across the valley.' },
+  ];
+  const initiatives = [
+    { id: 'village-in-focus', name: 'Village in focus', status: 'planned', intro: 'A recurring feature spending time in one village: its people, places, history and businesses.' },
+  ];
+
+  /* ---------- Discover local guides ---------- */
+  const guides = [
+    { id: 'food', name: 'Food and drink', desc: 'Pubs, cafés, farm shops and places to eat', cats: ['Food & drink'] },
+    { id: 'homes', name: 'Homes and gardens', desc: 'Trades, builders, garden centres and interiors', cats: ['Home'] },
+    { id: 'shopping', name: 'Shopping and services', desc: 'Independent shops and everyday services', cats: ['Gifts', 'Services', 'Motoring'] },
+    { id: 'health', name: 'Health and wellbeing', desc: 'Practitioners, fitness, care and pets', cats: ['Health', 'Pets'] },
+    { id: 'jobs', name: 'Local jobs and careers', desc: 'Work close to home with local employers', cats: [] },
+    { id: 'things-to-do', name: 'Things to do', desc: 'Attractions, activities and days out', cats: [] },
+  ];
+
+  // The partnership builder and personalised visualiser are a separate site (mvt-commercial-proposition/business).
+  // Linked here as integration points only. Change the address once its final home is agreed.
+  const tools = { base: 'https://mvt-work-with-us.netlify.app/', builder: '#guide/1', visualiser: '#see', browse: '#browse' };
+
+  const contacts = { news: 'newsdesk@meonvalleytimes.co.uk', editor: 'editor@meonvalleytimes.co.uk', commercial: 'andrea.wilcox@meonvalleytimes.co.uk', guidelines: 'https://meonvalleytimes.co.uk/editorial-guidelines/' };
 
   // Commercial proposition and pricing for Work with us.
   // Working proposals only: every price here is to be approved before publication or payment.
@@ -157,5 +239,5 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, villages, articles, events, partners, commercial };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, guides, tools, contacts };
 })();

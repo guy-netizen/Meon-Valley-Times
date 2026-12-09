@@ -5,6 +5,29 @@ Static HTML, CSS and JavaScript with no build step, ready for Netlify.
 
 **Content:** headlines, dates and excerpts are taken from the live site (6 December 2026). Article bodies, events beyond the first three, partner businesses and adverts are sample content. The logo is the Meon Valley Times logo. All pictures are photo-real AI images with people (`assets/img/photos/`); there are no drawn or vector illustrations. A story whose photo is missing simply shows no picture.
 
+## December 9 iteration: a warmer local paper
+
+Following the editor's feedback that the first prototype felt too clinical, this iteration keeps Steve's masthead (the live site's own logo file) and the strapline "In the heart of your community", and makes the site warmer and more useful without a rebrand.
+
+- **Main navigation (6 items):** Home, News, Our villages, Local life, What's on, Discover local. Secondary links (Newsletter, About us, Work with us, Contact, Search, Support MVT) sit in the top bar and the menu.
+- **News:** the live site's categories (Business, Crime, Education, Environment, Good News, Leisure, Opinion, In the Spotlight, Sport, News in Brief) live inside News as a category bar (`#news`, `#s-<category>`).
+- **Homepage:** latest news with News in brief and Most read, In the Spotlight, Find your village, Life in the Meon Valley, Good news, Upcoming events, Nostalgia and heritage, Reader photographs, Discover local businesses, Community contributions, newsletter and reader support.
+- **Taxonomy:** every article is published once at `#a-<id>` and carries `cats`, `villages` and `themes` (see `data.js`). Category, village and Local life pages are all filtered views of the same list, so nothing is duplicated. Articles show an "Also in" row to make this visible.
+- **Our villages:** `#villages` (21 villages in four proposed areas) and a page per village (`#v-<village>`). Village in focus is set up as a recurring initiative, shown as in development.
+- **Local life:** `#local-life`. Only themes with published stories are shown as sections (Good news, Nostalgia and heritage, A greener Meon Valley). The others (Meon Valley Heroes, Our valley our stories, Why we love the Meon Valley, Through your lens, the photography calendar, Young Meon Valley) exist in the structure and are listed as in development.
+- **Reusable thematic template:** `themeView()` in `app.js` (`#t-<theme>`): introduction, image, automatically populated stories, optional partner recognition (`partner`) and one side advert, calls to action, a Tally embed when `tally` is set (a labelled slot until then), and newsletter sign-up.
+- **Discover local:** "Helping local businesses thrive", five guides (food and drink, homes and gardens, shopping and services, local jobs and careers, things to do; empty guides are marked in development), free listing call to action, cross-link to Work with us.
+- **Work with us:** unchanged pricing. New "Ways to work with us" routes, including links out to the existing partnership builder and visualiser (`tools` in `data.js`) for later integration.
+- **Support MVT:** `#support`, readers only: voluntary contributions, sharing stories, recommending us, volunteering. Kept apart from business partnerships.
+
+## Advertising and partnership infrastructure (9 Dec, second pass)
+
+- **One configuration file:** `assets/js/ads.js` holds the formats, every placement (unique reference, page, section, village or category, position, format, exclusive or rotating, house promotion) and every booking (advertiser, placements, targeting, artwork or composed creative, destination, start and end dates, priority, active flag, label). All advertisers are fictional samples.
+- **Components:** `slot(id, context)` draws a display advert, a house promotion or nothing; `partnerBox(id)` draws "Supported by" section partner recognition. Pages only name placement ids. Space is reserved at the exact size; phones get their own 320×100 layout.
+- **Rules:** dates and active flags respected; rotating placements weighted by priority; never the same advertiser twice on a page; no advertising on articles marked `sensitive`; unsold positions collapse or show a house promotion.
+- **Inventory:** `#inventory` lists formats, all placements with status, sample bookings and the site architecture. `?preview=ads` (or the footer switch) outlines every position on the site with its reference, and previews unlaunched sections. `node tools/export-placements.js` writes `assets/data/placements.json` for the partnership visualiser.
+- **Not built:** impression and click reporting, booking, scheduling, payment, artwork upload.
+
 ## Run it
 
 ```

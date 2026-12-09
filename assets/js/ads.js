@@ -1,0 +1,115 @@
+/* =====================================================================
+   Commercial placements: the one place to configure advertising and partnerships.
+   ---------------------------------------------------------------------
+   PROTOTYPE ONLY. Every advertiser and partner below is a fictional sample business,
+   shown to demonstrate the inventory. No real business has agreed to advertise.
+
+   Three lists, designed to map onto a CMS or an ad server later:
+     formats     standard display sizes, with the separate mobile size used for each
+     placements  every commercial position on the site, each with a unique reference (id)
+     bookings    what is booked into a placement: display adverts and section partners
+
+   Rules applied by the site (assets/js/app.js, slot() and partnerBox()):
+     - a booking shows only if active, inside its start/end dates and matching the page
+       (section, village, article category);
+     - the same advertiser is never shown twice on one page (a later position falls back to
+       its house promotion, or collapses);
+     - "exclusive" placements show their highest-priority booking; "rotating" placements
+       pick one eligible booking per page view, weighted by priority;
+     - no advertising appears on articles marked sensitive (serious crime, abuse,
+       bereavement, safeguarding), whatever the booking says;
+     - an unsold placement shows its house promotion if it has one, otherwise collapses.
+   Not built yet: impression and click reporting, scheduling from a booking system, payment.
+   ===================================================================== */
+window.MVT_ADS = (() => {
+  const formats = {
+    'super-leaderboard': { name: 'Super leaderboard', desktop: [970, 90], mobile: [320, 100] },
+    leaderboard: { name: 'Leaderboard', desktop: [728, 90], mobile: [320, 100] },
+    mrec: { name: 'Medium rectangle', desktop: [300, 250], mobile: [300, 250] },
+    'mobile-banner': { name: 'Mobile banner', desktop: null, mobile: [320, 50] },
+    partner: { name: 'Section partner recognition', desktop: null, mobile: null, note: 'Logo, name, short description and link. No fixed pixel size.' },
+  };
+
+  const SITE = window.MVT;
+  const slug = SITE.slug;
+
+  /* ---------- Placements ----------
+     id        unique reference used everywhere (site markup, inventory, visualiser)
+     page      the page or page template it belongs to
+     section   website section (home, news, villages, local-life, whats-on, discover-local, article)
+     village / category   set where the placement is tied to one
+     position  where it sits on the page
+     type      exclusive or rotating
+     house     house promotion shown when unsold (newsletter, listing, contribute), or null to collapse */
+  const placements = [];
+  const add = (id, o) => placements.push({ id, type: 'rotating', house: null, ...o });
+
+  // Homepage
+  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Below the main navigation, above the lead story', format: 'super-leaderboard', type: 'exclusive' });
+  add('HOME-RAIL-MREC-1', { name: 'Homepage sidebar rectangle', page: 'Home', section: 'home', position: 'Right-hand column, between News in brief and Most read', format: 'mrec' });
+  add('HOME-MID-LB', { name: 'Homepage mid-page banner', page: 'Home', section: 'home', position: 'Between the news and the Local life and community sections', format: 'leaderboard' });
+  add('HOME-RAIL-MREC-2', { name: 'Homepage lower sidebar rectangle', page: 'Home', section: 'home', position: 'Beside Discover local businesses, lower down the page', format: 'mrec', house: 'newsletter' });
+
+  // Article template (applies to every article unless it is marked sensitive)
+  add('ART-RAIL-MREC', { name: 'Article sidebar rectangle', page: 'Article', section: 'article', position: 'Right-hand column on desktop, after the article on mobile', format: 'mrec' });
+  add('ART-INLINE-MREC', { name: 'In-article advertisement', page: 'Article', section: 'article', position: 'Between paragraphs, after the third paragraph of longer articles', format: 'mrec' });
+  add('ART-AFTER-LB', { name: 'After-article banner', page: 'Article', section: 'article', position: 'Below the article, before More from the valley', format: 'leaderboard', house: 'contribute' });
+
+  // Section template: every News category, Local life theme, Discover local guide and What's on
+  const sectionSet = (prefix, key, name, section, extra = {}) => {
+    add(`${prefix}-${key}-PARTNER`, { name: `${name}: headline partner`, page: name, section, position: 'Under the page introduction', format: 'partner', type: 'exclusive', ...extra });
+    add(`${prefix}-${key}-LB`, { name: `${name}: banner`, page: name, section, position: 'After the first block of stories or listings', format: 'leaderboard', ...extra });
+    add(`${prefix}-${key}-MREC`, { name: `${name}: sidebar rectangle`, page: name, section, position: 'Right-hand column on desktop', format: 'mrec', ...extra });
+    add(`${prefix}-${key}-LB-2`, { name: `${name}: lower banner`, page: name, section, position: 'Further down longer pages', format: 'leaderboard', ...extra });
+  };
+  for (const s of SITE.sections.filter(s => !s.hidden)) sectionSet('NEWS', s.id.toUpperCase(), s.name, 'news', { category: s.id });
+  for (const t of SITE.themes) sectionSet('LL', t.id.toUpperCase(), t.name, 'local-life', { theme: t.id });
+  for (const g of SITE.guides) sectionSet('DL', g.id.toUpperCase(), g.name, 'discover-local', { guide: g.id });
+  sectionSet('DL', 'HUB', 'Discover local', 'discover-local');
+  sectionSet('WO', 'HUB', "What's on", 'whats-on');
+  // Villages: each of the 21 village pages has its own independently bookable set
+  for (const v of SITE.villages) sectionSet('VIL', slug(v).toUpperCase(), v, 'villages', { village: v });
+  add('VIL-HUB-LB', { name: 'Our villages: banner', page: 'Our villages', section: 'villages', position: 'Below the list of villages', format: 'leaderboard', house: 'listing' });
+  add('VIF-PARTNER', { name: 'Village in focus: partner', page: 'Village in focus', section: 'villages', position: 'With each Village in focus feature', format: 'partner', type: 'exclusive' });
+
+  /* ---------- Bookings (fictional samples) ----------
+     kind        display (labelled Advertisement) or partner (labelled Supported by)
+     placements  placement ids this booking can fill
+     categories / villages   optional extra targeting by article category or village
+     desktopArt / mobileArt  finished artwork files when supplied; otherwise the creative fields
+                             below are composed into a banner in the site's ad template */
+  const img = n => `assets/img/ads/${n}.jpg`;
+  const b = (o) => ({ kind: 'display', label: 'Advertisement', active: true, priority: 1, start: '2026-12-01', end: '2027-01-31', sample: true, desktopArt: null, mobileArt: null, url: '#', ...o });
+  const bookings = [
+    b({ id: 'BK-001', advertiser: 'Chalk Stream Kitchen', placements: ['HOME-TOP-SLB', 'DL-FOOD-LB'], priority: 3, creative: { img: img('chalk-stream'), head: 'Sunday roasts by the river', sub: 'Local beef, Hambledon veg, Swanmore bread. Book for Sundays in December.', cta: 'Book a table', tone: 'green' } }),
+    b({ id: 'BK-002', advertiser: 'Square Flowers', placements: ['HOME-RAIL-MREC-1', 'WO-HUB-LB', 'VIL-WICKHAM-LB'], priority: 2, creative: { img: img('florist'), head: 'Christmas wreaths, made in Wickham', sub: 'Order by 18 December for collection.', cta: 'Order a wreath', tone: 'red' } }),
+    b({ id: 'BK-003', advertiser: 'Hillside Builders', placements: ['HOME-MID-LB', 'DL-HOMES-LB', 'DL-HUB-LB-2', 'LL-HEROES-LB'], priority: 2, creative: { img: img('builder'), head: 'Extensions and restorations, done properly', sub: 'Flint, brick and oak. Free home survey across the valley.', cta: 'Book a survey', tone: 'slate' } }),
+    b({ id: 'BK-004', advertiser: 'Meon Accountancy', placements: ['ART-RAIL-MREC', 'VIL-WICKHAM-MREC', 'LL-HEROES-MREC'], categories: ['business', 'council', 'news', 'education', 'environment', 'sport', 'opinion', 'goodnews'], creative: { img: img('accountant'), head: 'Self-assessment, sorted', sub: 'Free 20-minute tax review in Wickham before 31 January.', cta: 'Book a review', tone: 'navy' } }),
+    b({ id: 'BK-005', advertiser: 'Downland Motors', placements: ['ART-INLINE-MREC', 'DL-HUB-LB'], creative: { img: img('garage'), head: 'Winter car check, £25', sub: 'Tyres, battery, lights and fluids. Droxford.', cta: 'Book your check', tone: 'slate' } }),
+    b({ id: 'BK-006', advertiser: 'The Corner Bakehouse', placements: ['ART-AFTER-LB', 'DL-FOOD-MREC'], priority: 1, creative: { img: img('bakery'), head: 'Sourdough since 1976', sub: 'Fresh every morning, Tuesday to Saturday, Swanmore.', cta: 'See this week’s bakes', tone: 'olive' } }),
+    b({ id: 'BK-007', advertiser: 'Meon Garden Centre', placements: ['LL-NOSTALGIA-LB', 'DL-HOMES-MREC', 'VIL-DROXFORD-LB'], priority: 2, creative: { img: img('garden'), head: 'Real Christmas trees, delivered free locally', sub: 'Nordmann firs, logs and wreaths. West Meon.', cta: 'Choose your tree', tone: 'green' } }),
+    b({ id: 'BK-008', advertiser: 'The Drovers Arms', placements: ['DL-FOOD-LB', 'WO-HUB-MREC', 'VIL-WEST-MEON-LB', 'LL-NOSTALGIA-LB'], priority: 2, creative: { img: img('pub'), head: 'Log fires, local ales, quiz on Thursdays', sub: 'Village pub with rooms, West Meon.', cta: 'See our menu', tone: 'olive' } }),
+    b({ id: 'BK-009', advertiser: 'Valley Vets', placements: ['DL-HUB-MREC'], creative: { img: img('vet'), head: 'New puppy? First health check free', sub: 'Small animal and equine care, 24-hour emergency line.', cta: 'Register your pet', tone: 'navy' } }),
+    // An expired booking, to show that dates are respected (it never displays).
+    b({ id: 'BK-010', advertiser: 'Square Flowers', placements: ['HOME-TOP-SLB'], start: '2026-11-01', end: '2026-11-30', priority: 9, creative: { img: img('florist'), head: 'Autumn bouquets', sub: '', cta: 'Shop', tone: 'red' } }),
+
+    // Section and initiative partners (labelled "Supported by"; editorially independent)
+    b({ id: 'PT-001', kind: 'partner', label: 'Supported by', advertiser: 'The Corner Bakehouse', placements: ['LL-NOSTALGIA-PARTNER'], logo: { text: 'The Corner Bakehouse', sub: 'Swanmore · since 1976', tone: 'olive' }, desc: 'A family bakery in Swanmore, baking for the village for fifty years.' }),
+    b({ id: 'PT-002', kind: 'partner', label: 'Supported by', advertiser: 'Chalk Stream Kitchen', placements: ['DL-FOOD-PARTNER'], logo: { text: 'Chalk Stream Kitchen', sub: 'Droxford', tone: 'green' }, desc: 'Riverside kitchen serving food sourced within ten miles of the Meon.' }),
+    b({ id: 'PT-003', kind: 'partner', label: 'Supported by', advertiser: 'Meon Garden Centre', placements: ['DL-HOMES-PARTNER'], logo: { text: 'Meon Garden Centre', sub: 'West Meon', tone: 'green' }, desc: 'Plants, logs and garden advice from a family-run nursery.' }),
+    b({ id: 'PT-004', kind: 'partner', label: 'Supported by', advertiser: 'Valley Vets', placements: ['LL-HEROES-PARTNER'], logo: { text: 'Valley Vets', sub: 'Swanmore', tone: 'navy' }, desc: 'Small animal and equine vets based in Swanmore.' }),
+    b({ id: 'PT-005', kind: 'partner', label: 'Supported by', advertiser: 'The Drovers Arms', placements: ['WO-HUB-PARTNER'], logo: { text: 'The Drovers Arms', sub: 'West Meon', tone: 'olive' }, desc: 'Village pub and community venue.' }),
+    b({ id: 'PT-006', kind: 'partner', label: 'Supported by', advertiser: 'Meon Accountancy', placements: ['DL-HUB-PARTNER'], logo: { text: 'Meon Accountancy', sub: 'Wickham', tone: 'navy' }, desc: 'Accountants to local sole traders and family firms.' }),
+    b({ id: 'PT-007', kind: 'partner', label: 'Supported by', advertiser: 'Hillside Builders', placements: ['VIF-PARTNER'], logo: { text: 'Hillside Builders', sub: "Bishop's Waltham", tone: 'slate' }, desc: 'Builders restoring flint and brick homes across the valley.' }),
+  ];
+
+  const house = {
+    newsletter: { head: 'Local news, straight to your inbox', sub: 'Our free weekly newsletter arrives every Friday.', cta: 'Subscribe free', href: '#newsletter' },
+    listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: '#add-business' },
+    contribute: { head: 'Got a story?', sub: 'Tell us what’s happening in your village. We read everything.', cta: 'Contact the newsdesk', href: 'mailto:newsdesk@meonvalleytimes.co.uk' },
+  };
+
+  const reporting = { impressions: false, clicks: false, note: 'Not built. Placement and booking ids are written onto each slot (data-placement, data-booking) so an analytics or ad server can count them later.' };
+
+  return { formats, placements, bookings, house, reporting };
+})();
