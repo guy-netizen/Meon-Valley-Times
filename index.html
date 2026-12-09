@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-title" content="Meon Valley Times">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,11 +24,14 @@
 <div class="util">
   <div class="wrap util-in">
     <span id="today"></span>
-    <span class="wx" title="Sample weather">Meon Valley &middot; 7&deg;C, light rain <small>Weather supported by Downland Motors, feature partner</small></span>
-    <nav class="util-links" aria-label="Utility">
+    <span class="wx" title="Sample weather">Meon Valley &middot; 7&deg;C, light rain</span>
+    <nav class="util-links" aria-label="Secondary">
       <a href="#newsletter">Newsletter</a>
+      <a href="#about">About us</a>
       <a href="#work-with-us">Work with us</a>
-      <a href="#support" class="btn-lime sm">Support local news</a>
+      <a href="#contact">Contact</a>
+      <button class="util-search" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></button>
+      <a href="#support" class="btn-lime sm">Support MVT</a>
     </nav>
   </div>
 </div>
@@ -37,7 +40,7 @@
   <div class="wrap mast-in">
     <div class="mast-l">
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
-      <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></button>
+      <button class="icon-btn mob-only" id="searchBtn2" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </div>
     <a href="#home" class="logo" aria-label="Meon Valley Times home"><img src="assets/img/logo.png" alt="Meon Valley Times" width="1475" height="200"></a>
     <div class="mast-r">
@@ -47,44 +50,40 @@
   <p class="tagline">In the heart of your community</p>
 </header>
 
-<nav class="secnav" id="secnav" aria-label="Sections">
+<nav class="secnav" id="secnav" aria-label="Main">
   <div class="wrap secnav-in">
     <a href="#home" class="mini-logo" aria-label="Home"><img src="assets/img/hills.png" alt=""></a>
     <div class="secnav-links scroll" id="secLinks"></div>
   </div>
 </nav>
 
-<div id="live" class="live wrap"></div>
-
 <main id="main" tabindex="-1"></main>
 
 <section class="band green" id="newsletter">
   <div class="wrap nl">
     <div>
-      <h2>The Valley Briefing</h2>
-      <p>The day&rsquo;s local news, what&rsquo;s on this weekend and the odd bit of good news, in your inbox at 7am. Free, and you can leave any time.</p>
-      <p class="sponsor-line">Newsletter supported by <b>Meon Accountancy</b> <span class="tag-ad">Feature partner</span></p>
-      <p class="nl-sample"><a href="#briefing">See a sample briefing &rsaquo;</a></p>
+      <h2>Local news, straight to your inbox</h2>
+      <p>Don&rsquo;t rely on social media to decide which local stories you see. Our free weekly email newspaper arrives every Friday with the week&rsquo;s news, what&rsquo;s on and the odd bit of good news.</p>
+      <p class="nl-sample"><a href="#briefing">See a sample newsletter &rsaquo;</a></p>
     </div>
     <form class="nl-form" id="nlForm">
       <label for="nlEmail">Email address</label>
-      <div class="row"><input id="nlEmail" type="email" placeholder="you@example.com" required autocomplete="email"><button class="btn-lime">Sign up</button></div>
-      <fieldset class="chips" aria-label="Extras"><label><input type="checkbox" checked> Daily briefing</label><label><input type="checkbox"> What&rsquo;s On (Thursdays)</label><label><input type="checkbox"> Nostalgia (monthly)</label></fieldset>
+      <div class="row"><input id="nlEmail" type="email" placeholder="you@example.com" required autocomplete="email"><button class="btn-lime">Subscribe free</button></div>
+      <fieldset class="chips" aria-label="Extras"><label><input type="checkbox" checked> Weekly newsletter (Fridays)</label><label><input type="checkbox"> What&rsquo;s on</label><label><input type="checkbox"> Nostalgia (monthly)</label></fieldset>
       <p class="form-msg" id="nlMsg" role="status"></p>
     </form>
   </div>
 </section>
 
-<section class="band support" id="support">
+<section class="band support" id="support-band">
   <div class="wrap support-in">
     <div>
-      <h2>Independent local journalism. Supported by our community.</h2>
-      <p>Meon Valley Times is independent and free to read. Readers who chip in a few pounds a month keep a reporter at parish meetings, court hearings and school fairs.</p>
+      <h2>Support independent local news</h2>
+      <p>The Meon Valley Times is independent and free to read. Readers can help with a voluntary contribution, by sharing their stories, recommending us to a neighbour or volunteering.</p>
     </div>
     <div class="support-cta">
-      <div class="amounts" role="radiogroup" aria-label="Monthly amount"><button aria-pressed="false">&pound;3</button><button aria-pressed="true">&pound;5</button><button aria-pressed="false">&pound;10</button></div>
-      <a class="btn-dark" href="#support">Become a reader supporter</a>
-      <small>Prototype: no payment is taken.</small>
+      <a class="btn-dark" href="#support">Ways to support MVT</a>
+      <small>Reader support is voluntary and separate from advertising.</small>
     </div>
   </div>
 </section>
@@ -97,17 +96,17 @@
     </div>
     <div class="foot-grid" id="footGrid"></div>
     <div class="foot-base">
-      <span>&copy; 2026 Meon Valley Times Ltd &middot; Member of the Independent Community News Network</span>
-      <span><a href="#">Privacy &amp; cookies</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Corrections</a></span>
+      <span>&copy; 2026 Meon Valley Times Ltd &middot; In the heart of your community</span>
+      <span><a href="https://meonvalleytimes.co.uk/editorial-guidelines/">Editorial guidelines</a> &middot; <a href="#">Privacy &amp; cookies</a> &middot; <a href="#">Terms</a></span>
     </div>
-    <p class="proto-note">Design prototype. Headlines are from meonvalleytimes.co.uk; article text, events, partners and adverts are sample content. Photographs are illustrative AI-generated images.</p>
+    <p class="proto-note">Design prototype. Headlines, News in brief and the first three events are from meonvalleytimes.co.uk; article text, other events, businesses, partners and adverts are sample content. The masthead is the Meon Valley Times logo. Photographs are illustrative AI-generated images.</p>
   </div>
 </footer>
 
 <nav class="tabbar" aria-label="App">
   <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-  <a href="#near-me" data-tab="near-me"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Near me</a>
-  <a href="#whats-on" data-tab="whats-on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>What&rsquo;s On</a>
+  <a href="#villages" data-tab="villages"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Villages</a>
+  <a href="#whats-on" data-tab="whats-on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>What&rsquo;s on</a>
   <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</a>
   <button id="tabMenu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
 </nav>
@@ -146,7 +145,7 @@
 <!-- Lets Netlify Forms detect the Work with us enquiry form, which the app draws on the page -->
 <form name="work-enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="organisation"><input name="email"><input name="telephone"><textarea name="aims"></textarea><input name="heard"></form>
 <form name="business-listing" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden><input name="bot-field"><input name="business-name"><input name="category"><input name="category-secondary"><input name="village"><textarea name="description"></textarea><input name="address"><input name="hide-address"><input name="areas-served"><input name="opening-hours"><input name="phone"><input name="business-email"><input name="website"><input name="facebook"><input name="instagram"><input name="linkedin"><input type="file" name="logo"><input name="submitter-name"><input name="submitter-role"><input name="submitter-email"><input name="submitter-phone"><input name="interest"><input name="marketing-consent"><input name="consent-wording"><input name="consent-date"><input name="confirm-authorised"><input name="confirm-accurate"><input name="confirm-terms"><input name="confirm-images"><input name="reference"><input name="source"><input name="status"></form>
-<script src="assets/js/data.js?v=11"></script>
-<script src="assets/js/app.js?v=11"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
 </body>
 </html>

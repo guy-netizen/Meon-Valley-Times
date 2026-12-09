@@ -4,20 +4,33 @@
 window.MVT = (() => {
   const SITE = 'https://meonvalleytimes.co.uk';
 
+  // News categories, as on the live site (Business, Crime, Education, Environment, Good News, Leisure,
+  // Opinion, Spotlight, Sport, News in Brief). They live inside News, not in the main navigation.
   const sections = [
     { id: 'news', name: 'News', desc: 'Everything happening across the Meon Valley' },
-    { id: 'crime', name: 'Crime & Courts', desc: 'Police, courts and community safety' },
-    { id: 'council', name: 'Council & Planning', desc: 'Decisions that shape where we live' },
-    { id: 'environment', name: 'Environment', desc: 'Downs, rivers, wildlife and climate' },
-    { id: 'education', name: 'Schools', desc: 'Schools, colleges and young people' },
     { id: 'business', name: 'Business', desc: 'Local firms, jobs and the high street' },
-    { id: 'sport', name: 'Sport', desc: 'Clubs, fixtures and results' },
+    { id: 'crime', name: 'Crime', desc: 'Police, courts and community safety' },
+    { id: 'education', name: 'Education', desc: 'Schools, colleges and young people' },
+    { id: 'environment', name: 'Environment', desc: 'Downs, rivers, wildlife and climate' },
     { id: 'goodnews', name: 'Good News', desc: 'Kindness, milestones and community wins' },
-    { id: 'nostalgia', name: 'Nostalgia', desc: 'The valley as it was' },
+    { id: 'leisure', name: 'Leisure', desc: 'Days out, clubs, arts and entertainment' },
     { id: 'opinion', name: 'Opinion', desc: 'Columns and letters from readers' },
+    { id: 'spotlight', name: 'In the Spotlight', desc: 'Our pick of the stories worth your time' },
+    { id: 'sport', name: 'Sport', desc: 'Clubs, fixtures and results' },
+    { id: 'brief', name: 'News in Brief', desc: 'The shorter stories, at a glance' },
+    { id: 'nostalgia', name: 'Nostalgia', desc: 'The valley as it was', hidden: true },
   ];
 
-  const villages = ["Bishop's Waltham", 'Botley', 'Corhampton', 'Curdridge', 'Denmead', 'Droxford', 'East Meon', 'Exton', 'Hambledon', 'Meonstoke', 'Newtown', 'Shedfield', 'Shirrell Heath', 'Soberton', 'Swanmore', 'Upham', 'Waltham Chase', 'Warnford', 'West Meon', 'Wickham', 'Whiteley'];
+  // Coverage areas (the live site's "News by Area" list), grouped for Our villages.
+  // The groupings are a proposal for discussion with the editor.
+  const areas = [
+    { id: 'upper-meon', name: 'Upper Meon', villages: ['East Meon', 'West Meon', 'Warnford', 'Exton'] },
+    { id: 'meon-centre', name: 'Droxford, Soberton and Hambledon', villages: ['Droxford', 'Meonstoke', 'Corhampton', 'Soberton', 'Newtown', 'Hambledon', 'Denmead'] },
+    { id: 'bishops-waltham', name: "Bishop's Waltham and around", villages: ["Bishop's Waltham", 'Upham', 'Swanmore', 'Waltham Chase', 'Shirrell Heath', 'Shedfield', 'Curdridge'] },
+    { id: 'wickham', name: 'Wickham, Botley and Whiteley', villages: ['Wickham', 'Botley', 'Whiteley'] },
+  ];
+  const villages = areas.flatMap(x => x.villages).sort((x, y) => x.localeCompare(y));
+  const slug = v => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const body = [
     'This is sample article text for the prototype. The full story would appear here, set in a comfortable reading measure with generous line spacing so it reads well on a phone at the school gate or on a laptop at lunch.',
@@ -29,25 +42,26 @@ window.MVT = (() => {
   const a = (id, title, sec, village, date, time, img, excerpt, extra = {}) => ({ id, title, sec, village, date, time, img: img ? SITE + '/wp-content/uploads/' + img : '', excerpt, body, ...extra });
 
   const articles = [
+    a('bw-lidl', "Plans submitted for Lidl supermarket in Bishop's Waltham", 'news', "Bishop's Waltham", '2026-12-08', '15:20', 'LIdl-969x438.jpg', 'A proposal for a supermarket on farmland near the town has gone to Winchester City Council despite opposition from some residents.'),
     a('bw-robbery-charge', "Man charged with robbery following Bishop's Waltham armed police incident", 'crime', "Bishop's Waltham", '2026-12-03', '09:12', 'Police-1030x438.jpg', "A 21-year-old man has been charged with robbery and a series of other offences following an armed police operation in Bishop's Waltham.", { live: true, related: ['bw-arrest-video', 'bw-knife-arrest'] }),
     a('stalking-funding', 'More than £2.5m to tackle stalking and domestic abuse across Hampshire', 'crime', 'Hampshire', '2026-12-05', '07:40', 'Domestic-violence-Medium-1030x438.jpg', 'Government funding will be invested in two projects aimed at protecting stalking victims and tackling abuse within families across the county.'),
-    a('planning-rules', 'Major developments could bypass elected councillors under new planning rules', 'council', 'Hampshire', '2026-12-04', '16:05', 'hampshire-county-council-regulatory-committee-1030x438.jpg', 'Applications for industrial plants, recycling facilities and quarry works are among the first set to be decided by council officers without a committee vote.'),
-    a('visa-sponsorship', 'County council spends almost £390,000 on work visa sponsorship for overseas staff', 'council', 'Hampshire', '2026-12-02', '14:30', 'hampshire-county-council-ldrs-678x509.jpg', 'Hampshire County Council recorded almost £390,000 in payments for sponsorship arrangements allowing overseas workers to take up or remain in jobs.'),
+    a('planning-rules', 'Major developments could bypass elected councillors under new planning rules', 'news', 'Hampshire', '2026-12-04', '16:05', 'hampshire-county-council-regulatory-committee-1030x438.jpg', 'Applications for industrial plants, recycling facilities and quarry works are among the first set to be decided by council officers without a committee vote.'),
+    a('visa-sponsorship', 'County council spends almost £390,000 on work visa sponsorship for overseas staff', 'news', 'Hampshire', '2026-12-02', '14:30', 'hampshire-county-council-ldrs-678x509.jpg', 'Hampshire County Council recorded almost £390,000 in payments for sponsorship arrangements allowing overseas workers to take up or remain in jobs.'),
     a('bw-arrest-video', "Caught on camera: the moment armed police arrest knife suspect in Bishop's Waltham", 'crime', "Bishop's Waltham", '2026-12-02', '18:20', 'bishops-waltham-armed-police-arrest-inset-2-december-2026-326x245.png', 'These pictures show the moment armed police arrested a man following knife incidents at two businesses in the town.', { video: true }),
     a('bw-knife-arrest', "Armed police arrest man, 21, after knife incidents in Bishop's Waltham", 'crime', "Bishop's Waltham", '2026-12-02', '12:05', 'Police-678x509.jpg', "Officers were called at 11.16am to reports of incidents at the Co-op and Josie's café."),
     a('drone-calendar', "See the world from above with award-winning drone photographer's charity calendar", 'goodnews', 'Petersfield', '2026-12-01', '10:00', 'crowded-beach-summer-heatwave-chris-gorman-2026-678x509.webp', 'From horses wading through floodwater to sunbathers in the summer heat, Chris Gorman has captured some of the most striking images of the year.'),
     a('soberton-fire', 'Soberton fire row reaches Parliament as MP demands action', 'environment', 'Soberton', '2026-11-30', '11:45', 'soberton-fire-danny-chambers-larger-inset-326x245.png', 'Repeated fires at a site residents fear is releasing toxic fumes have now been raised in the House of Commons.'),
-    a('council-cuts', 'Deadline approaches for views on Hampshire council cuts and tax rises', 'council', 'Hampshire', '2026-11-30', '08:30', 'hampshire-county-council-ldrs-678x509.jpg', 'Residents have until the end of the week to respond to the consultation on savings and council tax.'),
+    a('council-cuts', 'Deadline approaches for views on Hampshire council cuts and tax rises', 'news', 'Hampshire', '2026-11-30', '08:30', 'hampshire-county-council-ldrs-678x509.jpg', 'Residents have until the end of the week to respond to the consultation on savings and council tax.'),
     a('wickham-burglary', 'Jewellery, cash and air rifle stolen in Wickham burglary', 'crime', 'Wickham', '2026-11-29', '15:10', 'Police-678x509.jpg', 'Police are appealing for witnesses after a house was broken into on Thursday afternoon.'),
     a('woodland-scheme', 'Major South Downs woodland scheme launched as four local sites set for tree planting', 'environment', 'South Downs', '2026-11-28', '09:00', 'Autumn-oaks-by-Eunice-Bergin-678x509.jpg', 'Thousands of native trees will be planted this winter as part of a landscape-scale project across the national park.'),
     a('swanmore-head', "Former deputy to become Swanmore College's next headteacher", 'education', 'Swanmore', '2026-11-27', '13:00', 'New-head-326x245.png', 'The college has confirmed its new headteacher will take up the post after Easter.'),
     a('mobile-police', 'Four mobile police stations to visit Hampshire communities', 'crime', 'Hampshire', '2026-11-26', '10:20', 'mobile-police-stations-user-exact-1200x675-1-678x509.jpg', 'Residents will be able to speak to officers face to face as the vans tour rural villages.'),
-    a('amazon-spend', 'County council spends more than £500,000 on Amazon purchases', 'council', 'Hampshire', '2026-11-25', '12:00', 'Amazon-delivery-Medium-678x509.jpg', 'Figures show what the authority bought through the online retailer over the past year.'),
+    a('amazon-spend', 'County council spends more than £500,000 on Amazon purchases', 'news', 'Hampshire', '2026-11-25', '12:00', 'Amazon-delivery-Medium-678x509.jpg', 'Figures show what the authority bought through the online retailer over the past year.'),
     a('droxford-wildlife', 'Dozens turn out for Droxford wildlife event', 'goodnews', 'Droxford', '2026-11-24', '17:30', 'Droxford-Wild-2-678x509.jpg', 'Families joined volunteers for a morning of bug hunting, bird ringing and river dipping.'),
     a('bw-clubhouse', "£200,000 awarded to replace outdated Bishop's Waltham clubhouse", 'sport', "Bishop's Waltham", '2026-11-23', '11:00', 'Priory-Park-Pavilion-CIL-photo76_1008x672-678x509.jpg', 'The Priory Park pavilion will be rebuilt with changing rooms fit for girls’ and women’s teams.'),
     a('ai-chatbot', 'Police AI chatbot handles more than 10,000 enquiries', 'crime', 'Hampshire', '2026-11-20', '09:00', '', 'The force says the tool has freed up call handlers for emergencies.', { brief: true }),
     a('solar-homes', 'Solar panels fitted to 100 council homes', 'environment', 'Winchester district', '2026-11-20', '08:00', '', 'Tenants are expected to save on energy bills this winter.', { brief: true }),
-    a('fareham-school', "Plans to demolish Fareham school for secure children's home revealed", 'council', 'Fareham', '2026-11-17', '15:00', '', 'The proposal will go before planners in the new year.', { brief: true }),
+    a('fareham-school', "Plans to demolish Fareham school for secure children's home revealed", 'news', 'Fareham', '2026-11-17', '15:00', '', 'The proposal will go before planners in the new year.', { brief: true }),
     a('nostalgia-droxford-station', 'Droxford station and the summer of 1944', 'nostalgia', 'Droxford', '2026-11-22', '10:00', '', 'Sample feature: how a quiet branch-line halt found itself at the centre of history.'),
     a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Sample feature: readers share photographs from family albums.'),
     a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Sample column: why spending a little locally goes a long way.'),
@@ -61,13 +75,14 @@ window.MVT = (() => {
     a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
   ];
 
+  // The first three are from the live What's On calendar (12 Dec); the rest are sample listings.
   const events = [
-    { title: 'Aladdin – The Pantomime', when: '2026-12-12', time: '7pm', where: 'Local village hall', cat: 'Theatre', free: false },
-    { title: "Brew House Santa's after party DJ night", when: '2026-12-13', time: '8pm', where: "Bishop's Waltham", cat: 'Music', free: false },
-    { title: 'Inferno: live ABBA tribute', when: '2026-12-19', time: '7.30pm', where: 'Meon Valley', cat: 'Music', free: false },
-    { title: 'Christmas tree festival', when: '2026-12-07', time: '10am', where: 'St Peter’s, Bishop’s Waltham', cat: 'Family', free: true },
-    { title: 'Winter work party on the Meon Valley Trail', when: '2026-12-10', time: '9.30am', where: 'Droxford car park', cat: 'Outdoors', free: true },
-    { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham Square', cat: 'Family', free: true },
+    { title: 'Aladdin – The Pantomime', when: '2026-12-12', time: '1.30pm', where: 'Meon Valley', cat: 'Theatre', free: false },
+    { title: 'Meon Voices sings in Christmas', when: '2026-12-12', time: '7pm', where: 'Meon Valley', cat: 'Music', free: false },
+    { title: "Brew House Santa's after party DJ night", when: '2026-12-12', time: '7pm', where: "Bishop's Waltham", cat: 'Music', free: false },
+    { title: 'Winter work party on the Meon Valley Trail', when: '2026-12-10', time: '9.30am', where: 'Droxford', cat: 'Outdoors', free: true, sample: true },
+    { title: 'Christmas tree festival', when: '2026-12-13', time: '10am', where: "Bishop's Waltham", cat: 'Family', free: true, sample: true },
+    { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham', cat: 'Family', free: true, sample: true },
   ];
 
   // All partners and adverts are sample placements for the prototype.
@@ -93,8 +108,65 @@ window.MVT = (() => {
     volunteers: ['woodland-scheme', 'droxford-wildlife'],
     nostalgia: ['nostalgia-droxford-station', 'nostalgia-wickham-square'],
     'chalk-stream': ['partner-chalk-stream'],
+    goodnews: ['bw-clubhouse'],
   };
   for (const [file, ids] of Object.entries(photos)) for (const id of ids) { const x = articles.find(a => a.id === id); if (x) x.photo = 'assets/img/photos/' + file + '.jpg'; }
+
+  /* ---------- Taxonomy ----------
+     Every article is published once, at one permanent address (#a-<id>), and appears wherever its tags say:
+     cats (news categories), villages (village pages), themes (Local life sections) and initiatives.
+     Nothing is duplicated: pages are built by filtering this one list. */
+  const tag = (id, t) => { const x = articles.find(a => a.id === id); if (x) for (const k in t) x[k] = [...new Set([...(x[k] || []), ...t[k]])]; };
+  for (const x of articles) { x.cats = [x.sec]; if (x.brief) x.cats.push('brief'); x.villages = villages.includes(x.village) ? [x.village] : []; x.themes = []; }
+  tag('drone-calendar', { cats: ['spotlight'], themes: ['good-news'] });
+  tag('droxford-wildlife', { themes: ['good-news', 'greener'] });
+  tag('woodland-scheme', { themes: ['greener'] });
+  tag('solar-homes', { themes: ['greener'] });
+  tag('bw-clubhouse', { cats: ['spotlight'], themes: ['good-news'] });
+  tag('business-bakery', { themes: ['good-news'] });
+  tag('sport-cricket-nets', { themes: ['good-news'] });
+  tag('nostalgia-droxford-station', { themes: ['nostalgia'] });
+  tag('nostalgia-wickham-square', { themes: ['nostalgia'] });
+  tag('swanmore-head', { cats: ['spotlight'] });
+
+  /* ---------- Local life ----------
+     One permanent section with room for every theme. Only themes with published stories ("live") are shown
+     to readers as sections; the rest are listed as in development and never presented as running. */
+  const themes = [
+    { id: 'good-news', name: 'Good news', status: 'live', img: 'goodnews', alt: 'Volunteers celebrating with tea and cake in a village hall',
+      intro: 'Kindness, milestones and the everyday achievements that make the valley a good place to live.',
+      cta: ['Know some good news?', 'Tell us about a milestone, a kind act or a community win and we&rsquo;ll share it.'], form: true },
+    { id: 'nostalgia', name: 'Nostalgia and heritage', status: 'live', img: 'nostalgia', alt: 'A historic black and white photograph of a village market with families and a horse and cart',
+      intro: 'The valley as it was: old photographs, village histories and the memories readers share with us.',
+      cta: ['Got a box of old photos?', 'Scan them on your phone and send them in. We&rsquo;ll share the best with the valley.'], tone: 'sepia' },
+    { id: 'greener', name: 'A greener Meon Valley', status: 'live', img: 'volunteers', alt: 'Volunteers planting trees together on a misty hillside',
+      intro: 'Rivers, downland, wildlife and the people working to look after them.',
+      cta: ['Running a green project?', 'Tell us about clean-ups, planting days and wildlife groups near you.'] },
+    { id: 'heroes', name: 'Meon Valley Heroes', status: 'planned', intro: 'Celebrating the people who quietly make a difference.' },
+    { id: 'our-stories', name: 'Our valley, our stories', status: 'planned', intro: 'Readers&rsquo; own stories, in their own words.' },
+    { id: 'why-we-love', name: 'Why we love the Meon Valley', status: 'planned', intro: 'The places, people and moments that make it home.' },
+    { id: 'lens', name: 'Through your lens', status: 'planned', img: 'lens', intro: 'Readers&rsquo; photographs of the valley.' },
+    { id: 'calendar', name: 'Meon Valley photography calendar', status: 'planned', intro: 'A year of the valley, photographed by readers.' },
+    { id: 'young', name: 'Young Meon Valley', status: 'planned', intro: 'A voice for young people, and a route into local opportunities.' },
+  ];
+  const initiatives = [
+    { id: 'village-in-focus', name: 'Village in focus', status: 'planned', intro: 'A recurring feature spending time in one village: its people, places, history and businesses.' },
+  ];
+
+  /* ---------- Discover local guides ---------- */
+  const guides = [
+    { id: 'food', name: 'Food and drink', desc: 'Pubs, cafés, farm shops and places to eat', cats: ['Food & drink'] },
+    { id: 'homes', name: 'Homes and gardens', desc: 'Trades, builders, garden centres and interiors', cats: ['Home'] },
+    { id: 'shopping', name: 'Shopping and services', desc: 'Independent shops and everyday services', cats: ['Gifts', 'Services', 'Motoring', 'Pets'] },
+    { id: 'jobs', name: 'Local jobs and careers', desc: 'Work close to home with local employers', cats: [] },
+    { id: 'things-to-do', name: 'Things to do', desc: 'Attractions, activities and days out', cats: [] },
+  ];
+
+  // The partnership builder and personalised visualiser are a separate site (mvt-commercial-proposition/business).
+  // Linked here as integration points only. Change the address once its final home is agreed.
+  const tools = { base: 'https://mvt-work-with-us.netlify.app/', builder: '#guide/1', visualiser: '#see', browse: '#browse' };
+
+  const contacts = { news: 'newsdesk@meonvalleytimes.co.uk', editor: 'editor@meonvalleytimes.co.uk', commercial: 'andrea.wilcox@meonvalleytimes.co.uk', guidelines: 'https://meonvalleytimes.co.uk/editorial-guidelines/' };
 
   // Commercial proposition and pricing for Work with us.
   // Working proposals only: every price here is to be approved before publication or payment.
@@ -157,5 +229,5 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, villages, articles, events, partners, commercial };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, guides, tools, contacts };
 })();
