@@ -36,8 +36,8 @@ const secHead = (title, href, extra = '') => `<div class="sec-head"><h2>${href ?
 const sponsor = name => `<p class="sponsor-line">Supported by <b>${esc(name)}</b> <span class="tag-ad">Feature partner</span></p>`;
 const inSec = id => sorted(articles.filter(a => a.sec === id && !a.brief));
 
-const mpu = () => `<div class="mpu"><span class="ad-label">Advertisement</span><div class="mpu-in"><small>Sample advert</small><b>Square Flowers</b><span>Hand-tied Christmas wreaths, made in Wickham.</span><span class="btn-lime sm">Order for collection</span></div></div>`;
-const leaderboard = () => `<aside class="ad" aria-label="Advertisement"><div class="wrap"><span class="ad-label">Advertisement</span><a class="board" href="#advertise"><div><b>Sunday roasts by the river</b><br><span>Chalk Stream Kitchen &middot; sample advert</span></div><span class="btn-lime">Book a table</span></a></div></aside>`;
+const mpu = () => `<div class="mpu"><span class="ad-label">Advertisement</span><div class="mpu-in"><small class="dev-only">Sample advert</small><b>Square Flowers</b><span>Hand-tied Christmas wreaths, made in Wickham.</span><span class="btn-lime sm">Order for collection</span></div></div>`;
+const leaderboard = () => `<aside class="ad" aria-label="Advertisement"><div class="wrap"><span class="ad-label">Advertisement</span><a class="board" href="#advertise"><div><b>Sunday roasts by the river</b><br><span>Chalk Stream Kitchen<span class="dev-only"> &middot; sample advert</span></span></div><span class="btn-lime">Book a table</span></a></div></aside>`;
 
 function eventCard(e, wide) {
   const d = parseD(e.when);
@@ -53,7 +53,7 @@ const evSorted = () => [...events].sort((a, b) => a.when.localeCompare(b.when));
 const AI = 'Illustrative image, generated with AI for this prototype.';
 const P = n => `assets/img/photos/${n}.jpg`;
 const FB = { street: 'chalk-stream', lens: 'drone', carols: 'volunteers', goodnews: 'volunteers', village: 'drone', contribute: 'support' };
-const photo = (n, alt, cls = '', cap = AI) => `<figure class="ph-fig ${cls}"><img src="${P(n)}"${FB[n] ? ` data-fb="${P(FB[n])}"` : ''} alt="${esc(alt)}" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+const photo = (n, alt, cls = '', cap = AI) => `<figure class="ph-fig ${cls}"><img src="${P(n)}"${FB[n] ? ` data-fb="${P(FB[n])}"` : ''} alt="${esc(alt)}" loading="lazy">${cap ? `<figcaption${cap === AI ? ' class="dev-only"' : ''}>${cap}</figcaption>` : ''}</figure>`;
 const hills = '<span class="hills" aria-hidden="true"><i></i><i></i><i></i></span>';
 const wHead = (title, href, extra = '', more = 'See more') => `<div class="w-head">${hills}<h2>${href ? `<a href="${href}">${title}</a>` : title}</h2>${extra}${href ? `<a class="more" href="${href}">${more} &rsaquo;</a>` : ''}</div>`;
 const themeOf = id => themes.find(t => t.id === id);
@@ -309,7 +309,7 @@ function villagesView() {
     ${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
   <section class="w-sec">${wHead('Explore the map')}${coverageMap('villagesMap', 'Map of our villages and towns')}</section>
   <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
-  <p class="pg-note">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
+  <p class="pg-note dev-only">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
   ${slot('VIL-HUB-LB')}
   <section class="w-sec">${wHead('Village in focus', '#village-in-focus', '', 'About Village in focus')}${vifBlock()}${partnerBox('VIF-PARTNER', vifNow().cur ? { village: vifNow().cur.village } : {})}</section></div>`;
 }
@@ -342,8 +342,8 @@ function localLifeView() {
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Local life</p><h1>Local life</h1><p>Good news, heritage and the people and places that make the Meon Valley special.</p></div>
     ${photo('street', 'Neighbours sharing a laugh outside a greengrocer on a market town high street')}</header>
   ${campStrip('local-life')}<section class="w-sec"><div class="theme-cards"><a class="theme-card" href="#photography"><img src="${P('lens')}" alt="" loading="lazy"><div><h2>Photography</h2><p>Through your lens, open all year, and the annual calendar photography competition.</p><small>${lens.gallery.length} recent photographs</small></div></a>${live.map(t => { const a = inTheme(t.id); return `<a class="theme-card ${t.tone || ''}" href="#t-${t.id}">${t.img ? `<img src="${P(t.img)}"${FB[t.img] ? ` data-fb="${P(FB[t.img])}"` : ''} alt="" loading="lazy">` : ''}<div><h2>${esc(t.name)}</h2><p>${t.intro}</p><small>${a.length} ${a.length === 1 ? 'story' : 'stories'}</small></div></a>`; }).join('')}</div>
-  <p class="pg-note">Pictures are illustrative images, generated with AI for this prototype.</p></section>
-  <section class="w-sec">${wHead('In development')}<div class="planned"><p>We&rsquo;re developing more regular features for Local life. They aren&rsquo;t running yet, and each will appear here once it has its first stories.</p><ul class="dev-list">${planned.map(t => `<li><b>${esc(t.name)}</b><span>${t.intro}</span></li>`).join('')}</ul>${cfOpen('Suggest a story or idea', 'news', { types: ['news', 'tip'], topic: 'Local life idea' }, 'btn-line sm')}</div></section></div>`;
+  <p class="pg-note dev-only">Pictures are illustrative images, generated with AI for this prototype.</p></section>
+  ${preview() ? `<section class="w-sec dev-only">${wHead('In development')}<div class="planned"><p>We&rsquo;re developing more regular features for Local life. They aren&rsquo;t running yet, and each will appear here once it has its first stories.</p><ul class="dev-list">${planned.map(t => `<li><b>${esc(t.name)}</b><span>${t.intro}</span></li>`).join('')}</ul>${cfOpen('Suggest a story or idea', 'news', { types: ['news', 'tip'], topic: 'Local life idea' }, 'btn-line sm')}</div></section>` : ''}</div>`;
 }
 
 /* ---------- Reusable thematic landing page ----------
@@ -356,8 +356,7 @@ function themeView(id) {
   const t = themeOf(id); if (!t) return localLifeView();
   const l = [...inTheme(id)].sort((x, y) => !!y.photo - !!x.photo), live = t.status === 'live' && l.length;
   const ads = S('LL-' + id.toUpperCase()), ctx = { theme: id };
-  if (!live && !preview()) return `<div class="wrap theme"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; ${esc(t.name)}</p><h1>${esc(t.name)}</h1><p>${t.intro}</p></header>
-    <section class="w-sec"><div class="planned"><p class="tag-dev">In development</p><p>This section isn&rsquo;t running yet. It will open once it has its first stories.</p><a class="btn-line sm" href="#local-life">Back to Local life</a></div></section></div>`;
+  if (!live && !preview()) { location.replace('#local-life'); return ''; }
   return `<div class="wrap theme ${t.tone || ''}">${!live ? `<p class="preview-note"><b>Preview of an unlaunched section.</b> Readers see an &ldquo;in development&rdquo; notice here until the first stories are published. Shown to demonstrate the template and its commercial positions.</p>` : ''}
   <header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; ${esc(t.name)}</p><h1>${esc(t.name)}</h1><p>${t.intro}</p></div>
     ${t.img ? photo(t.img, t.alt || '') : ''}</header>
@@ -372,9 +371,9 @@ function themeView(id) {
 /* ---------- Annual programme: Village in focus, photography and seasonal campaigns ---------- */
 const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthName = m => `${MONTHS_L[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
-const fmtD = (d, tbc = 'Date to be confirmed') => d ? `${+d.slice(8, 10)} ${MONTHS_L[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : tbc;
+const fmtD = (d, tbc = '') => d ? `${+d.slice(8, 10)} ${MONTHS_L[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : tbc;
 const daysTo = d => Math.round((new Date(d + 'T12:00') - new Date(TODAY_S + 'T12:00')) / 864e5);
-const propTag = (t = 'Proposed, not yet confirmed') => `<span class="tag-prop">${t}</span>`;
+const propTag = (t = 'Proposed, not yet confirmed') => `<span class="tag-prop dev-only">${t}</span>`;
 
 /* Village in focus */
 const vifNow = () => { const m = TODAY_S.slice(0, 7), i = vifSchedule.findIndex(x => x.month === m); return { cur: vifSchedule[i], next: vifSchedule[i + 1], later: vifSchedule.slice(i + 2), past: vifSchedule.filter(x => x.month < m) }; };
@@ -391,16 +390,16 @@ function vifView() {
   const { cur, next, later, past } = vifNow(), ctx = cur ? { village: cur.village } : {};
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#villages">Our villages</a> &rsaquo; Village in focus</p><h1>Village in focus</h1><p>${initiatives[0].intro} A new village each month, chosen with the community.</p></div>${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
   ${partnerBox('VIF-PARTNER', ctx)}
-  <section class="w-sec"><div class="vif-pair">${cur ? vifCur(cur) : ''}${next ? vifInvite(next) : ''}</div><p class="pg-note">Featured villages and months are a proposed schedule and may change.</p></section>
-  ${later.length ? `<section class="w-sec">${wHead('Coming up')}<ul class="vif-list">${later.map(e => `<li><span>${monthName(e.month)}</span><a href="${vLink(e.village)}">${esc(e.village)}</a>${vifState(e)}</li>`).join('')}</ul></section>` : ''}
+  <section class="w-sec"><div class="vif-pair">${cur ? vifCur(cur) : ''}${next ? vifInvite(next) : ''}</div><p class="pg-note dev-only">Featured villages and months are a proposed schedule and may change.</p></section>
+  ${later.length && preview() ? `<section class="w-sec dev-only">${wHead('Coming up')}<ul class="vif-list">${later.map(e => `<li><span>${monthName(e.month)}</span><a href="${vLink(e.village)}">${esc(e.village)}</a>${vifState(e)}</li>`).join('')}</ul></section>` : ''}
   <section class="w-sec">${wHead('Previous features')}${vifArchive(past)}</section>
   <section class="w-sec">${wHead('How it works')}<div class="pg-items vif-how"><div><h3>Announced a month ahead</h3><p>Each month we name the next village, so residents, groups and businesses can get involved early.</p></div><div><h3>Written with the village</h3><p>Send us stories, photographs, events and people to meet. Everything is checked and edited by our journalists.</p></div><div><h3>Kept for good</h3><p>Every feature stays on the village&rsquo;s page as part of its permanent archive.</p></div></div></section></div>`;
 }
 
 /* Photography: two separate activities */
 const PHOTO_CREDIT = 'Reader&rsquo;s name';
-const lensFig = (g, cls = '') => `<figure class="lens-fig ${cls}"><img src="${P(g.img)}"${FB[g.img] ? ` data-fb="${P(FB[g.img])}"` : ''} alt="${esc(g.caption)}" loading="lazy"><figcaption><b>${esc(g.caption)}</b><span>${esc(g.place)} &middot; Photo: ${PHOTO_CREDIT}</span></figcaption></figure>`;
-const lensSample = '<p class="pg-note">Sample gallery: illustrative AI images standing in for readers&rsquo; photographs. Real entries will show the photographer&rsquo;s name.</p>';
+const lensFig = (g, cls = '') => `<figure class="lens-fig ${cls}"><img src="${P(g.img)}"${FB[g.img] ? ` data-fb="${P(FB[g.img])}"` : ''} alt="${esc(g.caption)}" loading="lazy"><figcaption><b>${esc(g.caption)}</b><span>${esc(g.place)}<span class="dev-only"> &middot; Photo: ${PHOTO_CREDIT}</span></span></figcaption></figure>`;
+const lensSample = '<p class="pg-note dev-only">Sample gallery: illustrative AI images standing in for readers&rsquo; photographs. Real entries will show the photographer&rsquo;s name.</p>';
 const compPromo = () => `<div class="give cross"><p class="kicker">Separate annual competition</p><h3>${esc(competition.name)}</h3><p>Once a year we choose twelve photographs for the printed Meon Valley calendar. It has its own entry form, rules and permissions. Photographs shared through Through your lens aren&rsquo;t entered automatically.</p><a class="btn-line sm" href="#t-calendar">About the competition</a></div>`;
 const lensPromo = () => `<div class="give cross"><p class="kicker">Open all year</p><h3>Through your lens</h3><p>Share any photograph of the valley, any time. No competition, no deadlines and no forms to sign.</p><a class="btn-line sm" href="#t-lens">Share your photographs</a></div>`;
 function photographyView() {
@@ -408,7 +407,7 @@ function photographyView() {
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; Photography</p><h1>Photography</h1><p>The Meon Valley through readers&rsquo; eyes. Share photographs with us all year round, and look out for our annual calendar competition.</p></div>${photo('lens', 'A woman photographing misty downland at sunrise while her son points at the view')}</header>
   <section class="w-sec"><div class="photo-routes">
     <a class="photo-route" href="#t-lens"><span class="stp on">Open all year</span><h2>Through your lens</h2><p>Share your photographs of the valley whenever you like. We publish the best with your name, and choose a photograph of the month.</p><ul><li>No competition or deadline</li><li>Published online with your credit</li></ul><span class="btn-dark sm">Share your photographs</span></a>
-    <a class="photo-route" href="#t-calendar"><span class="stp">${c.dates.opens ? 'Opens ' + fmtD(c.dates.opens) : 'Dates to be confirmed'}</span><h2>Calendar photography competition</h2><p>A time-bound annual competition to choose twelve photographs for the ${c.calendarYear} printed Meon Valley calendar, in two age categories.</p><ul><li>Opening and closing dates</li><li>Separate entry form and calendar permissions</li></ul><span class="btn-line sm">About the competition</span></a>
+    <a class="photo-route" href="#t-calendar">${c.dates.opens ? `<span class="stp">Opens ${fmtD(c.dates.opens)}</span>` : ''}<h2>Calendar photography competition</h2><p>A time-bound annual competition to choose twelve photographs for the ${c.calendarYear} printed Meon Valley calendar, in two age categories.</p><ul><li>Opening and closing dates</li><li>Separate entry form and calendar permissions</li></ul><span class="btn-line sm">About the competition</span></a>
   </div><p class="pg-note">The two are separate. Photographs sent to Through your lens are never entered into the competition.</p></section>
   <section class="w-sec">${wHead('Recently shared', '#t-lens')}<div class="lens-grid">${lens.gallery.slice(0, 3).map(g => lensFig(g)).join('')}</div>${lensSample}</section></div>`;
 }
@@ -417,11 +416,11 @@ function lensView() {
   return `<div class="wrap theme"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; <a href="#photography">Photography</a> &rsaquo; Through your lens</p><h1>Through your lens</h1><p>${t.intro} Send us the valley as you see it, and we&rsquo;ll share the best with readers.</p>
     <p class="pg-btns"><a class="btn-dark" href="#lens-submit" data-jump="lens-submit">Share your photographs</a></p></div>${photo('lens', t.alt)}</header>
   ${ads.partner(ctx)}
-  <section class="w-sec">${wHead('Photograph of the month')}<div class="potm">${lensFig(m, 'big')}<div><p class="kicker">${m.month}</p><h3>${esc(m.caption)}</h3><p>Chosen by our editors from the photographs readers shared this month. ${esc(m.place)}.</p><p class="muted">Photo: ${PHOTO_CREDIT}</p></div></div></section>
+  <section class="w-sec">${wHead('Photograph of the month')}<div class="potm">${lensFig(m, 'big')}<div><p class="kicker">${m.month}</p><h3>${esc(m.caption)}</h3><p>Chosen by our editors from the photographs readers shared this month. ${esc(m.place)}.</p><p class="muted dev-only">Photo: ${PHOTO_CREDIT}</p></div></div></section>
   <section class="two-col w-sec"><div>${wHead('Recently shared')}<div class="lens-grid">${lens.gallery.map(g => lensFig(g)).join('')}</div>${lensSample}${ads.lb(ctx)}</div>
     <aside class="rail">${ads.mrec(ctx)}<div class="give"><h3>How it works</h3><ul class="pg-ticks sm"><li>Any photograph of the Meon Valley, any time of year.</li><li>No competition, deadline or entry rules.</li><li>We check every photograph before it appears.</li><li>If we publish it, we credit you by name.</li></ul></div></aside></section>
   <section class="w-sec" id="lens-submit">${wHead('Share your photographs')}
-    <div class="tally-note"><b>Photograph submission form</b> <span>The Tally photograph form will sit here once it is built. The form below shows how it will work.</span></div>
+    <div class="tally-note dev-only"><b>Photograph submission form</b> <span>The Tally photograph form will sit here once it is built. The form below shows how it will work.</span></div>
     <div class="cf-panel">${contribForm('photo', { types: ['photo'], topic: 'Through your lens' })}</div>
     <p class="pg-note">By sharing a photograph you agree we may publish it on our website, newsletter and social media with your credit. It isn&rsquo;t entered into the calendar competition, and we won&rsquo;t print it in the calendar.</p></section>
   <section class="w-sec">${compPromo()}</section>
@@ -432,20 +431,20 @@ function competitionView() {
   const open = d.opens && d.closes && d.opens <= TODAY_S && TODAY_S <= d.closes;
   const dates = [['Entries open', d.opens], ['Entries close', d.closes], ['Shortlist announced', d.shortlist], ['Winners announced', d.winners], [`${c.calendarYear} calendar available`, d.calendarOnSale]];
   return `<div class="wrap theme"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; <a href="#photography">Photography</a> &rsaquo; Calendar competition</p><h1>${esc(c.name)}</h1><p>${t.intro} Twelve winning photographs, six from each age category, become the ${c.calendarYear} Meon Valley calendar.</p>
-    <p class="pg-btns">${open ? `<a class="btn-dark" href="#comp-enter" data-jump="comp-enter">Enter the competition</a>` : `<span class="stp">${c.status === 'proposed' ? 'Proposed competition. Dates to be confirmed' : 'Entries not open'}</span><a class="btn-line sm" href="#newsletter">Hear when it opens</a>`}</p></div>${photo(t.img, t.alt)}</header>
+    <p class="pg-btns">${open ? `<a class="btn-dark" href="#comp-enter" data-jump="comp-enter">Enter the competition</a>` : `<span class="stp">Entries not open yet</span><a class="btn-line sm" href="#newsletter">Hear when it opens</a>`}</p></div>${photo(t.img, t.alt)}</header>
   ${ads.partner(ctx)}
   <section class="two-col w-sec"><div>
-    ${wHead('Key dates')}<div class="adm-table"><table><tbody>${dates.map(([n, v]) => `<tr><th>${n}</th><td>${fmtD(v)}</td></tr>`).join('')}</tbody></table></div>
+    ${dates.some(([, v]) => v) ? `${wHead('Key dates')}<div class="adm-table"><table><tbody>${dates.filter(([, v]) => v).map(([n, v]) => `<tr><th>${n}</th><td>${fmtD(v)}</td></tr>`).join('')}</tbody></table></div>` : ''}
     ${wHead('Two categories')}<div class="cat-pair">${c.categories.map(k => `<div class="give"><h3>${esc(k.name)}</h3><p>${k.winners} winning photographs.${k.note ? ' ' + esc(k.note) : ''}</p>${partnerBox(`LL-CALENDAR-${k.id.toUpperCase()}-PARTNER`, ctx)}</div>`).join('')}</div>
     ${ads.lb(ctx)}
-    ${wHead('Rules')}<p class="muted">Draft rules, to be confirmed before the competition opens.</p><ul class="pg-ticks"><li>Photographs must be taken in the Meon Valley and be the entrant&rsquo;s own work.</li><li>Up to an agreed number of entries per person, sent through the competition entry form only.</li><li>Landscape format, at a resolution suitable for print (to be specified).</li><li>Enter the category for your age on the closing date.</li><li>Entrants under 16 need permission from a parent or guardian, who completes part of the entry form.</li><li>No heavy editing or composites. Recognisable people need to have agreed to be photographed.</li><li>Photographs shared through Through your lens are not entries. Enter them through this competition separately if you&rsquo;d like them considered.</li></ul>
-    ${wHead('Judging')}<p>A shortlist will be chosen by the Meon Valley Times editorial team and published here. A judging panel (to be announced) then picks six winners in each category, considering the valley, composition, the season and how the twelve months work together. Judges&rsquo; decisions are final.</p>
-    ${wHead('Prizes')}<p>${c.prizes ? esc(c.prizes) : 'Prizes to be confirmed.'} Every winner&rsquo;s photograph appears in the printed calendar with their name.</p>${partnerBox('LL-CALENDAR-PRIZE-PARTNER', ctx)}
+    ${c.status === 'proposed' && !preview() ? '' : `<div>${wHead('Rules')}<p class="muted dev-only">Draft rules, to be confirmed before the competition opens.</p><ul class="pg-ticks"><li>Photographs must be taken in the Meon Valley and be the entrant&rsquo;s own work.</li><li>Up to an agreed number of entries per person, sent through the competition entry form only.</li><li>Landscape format, at a resolution suitable for print (to be specified).</li><li>Enter the category for your age on the closing date.</li><li>Entrants under 16 need permission from a parent or guardian, who completes part of the entry form.</li><li>No heavy editing or composites. Recognisable people need to have agreed to be photographed.</li><li>Photographs shared through Through your lens are not entries. Enter them through this competition separately if you&rsquo;d like them considered.</li></ul></div>`}
+    ${wHead('Judging')}<p>A shortlist will be chosen by the Meon Valley Times editorial team and published here. A judging panel then picks six winners in each category, considering the valley, composition, the season and how the twelve months work together. Judges&rsquo; decisions are final.</p>
+    ${wHead('Prizes')}<p>${c.prizes ? esc(c.prizes) + ' ' : ''}Every winner&rsquo;s photograph appears in the printed calendar with their name.</p>${partnerBox('LL-CALENDAR-PRIZE-PARTNER', ctx)}
   </div><aside class="rail">${ads.mrec(ctx)}${lensPromo()}</aside></section>
-  <section class="w-sec" id="comp-enter">${wHead('Enter the competition')}
-    <div class="tally-note big"><b>Competition entry form placeholder</b><span>The dedicated competition entry form (Tally) will appear here when entries open. It is separate from the Through your lens form and will ask for:</span>
-    <ul class="pg-ticks sm"><li>Name, email and village</li><li>Category: under 16, or 16 and over</li><li>For under-16s: the parent or guardian&rsquo;s name, email and permission</li><li>The photograph, where and when it was taken, and a title</li><li>Calendar reproduction permission (below)</li></ul></div></section>
-  <section class="w-sec">${wHead('Calendar reproduction permission')}<p>Competition entries need a separate permission from ordinary reader photographs. Entrants (or a parent or guardian for under-16s) will be asked to agree that, if their photograph is shortlisted or wins, the Meon Valley Times may:</p><ul class="pg-ticks"><li>print it in the ${c.calendarYear} Meon Valley calendar, which will be sold;</li><li>use it to publicise the competition and the calendar, with credit;</li><li>publish the shortlist and winners online.</li></ul><p class="muted">The entrant keeps copyright. Wording to be confirmed.</p></section>
+  ${open || preview() ? `<section class="w-sec" id="comp-enter">${wHead('Enter the competition')}
+    <div class="tally-note big dev-only"><b>Competition entry form placeholder</b><span>The dedicated competition entry form (Tally) will appear here when entries open. It is separate from the Through your lens form and will ask for:</span>
+    <ul class="pg-ticks sm"><li>Name, email and village</li><li>Category: under 16, or 16 and over</li><li>For under-16s: the parent or guardian&rsquo;s name, email and permission</li><li>The photograph, where and when it was taken, and a title</li><li>Calendar reproduction permission (below)</li></ul></div></section>` : ''}
+  <section class="w-sec">${wHead('Calendar reproduction permission')}<p>Competition entries need a separate permission from ordinary reader photographs. Entrants (or a parent or guardian for under-16s) will be asked to agree that, if their photograph is shortlisted or wins, the Meon Valley Times may:</p><ul class="pg-ticks"><li>print it in the ${c.calendarYear} Meon Valley calendar, which will be sold;</li><li>use it to publicise the competition and the calendar, with credit;</li><li>publish the shortlist and winners online.</li></ul><p class="muted">The entrant keeps copyright.<span class="dev-only"> Wording to be confirmed.</span></p></section>
   <section class="w-sec">${wHead('Shortlist and winners')}${c.winners.length || c.shortlist.length ? '' : `<p>The shortlist and the twelve winning photographs will be announced here${d.shortlist ? ' from ' + fmtD(d.shortlist) : ''}.</p>`}</section>
   <section class="w-sec">${wHead(`The ${c.calendarYear} calendar`)}${c.calendar.available ? '' : '<p>Details of where to buy the calendar, and its price, will appear here once it is available.</p>'}</section>
   ${ads.lb2(ctx)}<section class="w-sec">${nlInline('comp')}</section></div>`;
@@ -473,7 +472,7 @@ function campaignView(id) {
   <section class="two-col w-sec"><div>
     ${ev.length ? `${wHead('Events', '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div>` : ''}
     ${biz.length ? `${wHead('Local places', '#' + c.host)}${dirCards(biz)}` : ''}
-    ${!ev.length && !biz.length ? '<div class="planned"><p>Related events, listings and stories appear here automatically while the campaign runs.</p></div>' : ''}
+    ${!ev.length && !biz.length ? '<div class="planned dev-only"><p>Related events, listings and stories appear here automatically while the campaign runs.</p></div>' : ''}
     ${ads.lb()}
   </div><aside class="rail">${ads.mrec()}${st === 'ended' ? '' : contributeBox('Part of ' + esc(c.name) + '?', 'Tell us about your event, offer or story and we&rsquo;ll consider it for the campaign.', c.name, 'Send it to us', 'event')}</aside></section></div>`;
 }
@@ -519,7 +518,7 @@ function supportView() {
   <section class="w-sec support-grid">
     <div class="sup-card main"><h2>Make a voluntary contribution</h2><p>A few pounds a month from readers helps us keep reporting from parish meetings, courts and community events across the valley.</p>
       <div class="amounts" role="radiogroup" aria-label="Monthly amount"><button aria-pressed="false">&pound;3</button><button aria-pressed="true">&pound;5</button><button aria-pressed="false">&pound;10</button></div>
-      <p class="pg-btns"><a class="btn-dark" href="#support">Contribute monthly</a><a class="btn-line" href="#support">Give once</a></p><small class="muted">Prototype: no payment is taken. Reader contributions are voluntary and separate from advertising and business partnerships.</small></div>
+      <p class="pg-btns"><a class="btn-dark" href="#support">Contribute monthly</a><a class="btn-line" href="#support">Give once</a></p><small class="muted"><span class="dev-only">Prototype: no payment is taken. </span>Reader contributions are voluntary and separate from advertising and business partnerships.</small></div>
     <div class="sup-card"><h2>Share your stories</h2><p>Tips, photographs and community news are the lifeblood of a local paper.</p>${cfOpen('Send us your story', 'news', { types: ['tip', 'news', 'letter', 'event', 'photo'], topic: 'Support page' }, 'btn-line sm')}</div>
     <div class="sup-card"><h2>Recommend us</h2><p>Tell a neighbour, share a story you enjoyed, or forward the newsletter to a friend.</p><button class="btn-line sm" data-share>Copy a link to share</button></div>
     <div class="sup-card"><h2>Volunteer</h2><p>Help with events, distribution, photography or community reporting. Tell us what you&rsquo;d like to do.</p>${cfOpen('Offer to help', 'news', { types: ['news'], topic: 'Volunteering' }, 'btn-line sm')}</div>
@@ -542,7 +541,7 @@ function contactView() {
 const guideOf = p => guides.find(g => g.cats.includes(p.cat));
 const guideLive = g => partners.some(p => guideOf(p) === g);
 const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
-const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li><li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note">Sample businesses for the prototype.</p>`;
+const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li><li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note dev-only">Sample businesses for the prototype.</p>`;
 const growCta = `<section class="w-sec two-up">
     <div class="sup-card"><h2>Add your business for free</h2><p>We&rsquo;re helping local businesses become easier to find. Free listings include your contact details, opening hours, areas served and a logo or photograph.</p><a class="btn-lime sm" href="#add-business" data-src="directory">Add your business for free</a></div>
     <div class="sup-card"><h2>Want more visibility?</h2><p>Enhanced profiles, advertising and partnerships help you reach more local people.</p><a class="btn-dark sm" href="#work-with-us">Explore more ways to grow your local presence</a></div>
@@ -553,7 +552,7 @@ function directoryView() {
     <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore more ways to grow your local presence</a></p></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
   ${ads.partner()}
-  <section class="w-sec">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length; return n ? `<a class="guide-chip" href="#g-${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${n} listing${n === 1 ? '' : 's'}</small></a>` : `<div class="guide-chip off"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>`; }).join('')}</div></section>
+  <section class="w-sec">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length; return n ? `<a class="guide-chip" href="#g-${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${n} listing${n === 1 ? '' : 's'}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
   <section class="two-col w-sec"><div>${wHead('Local business directory')}${dirCards(partners)}${ads.lb()}</div><aside class="rail">${ads.mrec()}</aside></section>
   ${growCta}${ads.lb2()}</div>`;
 }
@@ -620,11 +619,11 @@ function articleView(id) {
     ${a.partner ? `<div class="pc-banner"><span class="tag-pc">Advertisement feature</span><p><b>Paid for by ${esc(a.partner)}.</b> This is advertising. It was written with the business and produced separately from the Meon Valley Times newsroom. <a href="#work-with-us">How we label paid content</a></p></div>` : ''}
     <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'Advertisement feature for ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
-    ${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
-    ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
-    : `<div class="prose"><p>${esc(a.excerpt)}</p><p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p>
+    ${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
+    ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p${/^This is a sample/.test(p) ? ' class="dev-only"' : ''}>${esc(p)}</p>`).join('')}</div>`
+    : `<div class="prose"><p>${esc(a.excerpt)}</p>${a.body === MVT.sampleBody ? '<div class="dev-only">' : '<div>'}<p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p></div>
       ${a.body.length + 1 >= 4 ? slot('ART-INLINE-MREC', actx) : ''}
-      <blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div>`}
+      <div${a.body === MVT.sampleBody ? ' class="dev-only"' : ''}><blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div></div>`}
     <p class="also-in">Also in: ${[...a.cats.filter(c => c !== a.sec).map(c => `<a href="#s-${c}">${esc(secOf(c).name)}</a>`), ...a.themes.map(t => `<a href="#t-${t}">${esc(themeOf(t).name)}</a>`), ...a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`)].join('') || '<span>News</span>'}</p>
     <div class="tagrow"><button class="chip" data-follow="${esc(a.village)}">+ Follow ${esc(a.village)}</button><button class="chip" data-follow="${esc(s.name)}">+ Follow ${esc(s.name)}</button></div>
     ${a.partner ? '' : `<div class="tips"><h3>Know more about this story?</h3><p class="muted" style="margin:0 0 12px">Send us information, photos or video in confidence.</p><a class="btn-dark" href="#newsletter">Contact the newsroom</a></div>`}
@@ -746,13 +745,13 @@ function addBusinessView() {
    References: Manchester Mill (About, Partner with us), The Guardian and FT about/advertise pages. */
 const AI_CAP = 'Illustrative image, generated with AI for this prototype.';
 const pg = {
-  fig: (src, alt, cap = AI_CAP) => `<figure class="pg-fig"><img src="${src}" alt="${alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`,
+  fig: (src, alt, cap = AI_CAP) => `<figure class="pg-fig"><img src="${src}" alt="${alt}" loading="lazy"><figcaption${cap === AI_CAP ? ' class="dev-only"' : ''}>${cap}</figcaption></figure>`,
   sec: (id, title, body) => `<section class="pg-sec" id="${id}"><h2 class="pg-h">${title}</h2>${body}</section>`,
   P: t => `<p>${t}</p>`,
   items: l => `<div class="pg-items">${l.map(([t, d, x = '']) => `<div><h3>${t}</h3><p>${d}</p>${x}</div>`).join('')}</div>`,
   ticks: l => `<ul class="pg-ticks">${l.map(x => `<li>${x}</li>`).join('')}</ul>`,
   links: l => `<ul class="pg-links">${l.map(([t, h]) => `<li><a href="${h}"${h.startsWith('http') ? ' rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul>`,
-  side: (toc, box) => `<aside class="pg-side"><nav class="pg-toc" aria-label="On this page"><h2>On this page</h2><ol>${toc.map(([id, t]) => `<li><a href="#" data-jump="${id}">${t}</a></li>`).join('')}</ol></nav>${box}</aside>`,
+  side: (toc, box) => `<aside class="pg-side"><nav class="pg-toc" aria-label="On this page"><h2>On this page</h2><ol>${toc.map(([id, t]) => `<li><a href="#${id}" data-jump="${id}">${t}</a></li>`).join('')}</ol></nav>${box}</aside>`,
   page: (crumb, title, stand, main, side) => `<div class="wrap"><header class="pg-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; ${crumb}</p><h1>${title}</h1><p class="standfirst">${stand}</p></header><div class="art pg">${'<div class="art-main prose pg-main">' + main + '</div>'}${side}</div></div>`,
 };
 
@@ -768,14 +767,14 @@ function workView() {
     ['Does becoming a partner influence editorial coverage?', 'No. Editorial decisions remain independent, and paid promotional content is always clearly identified.'],
     ['How will I know whether my partnership is working?', 'We will agree objectives and reporting arrangements to suit your partnership.'],
   ];
-  const notes = `<p class="wk3-notes"><span>${C.vatNote}</span> <span>${C.status}</span></p>`;
+  const notes = `<p class="wk3-notes"><span>${C.vatNote}</span> <span class="dev-only">${C.status}</span></p>`;
   return `<div class="wrap wk2 wk3">
   <header class="wk3-hero"><div class="wk3-hero-txt"><p class="crumb"><a href="#home">Home</a> &rsaquo; Work with us</p>
     <h1>Good for local business. Good for our community.</h1>
     <p class="standfirst">Reach local people, grow your business and be part of something that makes a difference.</p>
     <p class="wk3-lede">We believe thriving local businesses and thriving local communities go hand in hand. From free business listings to meaningful community partnerships, there are many ways to work with the Meon Valley Times.</p>
     <p class="pg-btns">${jump('wk-packages', 'Explore business partnerships', 'btn-dark')}${jump('wk-contact', 'Get in touch')}</p></div>
-    <figure class="wk3-hero-img"><img src="assets/img/photos/chalk-stream.jpg" alt="Staff serving Sunday lunch at a riverside village restaurant"><figcaption>${AI_CAP}</figcaption></figure>
+    <figure class="wk3-hero-img"><img src="assets/img/photos/chalk-stream.jpg" alt="Staff serving Sunday lunch at a riverside village restaurant"><figcaption class="dev-only">${AI_CAP}</figcaption></figure>
   </header>
 
   <ul class="wk3-values" aria-label="Why work with us">
@@ -825,14 +824,14 @@ function workView() {
   <section class="wk2-sec" id="wk-features"><h2 class="pg-h">Support something useful</h2>
     <p class="wk2-intro">Help us provide the everyday information and features that local people value, whilst building a consistent presence for your business.</p>
     <div class="wk3-feats">${C.features.map(f => `<article><h3>${f.name}</h3><p>${f.desc}</p><p class="wk3-fprice"><b>${gbp(f.monthly)}</b> a month</p>${jump('wk-contact', 'Enquire', 'btn-line sm')}</article>`).join('')}</div>
-    <p class="wk3-notes"><span>${C.featureNote}</span> <span>${C.vatNote}</span> <span>${C.status}</span></p>
+    <p class="wk3-notes"><span>${C.featureNote}</span> <span>${C.vatNote}</span> <span class="dev-only">${C.status}</span></p>
   </section>
 
   <section class="wk2-sec" id="wk-together"><h2 class="pg-h">Together, we could make something happen</h2>
     <p class="wk2-intro">Work with us on projects that bring local people and businesses together around shared interests and the things that matter to our communities.</p>
-    <p class="wk2-dev">Proposed initiatives in development. None of these is confirmed yet.</p>
+    <p class="wk2-dev dev-only">Proposed initiatives in development. None of these is confirmed yet.</p>
     <div class="wk3-projects">${C.projects.map(p => `<article class="${p.img ? '' : 'noimg'}">${p.img ? `<img src="assets/img/photos/${p.img}.jpg" alt="${p.alt}" loading="lazy">` : ''}<div><p class="wk3-prop">Proposed initiative</p><h3>${p.name}</h3><p>${p.desc}</p><dl>${p.prices.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('')}</div>
-    <p class="pg-note">Photographs are illustrative images, generated with AI for this prototype. ${C.vatNote}</p>
+    <p class="pg-note"><span class="dev-only">Photographs are illustrative images, generated with AI for this prototype. </span>${C.vatNote}</p>
     <p class="pg-btns">${jump('wk-contact', 'Talk to us about a project', 'btn-dark')}</p>
   </section>
 
@@ -866,112 +865,168 @@ function workView() {
 }
 
 /* ---------- Coverage map: reusable on About us and Our villages ----------
-   Leaflet (assets/vendor/leaflet, BSD-2) is loaded only when a map is on the page.
-   Every marker is a keyboard-focusable button; Enter opens the village name and a link to its page.
-   The alphabetical list underneath is the accessible alternative and works without the map. */
-let leafletP = null;
+   A label-led local map. Leaflet (assets/vendor/leaflet, BSD-2) is loaded only when a map is on the page;
+   there are no map tiles. The base map (coastline, River Meon, neighbouring towns) is drawn from
+   assets/data/meon-map.json and the 21 communities from MVT.villageGeo. Every name is a link to its
+   village page. Labels are re-placed at each zoom to avoid overlaps, with leader lines where needed.
+   The A to Z list underneath is the accessible alternative and works without the map. */
+let leafletP = null, mapDataP = null;
 const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, no) => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/vendor/leaflet/leaflet.css'; document.head.appendChild(css);
   const s = document.createElement('script'); s.src = 'assets/vendor/leaflet/leaflet.js'; s.onload = () => ok(window.L); s.onerror = no; document.head.appendChild(s);
 }));
-const BASE_VILLAGE = "Bishop's Waltham";
-const coverageMap = (id, title = 'Map of the communities we cover') => `<div class="cov">
-  <div class="cov-map" id="${id}" data-cov-map role="region" aria-label="${esc(title)}. Use the tab key to move between village markers, or use the list of villages below."><p class="cov-loading">Loading map&hellip;</p></div>
-  <p class="cov-note">Markers show the centre of each community, from Ordnance Survey grid references. The area shown is where we report most often, not a formal or administrative boundary. <span class="cov-key"><span class="mvt-pin base" aria-hidden="true"></span> Our base in Bishop&rsquo;s Waltham</span></p>
-  <nav class="cov-list" aria-label="Villages and towns we cover, A to Z"><h3>Villages and towns, A to Z</h3><ul>${[...villages].sort((a, b) => a.localeCompare(b)).map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul></nav></div>`;
+const loadMapData = () => mapDataP || (mapDataP = fetch('assets/data/meon-map.json').then(r => { if (!r.ok) throw new Error('map data'); return r.json(); }));
+const coverageMap = (id, title = 'Map of the villages and towns we cover') => `<figure class="cov">
+  <div class="cov-map" id="${id}" data-cov-map role="region" aria-label="${esc(title)}. Select a name to go to its page."></div>
+  <figcaption class="cov-key" aria-hidden="true"><span><i class="k-our"></i>Villages and towns we cover</span><span><i class="k-oth"></i>Neighbouring towns</span><span><i class="k-riv"></i>River Meon</span></figcaption>
+  <nav class="cov-list" aria-label="Villages and towns we cover, A to Z"><h3>Villages and towns A to Z</h3><ul>${[...villages].sort((a, b) => a.localeCompare(b)).map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul></nav></figure>`;
+
+// Smooth a line through points (Catmull-Rom), so the river reads as a river rather than a zigzag.
+const smoothLine = pts => { const out = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; for (let t = 0; t < 1; t += 0.1) { const t2 = t * t, t3 = t2 * t; out.push([0, 1].map(k => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3))); } } out.push(pts[pts.length - 1]); return out; };
+
 function initMaps() {
   const els = [...document.querySelectorAll('[data-cov-map]:not(.ready)')]; if (!els.length) return;
-  loadLeaflet().then(L => els.forEach(el => {
+  Promise.all([loadLeaflet(), loadMapData()]).then(([L, D]) => els.forEach(el => {
     if (!el.isConnected || el.classList.contains('ready')) return;
-    el.classList.add('ready'); el.innerHTML = '';
-    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
-    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.tileLayer(MVT.mapTiles.url, { attribution: MVT.mapTiles.attribution, maxZoom: MVT.mapTiles.maxZoom }).addTo(map);
-    const pts = villages.filter(v => MVT.villageGeo[v]).map(v => {
-      const g = MVT.villageGeo[v], n = inVillage(v).length, base = v === BASE_VILLAGE;
-      const m = L.marker([g.lat, g.lng], { title: v, alt: v, riseOnHover: true, icon: L.divIcon({ className: '', html: `<span class="mvt-pin${base ? ' base' : ''}"></span>`, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] }) }).addTo(map);
-      m.bindTooltip(esc(v), { direction: 'top', offset: [0, -10] });
-      m.bindPopup(`<div class="cov-pop"><b>${esc(v)}</b>${base ? '<span>Home of the Meon Valley Times</span>' : ''}<span>${n ? `${n} recent ${n === 1 ? 'story' : 'stories'}` : 'News, events and businesses'}</span><a href="${vLink(v)}">Go to the ${esc(v)} page &rsaquo;</a></div>`);
-      m.on('popupopen', () => m.getPopup().getElement()?.querySelector('a')?.focus({ preventScroll: true }));
-      const e = m.getElement(); if (e) { e.setAttribute('role', 'button'); e.setAttribute('aria-label', `${v}: show name and link`); }
-      return [g.lat, g.lng];
+    el.classList.add('ready'); buildMap(L, D, el);
+  })).catch(() => els.forEach(el => { el.hidden = true; el.closest('.cov')?.querySelector('.cov-key')?.setAttribute('hidden', ''); }));
+}
+
+function buildMap(L, D, el) {
+  const touch = L.Browser.mobile;
+  const map = L.map(el, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, zoomDelta: 0.5, maxZoom: 14, attributionControl: true });
+  map.attributionControl.setPrefix(false).addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
+  L.polygon(D.land, { color: '#c9cfbf', weight: 1, fillColor: '#f6f3ea', fillOpacity: 1, interactive: false }).addTo(map);
+  const river = smoothLine(D.river);
+  L.polyline(river, { color: '#f6f3ea', weight: 7, opacity: 1, interactive: false }).addTo(map);
+  L.polyline(river, { color: '#4c8db6', weight: 2.6, opacity: 1, lineCap: 'round', interactive: false }).addTo(map);
+  const icon = html => L.divIcon({ className: 'cm-icon', html, iconSize: [0, 0], iconAnchor: [0, 0] });
+  // Neighbouring towns: quieter, not links, hidden where they would collide with our labels.
+  const towns = D.towns.map(([n, lat, lng]) => { const m = L.marker([lat, lng], { icon: icon(`<span class="cm-t" aria-hidden="true"><i class="cm-tdot"></i><span class="cm-lab">${esc(n)}</span></span>`), keyboard: false, interactive: false, zIndexOffset: -100 }).addTo(map); return { m, ll: L.latLng(lat, lng) }; });
+  (D.water || []).forEach(([n, lat, lng]) => L.marker([lat, lng], { icon: icon(`<span class="cm-water" aria-hidden="true">${esc(n)}</span>`), keyboard: false, interactive: false, zIndexOffset: -200 }).addTo(map));
+  const rl = L.marker(river[Math.round(river.length * 0.9)], { icon: icon('<span class="cm-riv" aria-hidden="true">River Meon</span>'), keyboard: false, interactive: false }).addTo(map);
+  // Our 21 communities, A to Z so the tab order follows the list below.
+  const V = [...villages].sort((a, b) => a.localeCompare(b)).filter(v => MVT.villageGeo[v]).map(v => {
+    const g = MVT.villageGeo[v];
+    const m = L.marker([g.lat, g.lng], { icon: icon(`<a class="cm-v" href="${vLink(v)}"><svg class="cm-lead" width="1" height="1" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg><i class="cm-dot" aria-hidden="true"></i><span class="cm-lab">${esc(v)}</span></a>`), keyboard: false, interactive: false, zIndexOffset: 500 }).addTo(map);
+    return { v, m, ll: L.latLng(g.lat, g.lng) };
+  });
+  let lastDrag = 0; map.on('dragend', () => { lastDrag = Date.now(); });
+  el.addEventListener('click', e => { if (e.target.closest('.cm-v') && Date.now() - lastDrag < 250) e.preventDefault(); }, true);
+
+  const DIRS = [[1, 0], [-1, 0], [0.75, -0.75], [0.75, 0.75], [-0.75, -0.75], [-0.75, 0.75], [0, -1], [0, 1]];
+  function layout() {
+    const size = map.getSize(), placed = [];
+    const hit = r => placed.some(q => r.x1 < q.x2 && r.x2 > q.x1 && r.y1 < q.y2 && r.y2 > q.y1);
+    const outside = r => r.x1 < 4 || r.y1 < 4 || r.x2 > size.x - 4 || r.y2 > size.y - 20;
+    placed.push({ x1: 0, y1: 0, x2: 50, y2: 84 }); // zoom buttons
+    V.forEach(o => { o.p = map.latLngToContainerPoint(o.ll); placed.push({ x1: o.p.x - 6, y1: o.p.y - 6, x2: o.p.x + 6, y2: o.p.y + 6 }); });
+    // River label, turned to follow the river.
+    const rp = map.latLngToContainerPoint(rl.getLatLng()), ri = Math.round(river.length * 0.9), ra = map.latLngToContainerPoint(river[ri - 3]), rb = map.latLngToContainerPoint(river[Math.min(ri + 3, river.length - 1)]);
+    let ang = Math.atan2(rb.y - ra.y, rb.x - ra.x) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    const re = rl.getElement()?.firstChild; if (re) { re.style.transform = `translate(-50%, -50%) rotate(${ang}deg) translateY(-11px)`; placed.push({ x1: rp.x - 44, y1: rp.y - 30, x2: rp.x + 44, y2: rp.y + 10 }); }
+    // Most crowded first, so the hardest labels get the best spots.
+    const crowd = o => V.filter(q => q !== o && Math.hypot(q.p.x - o.p.x, q.p.y - o.p.y) < 90).length;
+    [...V].sort((a, b) => crowd(b) - crowd(a)).forEach(o => {
+      const a = o.m.getElement()?.firstChild; if (!a) return;
+      const lab = a.querySelector('.cm-lab'), ln = a.querySelector('line'), w = lab.offsetWidth, h = lab.offsetHeight;
+      let best = null, fallback = null;
+      for (const R of (el.clientWidth < 600 ? [0, 9, 18, 28, 40] : [0, 12, 24, 36, 50])) { for (const [dx, dy] of DIRS) {
+        const g = 7 + R, ax = o.p.x + dx * g, ay = o.p.y + dy * g;
+        const x1 = dx > 0.1 ? ax : dx < -0.1 ? ax - w : ax - w / 2, y1 = dy > 0.1 ? ay : dy < -0.1 ? ay - h : ay - h / 2;
+        const c = { x1: x1 - 2, y1: y1 - 1, x2: x1 + w + 2, y2: y1 + h + 1, lx: x1, ly: y1, ax, ay, R };
+        if (!hit(c) && !outside(c)) { best = c; break; }
+        // Otherwise remember the least-bad spot: overlap with other labels, then running off the map.
+        const ov = placed.reduce((t, q) => t + Math.max(0, Math.min(c.x2, q.x2) - Math.max(c.x1, q.x1)) * Math.max(0, Math.min(c.y2, q.y2) - Math.max(c.y1, q.y1)), 0);
+        const off = Math.max(0, 4 - c.x1) + Math.max(0, c.x2 - size.x + 4) + Math.max(0, 4 - c.y1) + Math.max(0, c.y2 - size.y + 20);
+        const score = ov * 3 + off * h * 4 + R * 2; if (!fallback || score < fallback.score) fallback = { ...c, score };
+      } if (best) break; }
+      best = best || fallback;
+      placed.push(best);
+      lab.style.left = (best.lx - o.p.x) + 'px'; lab.style.top = (best.ly - o.p.y) + 'px';
+      const lead = best.R > 0, d = Math.hypot(best.ax - o.p.x, best.ay - o.p.y) || 1;
+      ln.setAttribute('x1', lead ? (best.ax - o.p.x) * 5 / d : 0); ln.setAttribute('y1', lead ? (best.ay - o.p.y) * 5 / d : 0);
+      ln.setAttribute('x2', lead ? best.ax - o.p.x : 0); ln.setAttribute('y2', lead ? best.ay - o.p.y : 0);
     });
-    map.fitBounds(pts, { padding: [28, 28] });
-    // Wheel zoom only once someone has clicked or focused the map, so the page still scrolls past it.
-    map.on('focus click', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
-  })).catch(() => els.forEach(el => { el.innerHTML = '<p class="cov-loading">The map couldn&rsquo;t load. Use the list of villages below.</p>'; }));
+    // Neighbouring towns only where there is room.
+    towns.forEach(t => {
+      const s = t.m.getElement()?.firstChild; if (!s) return; const lab = s.querySelector('.cm-lab'), p = map.latLngToContainerPoint(t.ll), w = lab.offsetWidth, h = lab.offsetHeight;
+      const c = [[p.x + 6, p.y - h / 2], [p.x - 6 - w, p.y - h / 2], [p.x - w / 2, p.y - 5 - h], [p.x - w / 2, p.y + 5]].map(([x, y]) => ({ x1: x - 2, y1: y - 1, x2: x + w + 2, y2: y + h + 1, lx: x, ly: y })).find(r => !hit(r) && !outside(r) && !hit({ x1: p.x - 4, y1: p.y - 4, x2: p.x + 4, y2: p.y + 4 }));
+      s.style.visibility = c ? '' : 'hidden'; if (c) { placed.push(c); lab.style.left = (c.lx - p.x) + 'px'; lab.style.top = (c.ly - p.y) + 'px'; }
+    });
+  }
+  const bounds = L.latLngBounds(V.map(o => o.ll)), small = el.clientWidth < 600;
+  // Desktop: every community plus the river from source to sea. Phones: the communities, then pan for more.
+  const view = small ? bounds : L.latLngBounds([...V.map(o => o.ll), D.river[0], D.river[D.river.length - 1]]);
+  map.fitBounds(view, small ? { paddingTopLeft: [58, 18], paddingBottomRight: [58, 24] } : { paddingTopLeft: [80, 44], paddingBottomRight: [80, 30] });
+  const fitZoom = map.getZoom();
+  map.setMinZoom(fitZoom - 1); map.setMaxBounds(bounds.pad(1.2));
+  map.on('zoomend moveend resize', layout);
+  if (document.fonts?.ready) document.fonts.ready.then(layout);
+  layout();
+  // On phones, one finger scrolls the page; the map pans once someone has zoomed in.
+  if (touch) map.on('zoomend', () => map.getZoom() > fitZoom + 0.1 ? map.dragging.enable() : map.dragging.disable());
+  map.on('focus click', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
 }
 
 function aboutView() {
-  const { P, sec, links } = pg;
-  const facts = [
-    ['Company', 'Meon Valley Times Ltd, based in Bishop&rsquo;s Waltham'],
-    ['Company number and registered office', '<span class="tbc">[To be confirmed]</span>'],
-    ['Owners', 'The paper&rsquo;s two founders <span class="tbc">[names to be confirmed]</span>'],
-    ['Editor', 'Steve Clark, who has final responsibility for what we publish'],
-  ];
-  const toc = [['ab-who', 'Who we are'], ['ab-purpose', 'Our purpose'], ['ab-area', 'Our coverage area'], ['ab-next', 'The next chapter'], ['ab-funded', 'How we&rsquo;re funded'], ['ab-involved', 'Get involved'], ['ab-standards', 'Our editorial standards']];
-  const inv = [
-    ['Share your story', 'News, tips and things we should know about. We treat tips in confidence.', `<a href="${mail(contacts.news, 'Story for the Meon Valley Times')}">Email the newsdesk</a>`],
-    ['Submit a photograph', 'Through your lens is open all year.', '<a href="#t-lens">Share your photographs</a>'],
-    ['Write for us', 'Columns, reviews and community reports.', `<a href="${mail(contacts.editor, 'Writing for the Meon Valley Times')}">Email the editor</a>`],
-    ['Become a Community Correspondent', 'Report regularly on your own village. <span class="tbc">[Planned: not running yet]</span>', `<a href="${mail(contacts.editor, 'Community Correspondent')}">Register your interest</a>`],
-    ['Share your expertise', 'Know about council budgets, roads, planning or another specialist subject? Help us ask the right questions.', `<a href="${mail(contacts.editor, 'Specialist expertise')}">Email the editor</a>`],
-    ['Volunteer your time', 'Help with admin and the jobs behind the scenes.', `<a href="${mail(contacts.editor, 'Volunteering')}">Offer to help</a>`],
-    ['Tell us about a group or event', 'Free listings in What&rsquo;s on.', '<a href="#whats-on">Submit it on What&rsquo;s on</a>'],
-    ['Register your business for free', 'A free listing in Discover local.', '<a href="#add-business">Add your business</a>'],
-    ['Explore commercial partnerships', 'Advertising, sponsorship and business partnerships.', '<a href="#work-with-us">Work with us</a>'],
-    ['Subscribe to the newsletter', 'Free, every Friday.', '<a href="#newsletter">Sign up</a>'],
-    ['Support independent local journalism', 'Voluntary reader contributions.', '<a href="#support">Support MVT</a>'],
+  const { P, sec } = pg;
+  const toc = [['ab-who', 'Who we are'], ['ab-matters', 'What matters to us'], ['ab-area', 'Our coverage area'], ['ab-more', 'More than local news'], ['ab-funded', 'How we&rsquo;re funded'], ['ab-business', 'Good for local business'], ['ab-involved', 'Get involved'], ['ab-standards', 'Our editorial standards']];
+  const btn = (href, t, cls = 'btn-line') => `<a class="${cls}" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${t}</a>`;
+  const ways = [
+    ['Share your stories and photographs', 'Tell us what&rsquo;s happening in your village, share your memories or send us a photograph that captures life in the Meon Valley.', btn(mail(contacts.news, 'My story for the Meon Valley Times'), 'Share your story') + btn(mail(contacts.news, 'My photographs for the Meon Valley Times'), 'Share your photographs')],
+    ['Contribute to the newspaper', 'If you&rsquo;re interested in writing, reporting on your community, sharing your expertise or volunteering your time, we&rsquo;d love to hear from you.', btn(mail(contacts.editor, 'Contributing to the Meon Valley Times'), 'Get in touch')],
+    ['What&rsquo;s happening locally?', 'Tell us about your community group, upcoming event or local activity.', btn(mail(contacts.news, 'Event for the Meon Valley Times'), 'Submit an event')],
+    ['Run a local business?', 'Help more people discover your business by adding a free listing to our local business directory.', btn('#add-business', 'Add your business for free')],
+    ['Stay connected', 'Sign up for our free weekly newsletter and keep up to date with what&rsquo;s happening across the Meon Valley.', `<a class="btn-line" href="#" data-jump="newsletter">Subscribe to our newsletter</a>`],
   ];
   const main = `
-  <p class="draft-note"><b>Draft for Steve.</b> This page follows the current About us page and keeps its sections and commitments. Wherever Steve prefers, his original wording should replace these sentences. Text in [brackets] is to be confirmed.</p>
+  ${sec('ab-who', 'Who we are', `${P('The Meon Valley Times is an independent online local newspaper for the Meon Valley and the surrounding communities, based in Bishop&rsquo;s Waltham.')}
+    ${P('We&rsquo;re owned and run by people who live and work locally, with a genuine interest in the people, places and issues that shape life in this part of Hampshire.')}
+    ${P('We&rsquo;re not part of a national newspaper group and we have no political agenda. We&rsquo;re committed to fair, accurate and independent reporting, investigating the issues that matter to local people and holding those in positions of responsibility to account.')}
+    ${P('But local news is about more than reporting what happens. It&rsquo;s also about celebrating achievements, sharing experiences, connecting people and discovering more about the place we call home.')}
+    <p class="home-too">This is our home too.</p>`)}
 
-  ${sec('ab-who', 'Who we are', `${P('The Meon Valley Times is an independent online local newspaper for the Meon Valley and the communities around it. We&rsquo;re based in Bishop&rsquo;s Waltham.')}
-    ${P('We aren&rsquo;t part of a national newspaper group and we don&rsquo;t promote any political agenda. The paper is owned and run by people who live and work here, with real, personal connections to the villages and towns we write about.')}
-    ${P('We report fairly and accurately. We look into the issues that affect local people, and we hold councils and other public bodies to account. Just as importantly, we celebrate the people, businesses and organisations that make the valley what it is, and we give our communities a place to share their own stories and voices.')}
-    <blockquote class="home-too">This is our home too.</blockquote>`)}
+  ${sec('ab-matters', 'What matters to us', `${P('We believe a local newspaper has an important role to play in the life of its community.')}
+    <div class="principles"><div><h3>Inform</h3><p>Keeping local people informed about what&rsquo;s happening on their doorstep, reporting on the decisions that affect their lives and asking important questions on behalf of our communities.</p></div>
+    <div><h3>Connect</h3><p>Bringing people, villages, community groups, schools and local organisations closer together, making it easier to discover what&rsquo;s happening and get involved.</p></div>
+    <div><h3>Champion</h3><p>Celebrating the people, places, stories and local businesses that make the Meon Valley such a special place to live.</p></div></div>`)}
 
-  ${sec('ab-purpose', 'Our purpose: inform, connect, champion', `${P('Our editorial purpose is unchanged: independent, fair local news for the Meon Valley. These three principles describe how we put it into practice.')}
-    <dl class="principles"><dt>Inform</dt><dd>Keeping local people informed about what&rsquo;s happening on their doorstep, reporting on the decisions that affect their lives and asking important questions on behalf of our communities.</dd>
-    <dt>Connect</dt><dd>Bringing people, villages, community groups, schools and local organisations closer together, making it easier to discover what&rsquo;s happening and get involved.</dd>
-    <dt>Champion</dt><dd>Celebrating the people, places, stories and independent businesses that make the Meon Valley such a special place to live.</dd></dl>`)}
-
-  ${sec('ab-area', 'Our coverage area', `${P('We cover 21 villages and towns in and around the Meon Valley, and we report on stories from further afield when they matter to people here. Explore the map, select a village and go straight to its page.')}
+  ${sec('ab-area', 'Our coverage area', `${P('We cover 21 villages and towns in and around the Meon Valley, as well as stories from further afield that matter to our communities.')}
+    ${P('Explore the map to discover local news, stories, events and businesses in each of the places we cover.')}
     ${coverageMap('aboutMap')}`)}
 
-  ${sec('ab-next', 'The next chapter', `${P('We&rsquo;re building on the foundations we&rsquo;ve already established to make the Meon Valley Times an even more useful part of everyday local life.')}
-    ${P('Alongside our independent news coverage, we want to create more opportunities for people to share their stories, discover their local area, celebrate the achievements of others and support the businesses and organisations that help our communities thrive.')}
-    ${P('From exploring the history of our villages to sharing photographs, celebrating local heroes and discovering what&rsquo;s happening nearby, we want everyone to feel they have a part to play.')}`)}
+  ${sec('ab-more', 'More than local news', `${P('Every village has its own identity, history, traditions and stories to tell.')}
+    ${P('Alongside our independent news coverage, we want to help people discover more about their local area, celebrate the achievements of others and support the businesses and organisations that make our communities thrive.')}
+    ${P('Whether it&rsquo;s sharing a treasured family photograph, discovering the history of your village, celebrating an inspirational neighbour or finding somewhere new to eat, there&rsquo;s always something more to discover about the Meon Valley.')}
+    ${P('And we&rsquo;d love you to be part of it.')}`)}
 
-  ${sec('ab-funded', 'How we&rsquo;re funded', `${P('We want to be open about how the paper is paid for. The Meon Valley Times was set up, and has so far been funded, by its two founders. Our aim has always been for it to be sustained by local advertising and sponsorship.')}
-    ${P('We have been awarded &pound;98,450 from the Local News Fund to help make the paper sustainable for the long term. The award pays for work on our digital systems, building commercial income, community engagement, journalism training and testing new ways of reaching readers. It does not pay for our day-to-day news reporting or routine running costs.')}
-    ${P('The award funds two temporary roles, a Community Engagement Editor and a Partnerships Manager, until the project ends in March 2027. We report on progress to the Department for Culture, Media and Sport. Our editorial decisions stay our own, independent of government and of any commercial partner.')}
-    <p><a href="https://meonvalleytimes.co.uk/local-news-fund-your-questions-answered/">Local News Fund: your questions answered</a></p>
-    <h3 class="ab-h3">What doesn&rsquo;t change</h3>
-    <ul class="pg-ticks"><li>Our news stays free to read, with no paywall.</li><li>No intrusive pop-up adverts and no clickbait.</li><li>Our journalism is independent. Advertisers, sponsors and funders have no say over what we report.</li><li>We&rsquo;re open about commercial relationships. Paid content is always labelled.</li></ul>
-    <h3 class="ab-h3">Good for local business. Good for our community.</h3>
-    ${P('Working with local businesses helps build a stronger, better-connected community, and it helps secure the long-term future of independent local journalism in the valley. There are two separate ways to help:')}
-    <dl class="routes"><dt><a href="#work-with-us">Work with us</a></dt><dd>Advertising, sponsorship and business partnerships. These are commercial arrangements, clearly labelled on the site.</dd>
-    <dt><a href="#support">Support MVT</a></dt><dd>Voluntary contributions from readers who value local news. They&rsquo;re kept separate from advertising and partnerships, and buy no commercial benefit.</dd></dl>
-    <dl class="pg-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
+  ${sec('ab-funded', 'How we&rsquo;re funded', `${P('The Meon Valley Times was established by its founders with the ambition of creating an independent, sustainable local newspaper.')}
+    ${P('Support from the Local News Fund is helping us develop the newspaper, strengthen our relationships with local communities and businesses, and build a sustainable future.')}
+    ${P('Our long-term ambition is to sustain the newspaper through local advertising, commercial partnerships, sponsorship and voluntary contributions from readers.')}
+    ${P('We&rsquo;re committed to keeping our news free to read, without paywalls, intrusive pop-up advertising or clickbait.')}
+    ${P('Our editorial independence is fundamental to everything we do. Our advertisers, partners and funders do not determine what we report, and paid-for content is clearly identified.')}
+    <p class="ab-link"><a href="https://meonvalleytimes.co.uk/local-news-fund-your-questions-answered/" rel="noopener">Find out more about the Local News Fund &rsaquo;</a></p>`)}
 
-  ${sec('ab-involved', 'Get involved', `${P('The Meon Valley Times is written for the valley, and often with it. Here&rsquo;s how you can take part.')}
-    <ul class="involve">${inv.map(([t, d, l]) => `<li><b>${t}</b><span>${d}</span>${l}</li>`).join('')}</ul>`)}
+  ${sec('ab-business', 'Good for local business. Good for our community.', `${P('Local businesses are an important part of community life. They provide jobs, bring people together, offer valuable services and contribute to the character of the places we live.')}
+    ${P('We want to help more people discover and support them.')}
+    ${P('Through advertising, partnerships and sponsorship, we offer businesses opportunities to connect with local people, build their presence and get involved in the communities they serve.')}
+    <p class="pg-btns">${btn('#work-with-us', 'Work with us', 'btn-dark')}</p>
+    ${P('Readers who value independent local journalism can also help support the Meon Valley Times through voluntary contributions.')}
+    <p class="pg-btns">${btn('#support', 'Support MVT')}</p>`)}
 
-  ${sec('ab-standards', 'Our editorial standards', `${P('These are the commitments on our current About us page, in summary. The full wording is unchanged and stays available in our editorial guidelines. Nothing here replaces it.')}
-    <ul class="pg-ticks">
-      <li><b>Accuracy and corrections.</b> If we get something wrong, email us and we&rsquo;ll correct it quickly.</li>
-      <li><b>Fairness and independence.</b> We report fairly and we&rsquo;re politically independent.</li>
-      <li><b>Responsible reporting.</b> We don&rsquo;t name victims of crime or accidents until the police have formally released their details, and we take care with images of accidents and vehicles.</li>
-      <li><b>Complaints.</b> We acknowledge a complaint within seven working days and give a final decision within 21 working days.</li>
-      <li><b>The Editors&rsquo; Code.</b> We&rsquo;re not currently a member of IPSO, but our standards are informed by the Editors&rsquo; Code of Practice.</li>
-      <li><b>Comments.</b> Debate is welcome. Inappropriate comments are removed. Please don&rsquo;t name or speculate about victims.</li>
-      <li><b>Copyright.</b> Our content may not be reproduced without written permission, and we don&rsquo;t consent to scraping or AI training.</li></ul>
-    <p class="pg-btns"><a class="btn-dark" href="${contacts.guidelines}">Read our editorial guidelines</a><a class="btn-line" href="${contacts.guidelines}">Complaints policy</a></p>
-    <p class="tbc">[Complaints policy link to confirm: it currently sits with the editorial guidelines and the existing About us page.]</p>`)}`;
-  const box = `<div class="pg-box"><h2>Got a story?</h2><p>Tell us what&rsquo;s happening in your village. We treat every tip in confidence.</p><p><a href="${mail(contacts.news, 'Story for the Meon Valley Times')}">${contacts.news}</a></p><p>Editor: <a href="mailto:${contacts.editor}">${contacts.editor}</a></p></div>`;
-  return pg.page('About us', 'About the Meon Valley Times', 'In the heart of your community. An independent online newspaper for the Meon Valley, based in Bishop&rsquo;s Waltham.', main, pg.side(toc, box));
+  ${sec('ab-involved', 'Get involved', `${P('The Meon Valley Times is your local newspaper, and we&rsquo;d love to hear from you.')}
+    ${P('Perhaps you have a story to tell, an old photograph to share, someone you&rsquo;d like to celebrate or an event you&rsquo;d like more people to know about.')}
+    ${P('You might have specialist knowledge, an interest in local history or simply a passion for the place you live.')}
+    ${P('Whatever your interests, there are lots of ways to get involved.')}
+    <div class="ab-ways">${ways.map(([t, d, l]) => `<div><h3>${t}</h3><p>${d}</p><p class="pg-btns">${l}</p></div>`).join('')}</div>`)}
+
+  ${sec('ab-standards', 'Our editorial standards', `${P('We&rsquo;re committed to accurate, fair, responsible and independent local journalism.')}
+    ${P('We welcome feedback from our readers and take our responsibilities towards the people and communities we report on seriously.')}
+    ${P('Our editorial guidelines explain our approach to reporting, corrections, complaints, reader comments and copyright.')}
+    <p class="pg-btns">${btn(contacts.guidelines, 'Read our editorial guidelines', 'btn-dark')}</p>`)}`;
+  const box = `<div class="pg-box"><h2>Contact us</h2><p>News and stories<br><a href="mailto:${contacts.news}">${contacts.news}</a></p><p>The editor<br><a href="mailto:${contacts.editor}">${contacts.editor}</a></p></div>`;
+  return pg.page('About us', 'About the Meon Valley Times', 'In the heart of your community.', main, pg.side(toc, box)).replace('class="wrap"', 'class="wrap about"');
 }
 
 /* ---------- Get the app (reached from the strip, house promotions, menu and footer) ---------- */
@@ -1020,6 +1075,8 @@ const ANCHORS = ['newsletter', 'local', 'top'];
 function render() {
   const h = location.hash.slice(1) || 'home';
   if (ANCHORS.includes(h)) { if (!main.innerHTML) main.innerHTML = home(); $('#newsletter').hidden = false; document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); return; }
+  // A link to a section on the page being read scrolls to it rather than changing page.
+  const onPage = h && main.innerHTML && document.getElementById(h); if (onPage && main.contains(onPage) && onPage.matches('section[id]')) { onPage.scrollIntoView({ behavior: 'smooth' }); return; }
   let html; usedAdv = new Set();
   if (h === 'home') html = home();
   else if (h === 'news') html = newsView();
@@ -1052,7 +1109,7 @@ function render() {
   main.innerHTML = html;
   initMaps();
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
-  $('#support-band').hidden = h === 'support';
+  $('#support-band').hidden = h === 'support' || h === 'about';
   const nk = NAV_OF(h); document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === nk); if (k === nk) el.setAttribute('aria-current', 'page'); });
   const cur = document.querySelector('[data-nav][aria-current]'), sl = $('#secLinks');
   if (cur && sl.scrollWidth > sl.clientWidth) { const l = cur.offsetLeft - sl.offsetLeft; if (l < sl.scrollLeft || l + cur.offsetWidth > sl.scrollLeft + sl.clientWidth) sl.scrollLeft = l - 24; }
@@ -1140,7 +1197,7 @@ document.addEventListener('submit', e => {
   f['consent-date'].value = f['marketing-consent'].checked ? d.toISOString() : '';
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
   fetch('/', { method: 'POST', body: new FormData(f) })
-    .then(r => { if (!r.ok) throw 0; sessionStorage.removeItem('mvtSrc'); f.outerHTML = `<div class="biz-done" role="status" tabindex="-1" id="bizDone"><h2>Thank you, we&rsquo;ve received your listing</h2><p>Your reference is <b>${ref}</b>.</p><p>Our team reviews every listing before it is published. We may contact you if we need any further information.</p><p class="hint">Prototype note: the submission is stored in Netlify Forms. Confirmation and approval emails are not set up yet.</p><p><a class="btn-dark" href="#discover-local">Back to Discover local</a></p></div>`; $('#bizDone').focus(); })
+    .then(r => { if (!r.ok) throw 0; sessionStorage.removeItem('mvtSrc'); f.outerHTML = `<div class="biz-done" role="status" tabindex="-1" id="bizDone"><h2>Thank you, we&rsquo;ve received your listing</h2><p>Your reference is <b>${ref}</b>.</p><p>Our team reviews every listing before it is published. We may contact you if we need any further information.</p><p class="hint dev-only">Prototype note: the submission is stored in Netlify Forms. Confirmation and approval emails are not set up yet.</p><p><a class="btn-dark" href="#discover-local">Back to Discover local</a></p></div>`; $('#bizDone').focus(); })
     .catch(() => { btn.disabled = false; err.textContent = 'Sorry, your listing could not be sent. Please try again, or email andrea.wilcox@meonvalleytimes.co.uk.'; });
 });
 /* Reader contribution form: open in place, switch type, send via Netlify Forms (same as the other prototype forms). */
@@ -1173,7 +1230,7 @@ document.addEventListener('submit', e => {
   if (file && (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 8 * 1024 * 1024)) { err.textContent = 'Please choose a JPG or PNG photo of 8MB or less.'; f.elements.photo.focus(); return; }
   if (!f.checkValidity()) { err.textContent = 'Please fill in the highlighted fields and tick the permission box.'; f.classList.add('tried'); f.querySelector(':invalid')?.focus(); return; }
   const k = f.dataset.type, btn = f.querySelector('[data-cf-b]'); btn.disabled = true; btn.textContent = 'Sending…';
-  const done = ok => { f.outerHTML = `<div class="cf-done" role="status" tabindex="-1"><h3>${ok ? 'Thank you, it&rsquo;s with the newsdesk' : 'Thank you'}</h3><p>${ok ? `We read everything that comes in. If we use your ${CT[k].n.toLowerCase()}, we may get in touch first using the email address you gave.` : 'This prototype couldn&rsquo;t send your message. On the live site it goes straight to the newsdesk.'}</p></div>`; };
+  const done = ok => { f.outerHTML = `<div class="cf-done" role="status" tabindex="-1"><h3>${ok ? 'Thank you, it&rsquo;s with the newsdesk' : 'Thank you'}</h3><p>${ok ? `We read everything that comes in. If we use your ${CT[k].n.toLowerCase()}, we may get in touch first using the email address you gave.` : `Sorry, we couldn&rsquo;t send your message just now. Please email it to <a href="mailto:${contacts.news}">${contacts.news}</a> instead.`}</p></div>`; };
   fetch('/', { method: 'POST', body: new FormData(f) }).then(r => done(r.ok)).catch(() => done(false));
 });
 document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); });
@@ -1185,8 +1242,8 @@ document.addEventListener('submit', e => {
     .then(r => { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Thank you. Andrea will be in touch soon.'; })
     .catch(() => { msg.textContent = 'Sorry, that didn\u2019t send. Please email andrea.wilcox@meonvalleytimes.co.uk.'; });
 });
-$('#nlForm').addEventListener('submit', e => { e.preventDefault(); $('#nlMsg').textContent = 'Thanks! This is a prototype, so no email was stored.'; });
-document.addEventListener('submit', e => { if (!e.target.matches('.nl-inline')) return; e.preventDefault(); e.target.querySelector('.form-msg').textContent = 'Thanks! This is a prototype, so no email was stored.'; });
+$('#nlForm').addEventListener('submit', e => { e.preventDefault(); $('#nlMsg').textContent = 'Thank you.'; });
+document.addEventListener('submit', e => { if (!e.target.matches('.nl-inline')) return; e.preventDefault(); e.target.querySelector('.form-msg').textContent = 'Thank you.'; });
 
 /* sticky header state + reading progress */
 const secnav = $('#secnav');
@@ -1217,9 +1274,9 @@ $('#installGo').onclick = () => { if (!doInstall()) location.hash = '#app'; $('#
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 
 /* Preview mode: outlines every commercial position with its reference (for demonstrating the inventory). */
-function setPreview(on) { document.documentElement.classList.toggle('inv', on); try { sessionStorage.setItem('mvtPreview', on ? '1' : ''); } catch {} $('#previewBtn').textContent = on ? 'Hide advertising positions' : 'Show advertising positions'; render(); }
-if (/[?&]preview=ads/.test(location.search) || sessionStorage.getItem('mvtPreview')) document.documentElement.classList.add('inv');
-$('#previewBtn').textContent = preview() ? 'Hide advertising positions' : 'Show advertising positions';
+function setPreview(on) { document.documentElement.classList.toggle('inv', on); try { sessionStorage.setItem('mvtPreview', on ? '1' : ''); } catch {} $('#previewBtn').textContent = on ? 'Hide development view' : 'Show development view'; render(); }
+if (/[?&]preview=(ads|dev)/.test(location.search) || sessionStorage.getItem('mvtPreview')) document.documentElement.classList.add('inv');
+$('#previewBtn').textContent = preview() ? 'Hide development view' : 'Show development view';
 $('#previewBtn').onclick = () => setPreview(!preview());
 
 setVillageLabel();

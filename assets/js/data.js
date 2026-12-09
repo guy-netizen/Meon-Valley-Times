@@ -64,17 +64,17 @@ window.MVT = (() => {
     a('ai-chatbot', 'Police AI chatbot handles more than 10,000 enquiries', 'crime', 'Hampshire', '2026-11-20', '09:00', '', 'The force says the tool has freed up call handlers for emergencies.', { brief: true }),
     a('solar-homes', 'Solar panels fitted to 100 council homes', 'environment', 'Winchester district', '2026-11-20', '08:00', '', 'Tenants are expected to save on energy bills this winter.', { brief: true }),
     a('fareham-school', "Plans to demolish Fareham school for secure children's home revealed", 'council', 'Fareham', '2026-11-17', '15:00', '', 'The proposal will go before planners in the new year.', { brief: true }),
-    a('nostalgia-droxford-station', 'Droxford station and the summer of 1944', 'nostalgia', 'Droxford', '2026-11-22', '10:00', '', 'Sample feature: how a quiet branch-line halt found itself at the centre of history.'),
-    a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Sample feature: readers share photographs from family albums.'),
-    a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Sample column: why spending a little locally goes a long way.'),
-    a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'Sample story: the cradle of cricket gets an all-weather training space.'),
-    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'Sample advertisement feature: the family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
+    a('nostalgia-droxford-station', 'Droxford station and the summer of 1944', 'nostalgia', 'Droxford', '2026-11-22', '10:00', '', 'How a quiet branch-line halt found itself at the centre of history.'),
+    a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Readers share photographs from family albums.'),
+    a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Why spending a little locally goes a long way.'),
+    a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'The cradle of cricket gets an all-weather training space.'),
+    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'The family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
       'When the Hall family opened their kitchen beside the Meon in 1976, Sunday lunch was the only meal they served. Fifty years on it is still the busiest day of the week, and almost everything on the plate comes from within ten miles of the river.',
       'The beef is from a farm above Exton, the vegetables from growers in Hambledon and the bread from a bakehouse in Swanmore. "If we can see it from the Downs, we will buy it," says head chef Sam Hall.',
       'This winter the kitchen is marking its anniversary with a set Sunday menu and a donation from every table to the Meon Valley Foodbank.',
       'This is a sample advertisement feature for the prototype. In the live product it would be written with the partner, labelled clearly and kept separate from the newsroom’s own reporting.',
     ] }),
-    a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
+    a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Three generations behind the counter.'),
   ];
 
   // The first three are from the live What's On calendar (12 Dec); the rest are sample listings.
@@ -190,9 +190,7 @@ window.MVT = (() => {
     "West Meon": { lat: 51.01227, lng: -1.08836, grid: 'SU640240', src: 'wp' },
     "Wickham": { lat: 50.9006, lng: -1.18725, grid: 'SU572115', src: 'wp' },
   };
-  /* Map tiles. OpenStreetMap's own tile server suits a prototype (attribution required, no service guarantee,
-     no heavy use). For the live site, switch url and attribution to a commercial or self-hosted provider. */
-  const mapTiles = { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 18 };
+  /* The coverage map needs no map tiles: its base map (coastline, River Meon, neighbouring towns) is in assets/data/meon-map.json. */
 
   /* ---------- Village in focus: rolling monthly feature ----------
      One entry per month. status: 'proposed' (not agreed, always labelled as such), 'confirmed', or 'published'.
@@ -340,5 +338,5 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, mapTiles };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body };
 })();

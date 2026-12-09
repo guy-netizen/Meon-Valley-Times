@@ -40,16 +40,21 @@ A calm "Get the Meon Valley Times app" strip sits on the homepage (after Communi
 
 All configured in `assets/js/data.js`; existing placement references are unchanged.
 
-- **Photography** (`#photography` in Local life) has two separate journeys. *Through your lens* (`#t-lens`, `MVT.lens`) is open all year: gallery with captions and credits, photograph of the month, in-page submission (Tally placeholder), optional partner. *Calendar photography competition* (`#t-calendar`, `MVT.competition`) is time-bound: dates, two age categories with six winners each, draft rules, judging, prizes, under-16 guardian permission, separate calendar reproduction permission, entry form placeholder, shortlist, winners and calendar sales sections. Unconfirmed values are `null` and show as "to be confirmed". Lens photos are never entered into the competition.
-- **Village in focus** (`#village-in-focus`, `MVT.vifSchedule`): this month, next month with an invitation to contribute, list a business or partner, proposed schedule, and an archive that stays on each village page. Entries marked `proposed` are always labelled as not confirmed.
+- **Photography** (`#photography` in Local life) has two separate journeys. *Through your lens* (`#t-lens`, `MVT.lens`) is open all year: gallery with captions and credits, photograph of the month, in-page submission (Tally placeholder), optional partner. *Calendar photography competition* (`#t-calendar`, `MVT.competition`) is time-bound: dates, two age categories with six winners each, draft rules, judging, prizes, under-16 guardian permission, separate calendar reproduction permission, entry form placeholder, shortlist, winners and calendar sales sections. Unconfirmed values are `null` and are left out for readers. Lens photos are never entered into the competition.
+- **Village in focus** (`#village-in-focus`, `MVT.vifSchedule`): this month, next month with an invitation to contribute, list a business or partner, proposed schedule, and an archive that stays on each village page. Entries marked `proposed` are labelled in the development view; readers see this month and next only.
 - **Seasonal campaigns** (`MVT.campaigns`, `#c-<id>`): 18 time-bound campaigns hosted in existing sections. Only `launched` campaigns reach readers; active and starting-soon ones are highlighted on the homepage and their host page. After the end date, `archive` campaigns stay readable without a call to action. Each campaign with `ads` gets `CAMP-<ID>-PARTNER`, `-LB` and `-MREC` (Remembrance has none). The full programme is in `#inventory`.
 
 ## About us and the coverage map (9 Dec)
 
-- `#about` follows Steve's current About us page (who we are, "This is our home too", funding, how to help, editorial commitments), adds Inform, Connect, Champion, the next chapter and the Local News Fund facts. It is marked as a draft for Steve: his original wording should replace these sentences where he prefers.
-- `coverageMap(id)` + `initMaps()` in `app.js` draw an interactive Leaflet map (vendored in `assets/vendor/leaflet`, BSD-2) on About us and Our villages, with an A to Z list as the accessible alternative. Markers are keyboard-focusable; Enter shows the name and a link to the village page.
-- Locations: `MVT.villageGeo` in `data.js`, converted from Ordnance Survey grid references (Wikipedia, BritishPlaceNames.uk). Tiles: `MVT.mapTiles`, currently OpenStreetMap's own server (attribution required, no guarantee, not for heavy use). Use a commercial or self-hosted tile provider for the live site.
-- The village list now matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
+- `#about` uses Guy's final reader-facing copy (who we are, what matters to us, coverage area, more than local news, how we're funded, good for local business, get involved, editorial standards). Outstanding checks for Steve are in the handover document, not on the page.
+- `coverageMap(id)` + `initMaps()` + `buildMap()` in `app.js`: a label-led map on About us and Our villages, drawn with Leaflet (vendored in `assets/vendor/leaflet`, BSD-2) and no map tiles. Every village name and dot is a link straight to its village page; labels are re-placed at each zoom to avoid overlaps, with leader lines where needed. The A to Z list underneath is the accessible alternative.
+- Village locations: `MVT.villageGeo` in `data.js`, from Ordnance Survey grid references (Wikipedia, BritishPlaceNames.uk).
+- Base map: `assets/data/meon-map.json`. Coastline from OpenStreetMap land polygons (ODbL, attribution shown on the map), clipped and smoothed. River Meon is a simplified course through its source and mouth grid references (Wikipedia) and the villages it flows through; replace with OS Open Rivers geometry (free, OGL) before launch. Neighbouring towns from GeoNames (CC BY 4.0).
+- The village list matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
+
+## Development view
+
+Readers never see notes for the team. Add `?preview=dev` (or `?preview=ads`) to any URL to switch on the development view: it shows every advertising position with its reference, AI image captions, sample labels, unconfirmed schedules, unlaunched sections and the prototype notes in the footer. The footer button turns it off again.
 
 ## Run it
 
