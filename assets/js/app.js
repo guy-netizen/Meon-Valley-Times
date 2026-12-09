@@ -65,9 +65,44 @@ const areaOf = v => areas.find(x => x.villages.includes(v));
 const vLink = v => `#v-${slug(v)}`;
 const mail = (to, subject) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
 const nlInline = (src = '') => `<form class="nl-inline" data-nl="${src}"><div><h3>Get the free weekly newsletter</h3><p>Local news, straight to your inbox every Friday. Free, and you can leave any time.</p></div><label class="vh" for="nl-${src}">Email address</label><div class="row"><input id="nl-${src}" type="email" placeholder="you@example.com" required autocomplete="email"><button class="btn-dark">Sign up</button></div><p class="form-msg" role="status"></p></form>`;
-const contributeBox = (title, text, subject, cta = 'Send it to us') => `<div class="give"><h3>${title}</h3><p>${text}</p><a class="btn-dark sm" href="${mail(contacts.news, subject)}">${cta}</a></div>`;
+/* Reader contributions: one in-page form, opened where the invitation appears (no separate page, no email client). */
+const CT = {
+  tip: { n: 'News tip', h: 'What happened, where and when. Tips reach the newsdesk in confidence.', m: 'What do you know?', b: 'Send your tip' },
+  news: { n: 'Community news', h: 'Clubs, schools, churches, groups and good news from your village.', m: 'Your news', b: 'Send your news' },
+  letter: { n: 'Letter to the editor', h: 'Have your say on a local issue. Letters may be edited for length.', m: 'Your letter', b: 'Send your letter' },
+  event: { n: 'Event listing', h: 'Listing a community event in What&rsquo;s on is free.', m: 'Short description', b: 'Send your event' },
+  photo: { n: 'Photograph', h: 'Tell us where and when it was taken. We&rsquo;ll credit you if we use it.', m: 'Where and when was it taken?', b: 'Send your photograph' },
+};
+const CT_ONLY = { event: ['event'], photo: ['news', 'event', 'photo', 'letter', 'tip'] };
+let cfN = 0;
+const contribForm = (type = 'news', { types = Object.keys(CT), topic = '' } = {}) => {
+  const i = 'cf' + (++cfN), c = CT[type], only = (k, h) => `data-only="${CT_ONLY[k].join(' ')}"${CT_ONLY[k].includes(type) ? '' : ' hidden'}`;
+  const dis = k => CT_ONLY[k].includes(type) ? '' : ' disabled';
+  return `<form class="cf" data-contrib data-type="${type}" name="reader-contribution" method="POST" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="form-name" value="reader-contribution"><input type="hidden" name="topic" value="${esc(topic)}"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1"></label></p>
+  ${types.length > 1 ? `<fieldset class="cf-kinds"><legend>What are you sending?</legend>${types.map(k => `<label><input type="radio" name="kind" value="${k}"${k === type ? ' checked' : ''}><span>${CT[k].n}</span></label>`).join('')}</fieldset>` : `<input type="hidden" name="kind" value="${type}">`}
+  <p class="cf-hint">${c.h}</p>
+  <div class="cf-grid">
+    <div class="cf-f"><label for="${i}n">Your name</label><input id="${i}n" name="name" required autocomplete="name"></div>
+    <div class="cf-f"><label for="${i}e">Email address <span>(so we can reply)</span></label><input id="${i}e" name="email" type="email" required autocomplete="email"></div>
+    <div class="cf-f"><label for="${i}v">Village or town</label><select id="${i}v" name="village"><option value="">Choose</option>${villages.map(v => `<option${v === village ? ' selected' : ''}>${esc(v)}</option>`).join('')}<option>Elsewhere</option></select></div>
+    <div class="cf-f" ${only('event')}><label for="${i}t">Event name</label><input id="${i}t" name="event-name" required${dis('event')}></div>
+    <div class="cf-f" ${only('event')}><label for="${i}d">Date</label><input id="${i}d" name="event-date" type="date" required${dis('event')}></div>
+    <div class="cf-f" ${only('event')}><label for="${i}h">Start time <span>(optional)</span></label><input id="${i}h" name="event-time" type="time"${dis('event')}></div>
+    <div class="cf-f" ${only('event')}><label for="${i}p">Venue</label><input id="${i}p" name="venue" required${dis('event')}></div>
+    <div class="cf-f cf-wide"><label for="${i}m" data-cf-m>${c.m}</label><textarea id="${i}m" name="message" rows="4" required></textarea></div>
+    <div class="cf-f cf-wide"><label for="${i}f" data-cf-f>${type === 'photo' ? 'Your photograph' : 'Add a photo <span>(optional)</span>'}</label><input id="${i}f" name="photo" type="file" accept="image/jpeg,image/png"${type === 'photo' ? ' required' : ''}><small>JPG or PNG, up to 8MB.</small></div>
+  </div>
+  <label class="cf-ok"><input type="checkbox" name="permission" required> <span>This is my own work, or I have permission to share it, and the Meon Valley Times may edit and publish it under its <a href="${contacts.guidelines}" rel="noopener" target="_blank">editorial guidelines</a>.</span></label>
+  <p class="cf-err" role="alert"></p>
+  <p class="cf-actions"><button class="btn-dark" type="submit" data-cf-b>${c.b}</button><button class="cf-cancel" type="button" data-cf-close>Cancel</button></p>
+</form>`;
+};
+/* A button that opens the form in place, directly below it. */
+const cfOpen = (label, type, opts = {}, cls = 'btn-dark sm') => { const id = 'cfw' + (++cfN); return `<button type="button" class="${cls}" data-cf="${type}" aria-expanded="false" aria-controls="${id}">${label}</button><div class="cf-wrap" id="${id}" hidden>${contribForm(type, opts)}</div>`; };
+const contributeBox = (title, text, topic, cta = 'Send it to us', type = 'news') => `<div class="give"><h3>${title}</h3><p>${text}</p>${cfOpen(cta, type, { topic })}</div>`;
 const tallySlot = t => t.tally ? `<iframe class="tally" src="https://tally.so/embed/${esc(t.tally)}?hideTitle=1&transparentBackground=1" title="${esc(t.name)} contribution form" loading="lazy"></iframe>`
-  : `<div class="tally-slot" role="note"><b>Contribution form</b><span>A Tally form for ${esc(t.name.toLowerCase())} will be embedded here when it is ready. Until then, readers can email the newsdesk.</span></div>`;
+  : `<div class="cf-panel">${contribForm(t.id === 'nostalgia' || t.id === 'lens' ? 'photo' : 'news', { topic: t.name })}</div>`;
 
 /* ---------- Commercial placements ----------
    All advertising and partner recognition is drawn by slot() and partnerBox() from the central
@@ -199,14 +234,15 @@ function home() {
       ${wHead('<span id="hEv">Upcoming events</span>', '#whats-on', '<div class="car-ctl"><button data-car="-1" aria-label="Previous">&lsaquo;</button><button data-car="1" aria-label="Next">&rsaquo;</button></div>', "What's on")}
       <div class="ev-wrap">${photo('carols', 'Families singing carols on a village square at dusk', 'ev-img')}
         <div><div class="events" id="evCar" tabindex="0" aria-label="Upcoming events">${evSorted().map(e => eventCard(e)).join('')}</div>
-        <p class="ev-add">Organising something? <a href="${mail(contacts.news, "What's on: event listing")}">Send us your event</a> and we&rsquo;ll list it for free.</p></div>
+        <p class="ev-add">Organising something? <a href="#wo-submit" data-jump="wo-submit">Send us your event</a> and we&rsquo;ll list it for free.</p></div>
       </div>
     </section>
   </div>
 
   <section class="band nost" aria-labelledby="hNost"><div class="wrap">
     ${wHead('<span id="hNost">Nostalgia and heritage</span>', '#t-nostalgia')}
-    <div class="grid3">${nost.map(a => card(a, { ex: true })).join('')}<article class="card give-card"><div class="give"><h3>Got a box of old photos?</h3><p>Scan them on your phone and we&rsquo;ll share the best with the valley.</p><a class="btn-dark sm" href="${mail(contacts.news, 'Nostalgia: old photographs')}">Share them with us</a></div></article></div>
+    <div class="grid3">${nost.map(a => card(a, { ex: true })).join('')}<article class="card give-card"><div class="give"><h3>Got a box of old photos?</h3><p>Scan them on your phone and we&rsquo;ll share the best with the valley.</p><button type="button" class="btn-dark sm" data-cf="photo" aria-expanded="false" aria-controls="cfNost">Share them with us</button></div></article></div>
+    <div class="cf-wrap cf-panel" id="cfNost" hidden>${contribForm('photo', { types: ['photo'], topic: 'Nostalgia: old photographs' })}</div>
   </div></section>
 
   <div class="wrap">
@@ -216,7 +252,7 @@ function home() {
         ${photo('lens', 'A woman photographing misty downland at sunrise while her son points at the view', 'lens-img')}
         <div><h3>The valley through your lens</h3><p>Sunrise over the Downs, a heron on the Meon, the village fête in full swing. We&rsquo;d love to see the valley as you see it and share the best of your photographs with readers.</p>
           <p class="note">We&rsquo;re planning a regular showcase of readers&rsquo; photographs. Until it launches, send yours to the newsdesk with your name and where it was taken.</p>
-          <a class="btn-dark" href="${mail(contacts.news, 'Reader photograph')}">Send us a photograph</a></div>
+          ${cfOpen('Send us a photograph', 'photo', { types: ['photo'], topic: 'Reader photographs' }, 'btn-dark')}</div>
       </div>
     </section>
   </div>
@@ -236,11 +272,12 @@ function home() {
         ${photo('contribute', 'An older woman sharing a family photo album with a young man taking notes on a laptop', 'con-img')}
         <div><h3>Your stories, your valley</h3><p>The Meon Valley Times is written for the community and, often, with it. Tell us what&rsquo;s happening where you live.</p>
           <ul class="ways">
-            <li><a href="${mail(contacts.news, 'News tip')}"><b>Share a news tip</b><span>In confidence, to the newsdesk</span></a></li>
-            <li><a href="${mail(contacts.news, 'Community news')}"><b>Send community news</b><span>Clubs, schools, churches and groups</span></a></li>
-            <li><a href="${mail(contacts.editor, 'Letter to the editor')}"><b>Write a letter</b><span>Have your say on local issues</span></a></li>
-            <li><a href="${mail(contacts.news, "What's on: event listing")}"><b>List an event</b><span>Free listings in What&rsquo;s on</span></a></li>
+            <li><button type="button" data-cf="tip" aria-expanded="false" aria-controls="cfHome"><b>Share a news tip</b><span>In confidence, to the newsdesk</span></button></li>
+            <li><button type="button" data-cf="news" aria-expanded="false" aria-controls="cfHome"><b>Send community news</b><span>Clubs, schools, churches and groups</span></button></li>
+            <li><button type="button" data-cf="letter" aria-expanded="false" aria-controls="cfHome"><b>Write a letter</b><span>Have your say on local issues</span></button></li>
+            <li><button type="button" data-cf="event" aria-expanded="false" aria-controls="cfHome"><b>List an event</b><span>Free listings in What&rsquo;s on</span></button></li>
           </ul>
+          <div class="cf-wrap" id="cfHome" hidden>${contribForm('news', { types: ['tip', 'news', 'letter', 'event', 'photo'], topic: 'Homepage' })}</div>
           <p class="note">Contributions are edited and checked under our <a href="${contacts.guidelines}" rel="noopener">editorial guidelines</a>.</p></div>
       </div>
     </section>
@@ -267,7 +304,7 @@ function villagesView() {
   <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
   <p class="pg-note">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
   ${slot('VIL-HUB-LB')}
-  <section class="w-sec">${wHead('Village in focus')}<div class="planned"><p class="tag-dev">In development</p><p>${initiatives[0].intro} Each edition will appear on the village&rsquo;s own page and in the newsletter. It isn&rsquo;t running yet.</p><a class="btn-line sm" href="${mail(contacts.news, 'Village in focus suggestion')}">Suggest your village</a></div>${preview() ? `<p class="preview-note">Preview: Village in focus partner recognition, shown with each feature once it launches.</p>${partnerBox('VIF-PARTNER')}` : ''}</section></div>`;
+  <section class="w-sec">${wHead('Village in focus')}<div class="planned"><p class="tag-dev">In development</p><p>${initiatives[0].intro} Each edition will appear on the village&rsquo;s own page and in the newsletter. It isn&rsquo;t running yet.</p>${cfOpen('Suggest your village', 'news', { types: ['news'], topic: 'Village in focus suggestion' }, 'btn-line sm')}</div>${preview() ? `<p class="preview-note">Preview: Village in focus partner recognition, shown with each feature once it launches.</p>${partnerBox('VIF-PARTNER')}` : ''}</section></div>`;
 }
 
 function villageView(s) {
@@ -297,7 +334,7 @@ function localLifeView() {
     ${photo('street', 'Neighbours sharing a laugh outside a greengrocer on a market town high street')}</header>
   <section class="w-sec"><div class="theme-cards">${live.map(t => { const a = inTheme(t.id); return `<a class="theme-card ${t.tone || ''}" href="#t-${t.id}">${t.img ? `<img src="${P(t.img)}"${FB[t.img] ? ` data-fb="${P(FB[t.img])}"` : ''} alt="" loading="lazy">` : ''}<div><h2>${esc(t.name)}</h2><p>${t.intro}</p><small>${a.length} ${a.length === 1 ? 'story' : 'stories'}</small></div></a>`; }).join('')}</div>
   <p class="pg-note">Pictures are illustrative images, generated with AI for this prototype.</p></section>
-  <section class="w-sec">${wHead('In development')}<div class="planned"><p>We&rsquo;re developing more regular features for Local life. They aren&rsquo;t running yet, and each will appear here once it has its first stories.</p><ul class="dev-list">${planned.map(t => `<li><b>${esc(t.name)}</b><span>${t.intro}</span></li>`).join('')}</ul><a class="btn-line sm" href="${mail(contacts.news, 'Local life idea')}">Suggest a story or idea</a></div></section></div>`;
+  <section class="w-sec">${wHead('In development')}<div class="planned"><p>We&rsquo;re developing more regular features for Local life. They aren&rsquo;t running yet, and each will appear here once it has its first stories.</p><ul class="dev-list">${planned.map(t => `<li><b>${esc(t.name)}</b><span>${t.intro}</span></li>`).join('')}</ul>${cfOpen('Suggest a story or idea', 'news', { types: ['news', 'tip'], topic: 'Local life idea' }, 'btn-line sm')}</div></section></div>`;
 }
 
 /* ---------- Reusable thematic landing page ----------
@@ -358,9 +395,9 @@ function supportView() {
     <div class="sup-card main"><h2>Make a voluntary contribution</h2><p>A few pounds a month from readers helps us keep reporting from parish meetings, courts and community events across the valley.</p>
       <div class="amounts" role="radiogroup" aria-label="Monthly amount"><button aria-pressed="false">&pound;3</button><button aria-pressed="true">&pound;5</button><button aria-pressed="false">&pound;10</button></div>
       <p class="pg-btns"><a class="btn-dark" href="#support">Contribute monthly</a><a class="btn-line" href="#support">Give once</a></p><small class="muted">Prototype: no payment is taken. Reader contributions are voluntary and separate from advertising and business partnerships.</small></div>
-    <div class="sup-card"><h2>Share your stories</h2><p>Tips, photographs and community news are the lifeblood of a local paper.</p><a class="btn-line sm" href="${mail(contacts.news, 'Story for the Meon Valley Times')}">Contact the newsdesk</a></div>
+    <div class="sup-card"><h2>Share your stories</h2><p>Tips, photographs and community news are the lifeblood of a local paper.</p>${cfOpen('Send us your story', 'news', { types: ['tip', 'news', 'letter', 'event', 'photo'], topic: 'Support page' }, 'btn-line sm')}</div>
     <div class="sup-card"><h2>Recommend us</h2><p>Tell a neighbour, share a story you enjoyed, or forward the newsletter to a friend.</p><button class="btn-line sm" data-share>Copy a link to share</button></div>
-    <div class="sup-card"><h2>Volunteer</h2><p>Help with events, distribution, photography or community reporting. Tell us what you&rsquo;d like to do.</p><a class="btn-line sm" href="${mail(contacts.editor, 'Volunteering')}">Offer to help</a></div>
+    <div class="sup-card"><h2>Volunteer</h2><p>Help with events, distribution, photography or community reporting. Tell us what you&rsquo;d like to do.</p>${cfOpen('Offer to help', 'news', { types: ['news'], topic: 'Volunteering' }, 'btn-line sm')}</div>
   </section>
   <p class="pg-note">Businesses interested in advertising or partnerships: please see <a href="#work-with-us">Work with us</a>.</p></div>`;
 }
@@ -442,7 +479,7 @@ function eventsView(filter = 'all') {
     <div class="ev-days">${Object.entries(byDay).map(([d, es], i) => `<h3 class="ev-day">${dayHead(d)}</h3><div class="ev-list">${es.map(e => eventCard(e, true)).join('')}</div>${i === 1 ? ads.lb() : ''}`).join('') || '<div class="empty">Nothing matches that filter yet.</div>'}</div>
     ${l.length > 6 ? ads.lb2() : ''}
   </div><aside class="rail">${ads.mrec()}</aside></section>
-  <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Listing a community event in What&rsquo;s on is free. Send us the name, date, time, place and a short description. Businesses can also pay for a featured listing.</p><p class="pg-btns"><a class="btn-dark sm" href="${mail(contacts.news, "What's on: event listing")}">Send us your event</a><a class="btn-line sm" href="#work-with-us">Featured listings</a></p></div></section></div>`;
+  <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Tell us about your community event and we&rsquo;ll add it to the calendar. Businesses can also <a href="#work-with-us">pay for a featured listing</a>.</p><div class="cf-panel">${contribForm('event', { types: ['event'], topic: "What's on" })}</div></div></section></div>`;
 }
 
 function articleView(id) {
@@ -755,7 +792,7 @@ function aboutView() {
     <dl class="pg-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
 
   ${sec('ab-involved', 'Be part of local life', `${P('The Meon Valley Times is here for everyone who lives, works, visits or runs a business in our communities. There are many ways to get involved.')}
-    ${items([['Stay informed', 'Sign up for our free newsletter and keep up to date with the stories that matter to you.', '<a class="btn-line sm" href="#newsletter">Sign up for free</a>'], ['Share your story', 'Tell us what&rsquo;s happening in your village, school, business or community organisation.', '<a class="btn-line sm" href="mailto:newsdesk@meonvalleytimes.co.uk">Get in touch</a>'], ['Discover local', 'Explore the businesses, places, events and experiences on your doorstep.', '<a class="btn-line sm" href="#discover-local">Explore the Meon Valley</a>'], ['Support local news', 'Help us keep independent local journalism accessible to everyone.', '<a class="btn-line sm" href="#support">Become a reader supporter</a>'], ['Work with us', 'Explore how your business or organisation can connect with local people, strengthen its presence and contribute to community life.', '<a class="btn-line sm" href="#work-with-us">Explore business partnerships</a>']])}
+    ${items([['Stay informed', 'Sign up for our free newsletter and keep up to date with the stories that matter to you.', '<a class="btn-line sm" href="#newsletter">Sign up for free</a>'], ['Share your story', 'Tell us what&rsquo;s happening in your village, school, business or community organisation.', cfOpen('Tell us your story', 'news', { types: ['tip', 'news', 'letter', 'event', 'photo'], topic: 'About page' }, 'btn-line sm')], ['Discover local', 'Explore the businesses, places, events and experiences on your doorstep.', '<a class="btn-line sm" href="#discover-local">Explore the Meon Valley</a>'], ['Support local news', 'Help us keep independent local journalism accessible to everyone.', '<a class="btn-line sm" href="#support">Become a reader supporter</a>'], ['Work with us', 'Explore how your business or organisation can connect with local people, strengthen its presence and contribute to community life.', '<a class="btn-line sm" href="#work-with-us">Explore business partnerships</a>']])}
     ${fig('assets/img/photos/nostalgia.jpg', 'A historic black and white photograph of a village market with families and a horse and cart', 'Illustrative image, generated with AI for this prototype.')}
     <p class="pg-kicker">Together, we can help local life thrive.<br><span>Meon Valley Times &ndash; In the heart of your community.</span></p>`)}`;
   const box = `<div class="pg-box"><h2>Got a story?</h2><p>Tell us what&rsquo;s happening in your village. We treat every tip in confidence.</p><p><a href="mailto:newsdesk@meonvalleytimes.co.uk">newsdesk@meonvalleytimes.co.uk</a></p><a class="btn-dark sm" href="#support">Support local news</a></div>`;
@@ -911,6 +948,39 @@ document.addEventListener('submit', e => {
   fetch('/', { method: 'POST', body: new FormData(f) })
     .then(r => { if (!r.ok) throw 0; sessionStorage.removeItem('mvtSrc'); f.outerHTML = `<div class="biz-done" role="status" tabindex="-1" id="bizDone"><h2>Thank you, we&rsquo;ve received your listing</h2><p>Your reference is <b>${ref}</b>.</p><p>Our team reviews every listing before it is published. We may contact you if we need any further information.</p><p class="hint">Prototype note: the submission is stored in Netlify Forms. Confirmation and approval emails are not set up yet.</p><p><a class="btn-dark" href="#discover-local">Back to Discover local</a></p></div>`; $('#bizDone').focus(); })
     .catch(() => { btn.disabled = false; err.textContent = 'Sorry, your listing could not be sent. Please try again, or email andrea.wilcox@meonvalleytimes.co.uk.'; });
+});
+/* Reader contribution form: open in place, switch type, send via Netlify Forms (same as the other prototype forms). */
+const cfSync = f => {
+  const k = f.querySelector('input[name=kind]:checked')?.value || f.elements.kind.value, c = CT[k];
+  f.dataset.type = k; f.querySelector('.cf-hint').innerHTML = c.h; f.querySelector('[data-cf-m]').innerHTML = c.m; f.querySelector('[data-cf-b]').textContent = c.b;
+  f.querySelectorAll('[data-only]').forEach(el => { const on = el.dataset.only.split(' ').includes(k); el.hidden = !on; el.querySelectorAll('input').forEach(i => i.disabled = !on); });
+  const ph = f.elements.photo; ph.required = k === 'photo'; f.querySelector('[data-cf-f]').innerHTML = k === 'photo' ? 'Your photograph' : 'Add a photo <span>(optional)</span>';
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cf],[data-cf-close]'); if (!b) return;
+  if ('cfClose' in b.dataset) { const w = b.closest('.cf-wrap'); if (w) { w.hidden = true; document.querySelectorAll(`[aria-controls="${w.id}"]`).forEach(x => x.setAttribute('aria-expanded', 'false')); document.querySelector(`[aria-controls="${w.id}"]`)?.focus(); } else b.closest('form').reset(); return; }
+  const w = document.getElementById(b.getAttribute('aria-controls')); if (!w) return;
+  const f = w.querySelector('form'), same = !w.hidden && b.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll(`[aria-controls="${w.id}"]`).forEach(x => x.setAttribute('aria-expanded', String(x === b && !same)));
+  if (same) { w.hidden = true; return; }
+  if (f) { const r = f.querySelector(`input[name=kind][value="${b.dataset.cf}"]`); if (r) r.checked = true; cfSync(f); }
+  w.hidden = false; w.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); (w.querySelector('input[name=kind]:checked') || w.querySelector('input:not([type=hidden]),textarea'))?.focus({ preventScroll: true });
+});
+document.addEventListener('change', e => {
+  if (e.target.name !== 'kind' || !e.target.closest('[data-contrib]')) return;
+  const f = e.target.closest('form'), w = f.closest('.cf-wrap'); cfSync(f);
+  if (w) document.querySelectorAll(`[aria-controls="${w.id}"]`).forEach(x => x.setAttribute('aria-expanded', String(x.dataset.cf === e.target.value)));
+});
+document.addEventListener('submit', e => {
+  const f = e.target; if (!f.matches('[data-contrib]')) return;
+  e.preventDefault();
+  const err = f.querySelector('.cf-err'), file = f.elements.photo.files[0];
+  err.textContent = '';
+  if (file && (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 8 * 1024 * 1024)) { err.textContent = 'Please choose a JPG or PNG photo of 8MB or less.'; f.elements.photo.focus(); return; }
+  if (!f.checkValidity()) { err.textContent = 'Please fill in the highlighted fields and tick the permission box.'; f.classList.add('tried'); f.querySelector(':invalid')?.focus(); return; }
+  const k = f.dataset.type, btn = f.querySelector('[data-cf-b]'); btn.disabled = true; btn.textContent = 'Sending…';
+  const done = ok => { f.outerHTML = `<div class="cf-done" role="status" tabindex="-1"><h3>${ok ? 'Thank you, it&rsquo;s with the newsdesk' : 'Thank you'}</h3><p>${ok ? `We read everything that comes in. If we use your ${CT[k].n.toLowerCase()}, we may get in touch first using the email address you gave.` : 'This prototype couldn&rsquo;t send your message. On the live site it goes straight to the newsdesk.'}</p></div>`; };
+  fetch('/', { method: 'POST', body: new FormData(f) }).then(r => done(r.ok)).catch(() => done(false));
 });
 document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); });
 document.addEventListener('submit', e => {

@@ -28,6 +28,10 @@ Following the editor's feedback that the first prototype felt too clinical, this
 - **Inventory:** `#inventory` lists formats, all placements with status, sample bookings and the site architecture. `?preview=ads` (or the footer switch) outlines every position on the site with its reference, and previews unlaunched sections. `node tools/export-placements.js` writes `assets/data/placements.json` for the partnership visualiser.
 - **Not built:** impression and click reporting, booking, scheduling, payment, artwork upload.
 
+## Reader contributions in place (9 Dec)
+
+Every invitation to contribute (homepage, Nostalgia, reader photographs, village pages, Local life themes, What's on, Support, About, Village in focus) now opens one shared form directly on the page instead of an email link. Readers choose news tip, community news, letter, event or photograph; event fields and a photo upload appear as needed. It posts to a Netlify form named `reader-contribution`, like the other prototype forms. Form detection and notifications must be switched on in Netlify for submissions to arrive.
+
 ## Run it
 
 ```
