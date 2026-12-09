@@ -114,6 +114,10 @@ const TODAY_S = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(TODAY
 let usedAdv = new Set();
 const preview = () => document.documentElement.classList.contains('inv');
 const plOf = id => ADS.placements.find(p => p.id === id);
+/* Already running as the installed app? Then never promote the app. */
+const isApp = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+/* "Get the app": a calm, dismissible strip for prominent pages (never a pop-up). */
+const appStrip = (src = '') => isApp() || store.get('appStripHidden', false) ? '' : `<aside class="app-strip" aria-label="Get the app"><img src="assets/img/icon-192.png" alt="" width="56" height="56"><div><b>Get the Meon Valley Times app</b><span>Free. Local news one tap from your home screen, with stories saved to read offline.</span></div><p class="app-btns"><a class="btn-dark sm" href="#app" data-install data-src="${src}">Get the app</a><a class="app-how" href="#app">How it works</a></p><button class="app-x" type="button" data-app-hide aria-label="Hide this">&times;</button></aside>`;
 const dims = f => [f.desktop && `${f.desktop[0]}×${f.desktop[1]}`, f.mobile && `mobile ${f.mobile[0]}×${f.mobile[1]}`].filter(Boolean).join(', ') || 'flexible';
 const eligible = (pl, ctx = {}) => ADS.bookings.filter(b => b.active && b.placements.includes(pl.id) && b.start <= TODAY_S && TODAY_S <= b.end
   && (!b.categories || !ctx.category || b.categories.includes(ctx.category))
@@ -142,8 +146,8 @@ function slot(id, ctx = {}) {
   if (ctx.sensitive) return preview() ? `<div class="slot slot-${f} slot-off" data-placement="${id}"><div class="slot-box"><span>Advertising switched off on this sensitive article</span></div>${invTag(pl, 'off')}</div>` : '';
   const b = pickBooking(pl, eligible(pl, ctx).filter(x => x.kind === 'display'));
   if (b) { usedAdv.add(b.advertiser); return `<aside class="slot slot-${f}" data-placement="${id}" data-booking="${b.id}" aria-label="Advertisement"><span class="ad-label">${esc(b.label)}</span><div class="slot-box">${creative(b, f)}</div>${invTag(pl, 'booked: ' + esc(b.advertiser))}</aside>`; }
-  const h = pl.house && ADS.house[pl.house];
-  if (h) return `<aside class="slot slot-${f} slot-house" data-placement="${id}" data-house="${pl.house}" aria-label="From the Meon Valley Times"><span class="ad-label">From the Meon Valley Times</span><div class="slot-box"><a class="cr cr-${f} house" href="${h.href}"><span class="cr-txt"><span class="cr-brand">Meon Valley Times</span><span class="cr-head">${h.head}</span><span class="cr-sub">${h.sub}</span></span><span class="cr-cta">${h.cta}</span></a></div>${invTag(pl, 'unsold, house promotion')}</aside>`;
+  const h = pl.house && ADS.house[pl.house] && !(ADS.house[pl.house].install && isApp()) ? ADS.house[pl.house] : null;
+  if (h) return `<aside class="slot slot-${f} slot-house" data-placement="${id}" data-house="${pl.house}" aria-label="From the Meon Valley Times"><span class="ad-label">From the Meon Valley Times</span><div class="slot-box"><a class="cr cr-${f} house${h.install ? ' house-app' : ''}" href="${h.href}"${h.install ? ' data-install' : ''}>${h.install ? '<img class="cr-app" src="assets/img/icon-192.png" alt="" width="52" height="52">' : ''}<span class="cr-txt"><span class="cr-brand">Meon Valley Times</span><span class="cr-head">${h.head}</span><span class="cr-sub">${h.sub}</span></span><span class="cr-cta">${h.cta}</span></a></div>${invTag(pl, 'unsold, house promotion')}</aside>`;
   return preview() ? `<div class="slot slot-${f} slot-empty" data-placement="${id}"><div class="slot-box"><span><b>${id}</b><br>${esc(ADS.formats[f].name)} · available</span></div>${invTag(pl, 'unsold, collapses')}</div>` : '';
 }
 function partnerBox(id, ctx = {}) {
@@ -281,6 +285,7 @@ function home() {
           <p class="note">Contributions are edited and checked under our <a href="${contacts.guidelines}" rel="noopener">editorial guidelines</a>.</p></div>
       </div>
     </section>
+    ${appStrip('homepage')}
   </div>`;
 }
 
@@ -511,7 +516,7 @@ function articleView(id) {
 
 function savedView() {
   const l = articles.filter(a => saved.has(a.id));
-  return `<div class="wrap"><header class="page-head"><h1>Saved stories</h1><p>Read later, even offline once the app is installed.</p></header>
+  return `<div class="wrap"><header class="page-head"><h1>Saved stories</h1><p>Read later, even offline once the app is installed.</p></header>${appStrip('saved')}
   ${l.length ? `<div class="grid4" style="margin-top:24px">${l.map(a => card(a)).join('')}</div>` : `<div class="empty" style="margin-top:24px">Tap the bookmark on any story to save it here.</div>`}</div>`;
 }
 
@@ -799,6 +804,18 @@ function aboutView() {
   return pg.page('About us', 'About the Meon Valley Times', 'In the heart of your community. The independent local newspaper for the villages of the Meon Valley.', main, pg.side(toc, box));
 }
 
+/* ---------- Get the app (reached from the strip, house promotions, menu and footer) ---------- */
+function appView() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), installed = isApp();
+  const main = `${installed ? `<div class="app-done"><b>You&rsquo;re using the app.</b> Thanks for reading the Meon Valley Times.</div>` : `<p class="pg-btns"><button class="btn-dark" type="button" data-install-now>Install the app</button></p><p class="app-msg" role="status" hidden></p>`}
+    ${pg.sec('app-why', 'Why install it?', pg.ticks(['It&rsquo;s free, and there&rsquo;s nothing to download from an app store.', 'The Meon Valley Times opens from your home screen like any other app, full screen.', 'Stories you save are kept on your phone to read without a signal.', 'It takes up almost no space, and you can remove it like any other app.']))}
+    ${pg.sec('app-iphone', 'On an iPhone or iPad', `<ol class="app-steps"><li>Open this site in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>`)}
+    ${pg.sec('app-android', 'On an Android phone', `<ol class="app-steps"><li>Open this site in <b>Chrome</b>.</li><li>Tap <b>Install the app</b> above, or open the <b>&#8942;</b> menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`)}
+    ${pg.sec('app-desktop', 'On a computer', `<p>In Chrome or Edge, click the install icon at the right of the address bar, or choose <b>Install Meon Valley Times</b> from the browser menu.</p>`)}`;
+  const box = `<div class="pg-box"><img src="assets/img/icon-192.png" alt="" width="64" height="64"><h2>Also free</h2><p>Prefer email? Our weekly newsletter arrives every Friday.</p><a class="btn-line sm" href="#newsletter">Get the newsletter</a></div>`;
+  return pg.page('Get the app', 'Get the Meon Valley Times app', ios ? 'Add the Meon Valley Times to your home screen in three taps.' : 'Local news one tap from your home screen. Free, with no app store needed.', main, pg.side([['app-why', 'Why install it?'], ['app-iphone', 'iPhone or iPad'], ['app-android', 'Android'], ['app-desktop', 'Computer']], box));
+}
+
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
 const NAV_OF = h => h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
@@ -809,7 +826,7 @@ $('#drawerBody').innerHTML = `
   <h3>News categories</h3><ul class="vgrid">${sections.filter(s => !s.hidden && s.id !== 'news').map(s => `<li><a href="#s-${s.id}">${s.name}</a></li>`).join('')}</ul>
   <h3>Our villages</h3><ul class="vgrid">${villages.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul>
   <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}</ul>
-  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#" data-install>Install the app</a></li></ul>`;
+  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#app" data-install>Get the app</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
@@ -843,6 +860,7 @@ function render() {
   else if (h.startsWith('t-')) html = themeView(h.slice(2));
   else if (h === 'whats-on') html = eventsView();
   else if (h === 'saved') html = savedView();
+  else if (h === 'app') html = appView();
   else if (h === 'support') html = supportView();
   else if (h === 'contact') html = contactView();
   else if (h === 'work-with-us' || h === 'advertise') html = workView();
@@ -1009,9 +1027,17 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferr
 const standalone = window.matchMedia?.('(display-mode: standalone)').matches;
 // Install prompt: phones only, never on the first page view, never over the article being read on desktop.
 window.addEventListener('hashchange', () => { const n = Number(sessionStorage.getItem('mvtViews') || 0) + 1; sessionStorage.setItem('mvtViews', n); if (n === 3 && !standalone && !store.get('installDismissed', false) && window.innerWidth < 641) $('#install').hidden = false; });
-document.addEventListener('click', e => { if (e.target.closest('[data-install]')) { e.preventDefault(); if (deferred) { deferred.prompt(); deferred = null; } else toast('On iPhone: tap Share, then Add to Home Screen'); } });
+// Any "Get the app" link: use the browser's own install prompt where it exists, otherwise show the how-to page.
+const doInstall = () => { if (deferred) { deferred.prompt(); deferred.userChoice?.then(c => { if (c.outcome === 'accepted') toast('Installing the Meon Valley Times'); }); deferred = null; return true; } return false; };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-app-hide]')) { store.set('appStripHidden', true); e.target.closest('.app-strip').remove(); toast('Hidden. You can always find the app in the menu.'); return; }
+  if (e.target.closest('[data-install-now]')) { if (!doInstall()) { const m = $('.app-msg'); m.hidden = false; m.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'On iPhone, follow the three steps below in Safari.' : 'Your browser didn\u2019t offer an install button here. Follow the steps below for your device.'; } return; }
+  const a = e.target.closest('[data-install]'); if (!a) return;
+  e.preventDefault(); if (!doInstall()) location.hash = '#app';
+});
+window.addEventListener('appinstalled', () => { deferred = null; document.querySelectorAll('.app-strip,.slot-house[data-house="app"]').forEach(x => x.remove()); });
 $('#installX').onclick = () => { $('#install').hidden = true; store.set('installDismissed', true); };
-$('#installGo').onclick = async () => { if (deferred) { deferred.prompt(); deferred = null; } else toast('On iPhone: tap Share, then Add to Home Screen'); $('#install').hidden = true; };
+$('#installGo').onclick = () => { if (!doInstall()) location.hash = '#app'; $('#install').hidden = true; };
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 
 /* Preview mode: outlines every commercial position with its reference (for demonstrating the inventory). */

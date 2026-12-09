@@ -51,7 +51,7 @@ window.MVT_ADS = (() => {
   add('HOME-RAIL-MREC-2', { name: 'Homepage lower sidebar rectangle', page: 'Home', section: 'home', position: 'Beside Discover local businesses, lower down the page', format: 'mrec', house: 'newsletter' });
 
   // Article template (applies to every article unless it is marked sensitive)
-  add('ART-RAIL-MREC', { name: 'Article sidebar rectangle', page: 'Article', section: 'article', position: 'Right-hand column on desktop, after the article on mobile', format: 'mrec' });
+  add('ART-RAIL-MREC', { name: 'Article sidebar rectangle', page: 'Article', section: 'article', position: 'Right-hand column on desktop, after the article on mobile', format: 'mrec', house: 'app' });
   add('ART-INLINE-MREC', { name: 'In-article advertisement', page: 'Article', section: 'article', position: 'Between paragraphs, after the third paragraph of longer articles', format: 'mrec' });
   add('ART-AFTER-LB', { name: 'After-article banner', page: 'Article', section: 'article', position: 'Below the article, before More from the valley', format: 'leaderboard', house: 'contribute' });
 
@@ -59,7 +59,7 @@ window.MVT_ADS = (() => {
   const sectionSet = (prefix, key, name, section, extra = {}) => {
     add(`${prefix}-${key}-PARTNER`, { name: `${name}: headline partner`, page: name, section, position: 'Under the page introduction', format: 'partner', type: 'exclusive', ...extra });
     add(`${prefix}-${key}-LB`, { name: `${name}: banner`, page: name, section, position: 'After the first block of stories or listings', format: 'leaderboard', ...extra });
-    add(`${prefix}-${key}-MREC`, { name: `${name}: sidebar rectangle`, page: name, section, position: 'Right-hand column on desktop', format: 'mrec', ...extra });
+    add(`${prefix}-${key}-MREC`, { name: `${name}: sidebar rectangle`, page: name, section, position: 'Right-hand column on desktop', format: 'mrec', house: 'app', ...extra });
     add(`${prefix}-${key}-LB-2`, { name: `${name}: lower banner`, page: name, section, position: 'Further down longer pages', format: 'leaderboard', ...extra });
   };
   for (const s of SITE.sections.filter(s => !s.hidden)) sectionSet('NEWS', s.id.toUpperCase(), s.name, 'news', { category: s.id });
@@ -106,6 +106,7 @@ window.MVT_ADS = (() => {
   const house = {
     newsletter: { head: 'Local news, straight to your inbox', sub: 'Our free weekly newsletter arrives every Friday.', cta: 'Subscribe free', href: '#newsletter' },
     listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: '#add-business' },
+    app: { head: 'Get the Meon Valley Times app', sub: 'Free. Local news one tap from your home screen, with stories saved to read offline.', cta: 'Get the app', href: '#app', install: true },
     contribute: { head: 'Got a story?', sub: 'Tell us what’s happening in your village. We read everything.', cta: 'Contact the newsdesk', href: 'mailto:newsdesk@meonvalleytimes.co.uk' },
   };
 

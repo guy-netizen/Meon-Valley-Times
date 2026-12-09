@@ -94,7 +94,7 @@
     {
       "id": "ART-RAIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Article sidebar rectangle",
       "page": "Article",
       "section": "article",
@@ -146,7 +146,7 @@
     {
       "id": "NEWS-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Latest news: sidebar rectangle",
       "page": "Latest news",
       "section": "news",
@@ -190,7 +190,7 @@
     {
       "id": "NEWS-CRIME-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Crime and courts: sidebar rectangle",
       "page": "Crime and courts",
       "section": "news",
@@ -234,7 +234,7 @@
     {
       "id": "NEWS-COUNCIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Council and planning: sidebar rectangle",
       "page": "Council and planning",
       "section": "news",
@@ -278,7 +278,7 @@
     {
       "id": "NEWS-ENVIRONMENT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Environment: sidebar rectangle",
       "page": "Environment",
       "section": "news",
@@ -322,7 +322,7 @@
     {
       "id": "NEWS-EDUCATION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Schools and education: sidebar rectangle",
       "page": "Schools and education",
       "section": "news",
@@ -366,7 +366,7 @@
     {
       "id": "NEWS-BUSINESS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Business news: sidebar rectangle",
       "page": "Business news",
       "section": "news",
@@ -410,7 +410,7 @@
     {
       "id": "NEWS-SPORT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Sport: sidebar rectangle",
       "page": "Sport",
       "section": "news",
@@ -454,7 +454,7 @@
     {
       "id": "NEWS-OPINION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Opinion: sidebar rectangle",
       "page": "Opinion",
       "section": "news",
@@ -498,7 +498,7 @@
     {
       "id": "NEWS-SPOTLIGHT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "In the Spotlight: sidebar rectangle",
       "page": "In the Spotlight",
       "section": "news",
@@ -542,7 +542,7 @@
     {
       "id": "NEWS-BRIEF-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "News in brief: sidebar rectangle",
       "page": "News in brief",
       "section": "news",
@@ -586,7 +586,7 @@
     {
       "id": "LL-GOOD-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Good news: sidebar rectangle",
       "page": "Good news",
       "section": "local-life",
@@ -630,7 +630,7 @@
     {
       "id": "LL-NOSTALGIA-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Nostalgia and heritage: sidebar rectangle",
       "page": "Nostalgia and heritage",
       "section": "local-life",
@@ -674,7 +674,7 @@
     {
       "id": "LL-GREENER-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "A greener Meon Valley: sidebar rectangle",
       "page": "A greener Meon Valley",
       "section": "local-life",
@@ -718,7 +718,7 @@
     {
       "id": "LL-HEROES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meon Valley Heroes: sidebar rectangle",
       "page": "Meon Valley Heroes",
       "section": "local-life",
@@ -762,7 +762,7 @@
     {
       "id": "LL-OUR-STORIES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Our valley, our stories: sidebar rectangle",
       "page": "Our valley, our stories",
       "section": "local-life",
@@ -806,7 +806,7 @@
     {
       "id": "LL-WHY-WE-LOVE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Why we love the Meon Valley: sidebar rectangle",
       "page": "Why we love the Meon Valley",
       "section": "local-life",
@@ -850,7 +850,7 @@
     {
       "id": "LL-LENS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Through your lens: sidebar rectangle",
       "page": "Through your lens",
       "section": "local-life",
@@ -894,7 +894,7 @@
     {
       "id": "LL-CALENDAR-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meon Valley photography calendar: sidebar rectangle",
       "page": "Meon Valley photography calendar",
       "section": "local-life",
@@ -938,7 +938,7 @@
     {
       "id": "LL-YOUNG-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Young Meon Valley: sidebar rectangle",
       "page": "Young Meon Valley",
       "section": "local-life",
@@ -982,7 +982,7 @@
     {
       "id": "LL-AWARDS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community awards: sidebar rectangle",
       "page": "Community awards",
       "section": "local-life",
@@ -1026,7 +1026,7 @@
     {
       "id": "LL-GROUPS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community groups and volunteering: sidebar rectangle",
       "page": "Community groups and volunteering",
       "section": "local-life",
@@ -1070,7 +1070,7 @@
     {
       "id": "DL-FOOD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Food and drink: sidebar rectangle",
       "page": "Food and drink",
       "section": "discover-local",
@@ -1114,7 +1114,7 @@
     {
       "id": "DL-HOMES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Homes and gardens: sidebar rectangle",
       "page": "Homes and gardens",
       "section": "discover-local",
@@ -1158,7 +1158,7 @@
     {
       "id": "DL-SHOPPING-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shopping and services: sidebar rectangle",
       "page": "Shopping and services",
       "section": "discover-local",
@@ -1202,7 +1202,7 @@
     {
       "id": "DL-HEALTH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Health and wellbeing: sidebar rectangle",
       "page": "Health and wellbeing",
       "section": "discover-local",
@@ -1246,7 +1246,7 @@
     {
       "id": "DL-JOBS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Local jobs and careers: sidebar rectangle",
       "page": "Local jobs and careers",
       "section": "discover-local",
@@ -1290,7 +1290,7 @@
     {
       "id": "DL-THINGS-TO-DO-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Things to do: sidebar rectangle",
       "page": "Things to do",
       "section": "discover-local",
@@ -1332,7 +1332,7 @@
     {
       "id": "DL-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Discover local: sidebar rectangle",
       "page": "Discover local",
       "section": "discover-local",
@@ -1372,7 +1372,7 @@
     {
       "id": "WO-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "What's on: sidebar rectangle",
       "page": "What's on",
       "section": "whats-on",
@@ -1414,7 +1414,7 @@
     {
       "id": "VIL-BISHOPS-WALTHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Bishop's Waltham: sidebar rectangle",
       "page": "Bishop's Waltham",
       "section": "villages",
@@ -1458,7 +1458,7 @@
     {
       "id": "VIL-BOTLEY-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Botley: sidebar rectangle",
       "page": "Botley",
       "section": "villages",
@@ -1502,7 +1502,7 @@
     {
       "id": "VIL-CORHAMPTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Corhampton: sidebar rectangle",
       "page": "Corhampton",
       "section": "villages",
@@ -1546,7 +1546,7 @@
     {
       "id": "VIL-CURDRIDGE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Curdridge: sidebar rectangle",
       "page": "Curdridge",
       "section": "villages",
@@ -1590,7 +1590,7 @@
     {
       "id": "VIL-DENMEAD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Denmead: sidebar rectangle",
       "page": "Denmead",
       "section": "villages",
@@ -1634,7 +1634,7 @@
     {
       "id": "VIL-DROXFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Droxford: sidebar rectangle",
       "page": "Droxford",
       "section": "villages",
@@ -1678,7 +1678,7 @@
     {
       "id": "VIL-EAST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "East Meon: sidebar rectangle",
       "page": "East Meon",
       "section": "villages",
@@ -1722,7 +1722,7 @@
     {
       "id": "VIL-EXTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Exton: sidebar rectangle",
       "page": "Exton",
       "section": "villages",
@@ -1766,7 +1766,7 @@
     {
       "id": "VIL-HAMBLEDON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Hambledon: sidebar rectangle",
       "page": "Hambledon",
       "section": "villages",
@@ -1810,7 +1810,7 @@
     {
       "id": "VIL-MEONSTOKE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meonstoke: sidebar rectangle",
       "page": "Meonstoke",
       "section": "villages",
@@ -1854,7 +1854,7 @@
     {
       "id": "VIL-NEWTOWN-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Newtown: sidebar rectangle",
       "page": "Newtown",
       "section": "villages",
@@ -1898,7 +1898,7 @@
     {
       "id": "VIL-SHEDFIELD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shedfield: sidebar rectangle",
       "page": "Shedfield",
       "section": "villages",
@@ -1942,7 +1942,7 @@
     {
       "id": "VIL-SHIRRELL-HEATH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shirrell Heath: sidebar rectangle",
       "page": "Shirrell Heath",
       "section": "villages",
@@ -1986,7 +1986,7 @@
     {
       "id": "VIL-SOBERTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Soberton: sidebar rectangle",
       "page": "Soberton",
       "section": "villages",
@@ -2030,7 +2030,7 @@
     {
       "id": "VIL-SWANMORE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Swanmore: sidebar rectangle",
       "page": "Swanmore",
       "section": "villages",
@@ -2074,7 +2074,7 @@
     {
       "id": "VIL-UPHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Upham: sidebar rectangle",
       "page": "Upham",
       "section": "villages",
@@ -2118,7 +2118,7 @@
     {
       "id": "VIL-WALTHAM-CHASE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Waltham Chase: sidebar rectangle",
       "page": "Waltham Chase",
       "section": "villages",
@@ -2162,7 +2162,7 @@
     {
       "id": "VIL-WARNFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Warnford: sidebar rectangle",
       "page": "Warnford",
       "section": "villages",
@@ -2206,7 +2206,7 @@
     {
       "id": "VIL-WEST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "West Meon: sidebar rectangle",
       "page": "West Meon",
       "section": "villages",
@@ -2250,7 +2250,7 @@
     {
       "id": "VIL-WHITELEY-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Whiteley: sidebar rectangle",
       "page": "Whiteley",
       "section": "villages",
@@ -2294,7 +2294,7 @@
     {
       "id": "VIL-WICKHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Wickham: sidebar rectangle",
       "page": "Wickham",
       "section": "villages",

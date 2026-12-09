@@ -32,6 +32,10 @@ Following the editor's feedback that the first prototype felt too clinical, this
 
 Every invitation to contribute (homepage, Nostalgia, reader photographs, village pages, Local life themes, What's on, Support, About, Village in focus) now opens one shared form directly on the page instead of an email link. Readers choose news tip, community news, letter, event or photograph; event fields and a photo upload appear as needed. It posts to a Netlify form named `reader-contribution`, like the other prototype forms. Form detection and notifications must be switched on in Netlify for submissions to arrive.
 
+## Get the app, without a pop-up (9 Dec)
+
+A calm "Get the Meon Valley Times app" strip sits on the homepage (after Community contributions) and the Saved page, and readers can hide it. Unsold sidebar rectangles (every section, theme, guide, village and the article sidebar) fall back to an app house promotion. Every "Get the app" link uses the browser's own install prompt where it exists, otherwise it opens `#app`, which has steps for iPhone, Android and computers. None of it shows once the site is running as the installed app. The phone banner remains: phones only, third page view, dismissible.
+
 ## Run it
 
 ```

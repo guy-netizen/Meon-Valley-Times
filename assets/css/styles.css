@@ -1098,3 +1098,28 @@ body{background:var(--bg)}
 .ways button[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--green)}
 .rail .cf{padding:16px}
 .rail .cf-grid{grid-template-columns:1fr}
+
+/* ---------- Get the app: calm strip, house promotion and how-to page ---------- */
+.app-strip{position:relative;display:flex;align-items:center;gap:18px;background:var(--tint);border-radius:14px;padding:18px 52px 18px 20px;margin:28px 0;font-family:var(--sans)}
+.app-strip img{border-radius:12px;flex:none}
+.app-strip div{flex:1;min-width:0}
+.app-strip b{display:block;font:700 19px/1.25 var(--serif);color:var(--green)}
+.app-strip span{font-size:14.5px;color:var(--ink2)}
+.app-btns{display:flex;gap:14px;align-items:center;margin:0;flex:none}
+.app-how{font-size:14.5px;color:var(--green);text-decoration:underline}
+.app-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;border-radius:50%}
+.app-x:hover{background:rgba(0,0,0,.06)}
+.cr.house-app{gap:16px}
+.cr-app{border-radius:12px;flex:none}
+.cr-mrec.house-app .cr-app{width:64px;height:64px}
+.app-steps{padding-left:1.3em}
+.app-steps li{margin:6px 0}
+.app-msg{background:var(--cream);border-radius:8px;padding:12px 14px;font-weight:600}
+.app-done{background:var(--tint);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.pg-box img{border-radius:12px}
+@media (max-width:640px){
+  .app-strip{flex-wrap:wrap;padding:16px 44px 16px 16px;gap:12px}
+  .app-strip img{width:44px;height:44px}
+  .app-btns{width:100%}
+  .cr-leaderboard.house-app .cr-app,.cr-super-leaderboard.house-app .cr-app{width:36px;height:36px}
+}
