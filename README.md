@@ -20,6 +20,14 @@ Following the editor's feedback that the first prototype felt too clinical, this
 - **Work with us:** unchanged pricing. New "Ways to work with us" routes, including links out to the existing partnership builder and visualiser (`tools` in `data.js`) for later integration.
 - **Support MVT:** `#support`, readers only: voluntary contributions, sharing stories, recommending us, volunteering. Kept apart from business partnerships.
 
+## Advertising and partnership infrastructure (9 Dec, second pass)
+
+- **One configuration file:** `assets/js/ads.js` holds the formats, every placement (unique reference, page, section, village or category, position, format, exclusive or rotating, house promotion) and every booking (advertiser, placements, targeting, artwork or composed creative, destination, start and end dates, priority, active flag, label). All advertisers are fictional samples.
+- **Components:** `slot(id, context)` draws a display advert, a house promotion or nothing; `partnerBox(id)` draws "Supported by" section partner recognition. Pages only name placement ids. Space is reserved at the exact size; phones get their own 320×100 layout.
+- **Rules:** dates and active flags respected; rotating placements weighted by priority; never the same advertiser twice on a page; no advertising on articles marked `sensitive`; unsold positions collapse or show a house promotion.
+- **Inventory:** `#inventory` lists formats, all placements with status, sample bookings and the site architecture. `?preview=ads` (or the footer switch) outlines every position on the site with its reference, and previews unlaunched sections. `node tools/export-placements.js` writes `assets/data/placements.json` for the partnership visualiser.
+- **Not built:** impression and click reporting, booking, scheduling, payment, artwork upload.
+
 ## Run it
 
 ```

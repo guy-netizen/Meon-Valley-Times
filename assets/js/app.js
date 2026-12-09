@@ -69,6 +69,61 @@ const contributeBox = (title, text, subject, cta = 'Send it to us') => `<div cla
 const tallySlot = t => t.tally ? `<iframe class="tally" src="https://tally.so/embed/${esc(t.tally)}?hideTitle=1&transparentBackground=1" title="${esc(t.name)} contribution form" loading="lazy"></iframe>`
   : `<div class="tally-slot" role="note"><b>Contribution form</b><span>A Tally form for ${esc(t.name.toLowerCase())} will be embedded here when it is ready. Until then, readers can email the newsdesk.</span></div>`;
 
+/* ---------- Commercial placements ----------
+   All advertising and partner recognition is drawn by slot() and partnerBox() from the central
+   configuration in assets/js/ads.js. Nothing is hard-coded into pages beyond the placement id.
+   Preview mode (?preview=ads, or the footer switch) outlines every position with its reference. */
+const ADS = window.MVT_ADS;
+const pad = n => String(n).padStart(2, '0');
+const TODAY_S = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(TODAY.getDate())}`;
+let usedAdv = new Set();
+const preview = () => document.documentElement.classList.contains('inv');
+const plOf = id => ADS.placements.find(p => p.id === id);
+const dims = f => [f.desktop && `${f.desktop[0]}×${f.desktop[1]}`, f.mobile && `mobile ${f.mobile[0]}×${f.mobile[1]}`].filter(Boolean).join(', ') || 'flexible';
+const eligible = (pl, ctx = {}) => ADS.bookings.filter(b => b.active && b.placements.includes(pl.id) && b.start <= TODAY_S && TODAY_S <= b.end
+  && (!b.categories || !ctx.category || b.categories.includes(ctx.category))
+  && (!b.villages || !ctx.village || b.villages.includes(ctx.village)));
+function pickBooking(pl, list) {
+  if (!list.length) return null;
+  list = list.filter(b => !usedAdv.has(b.advertiser)).sort((x, y) => y.priority - x.priority); // never the same advertiser twice on one page
+  if (!list.length) return null;
+  if (pl.type === 'exclusive') return list[0];
+  let r = Math.random() * list.reduce((s, b) => s + b.priority, 0);
+  for (const b of list) { r -= b.priority; if (r <= 0) return b; }
+  return list[0];
+}
+const invTag = (pl, state) => `<span class="inv-tag"><b>${pl.id}</b> ${esc(ADS.formats[pl.format].name)} · ${dims(ADS.formats[pl.format])} · ${pl.type} · ${state}</span>`;
+function creative(b, fmt) {
+  const c = b.creative, name = esc(b.advertiser);
+  if (b.desktopArt) return `<a class="ad-art" href="${esc(b.url)}" rel="sponsored noopener"><picture>${b.mobileArt ? `<source media="(max-width:640px)" srcset="${esc(b.mobileArt)}">` : ''}<img src="${esc(b.desktopArt)}" alt="Advertisement from ${name}"></picture></a>`;
+  return `<a class="cr cr-${fmt} tone-${c.tone}" href="${esc(b.url)}" rel="sponsored noopener" aria-label="Advertisement from ${name}: ${esc(c.head)}">
+    <span class="cr-img" style="background-image:url('${c.img}')"></span>
+    <span class="cr-txt"><span class="cr-brand">${name}</span><span class="cr-head">${esc(c.head)}</span>${c.sub ? `<span class="cr-sub">${esc(c.sub)}</span>` : ''}</span>
+    <span class="cr-cta">${esc(c.cta)}</span>${b.sample ? '<span class="cr-sample">Illustrative sample</span>' : ''}</a>`;
+}
+function slot(id, ctx = {}) {
+  const pl = plOf(id); if (!pl) return '';
+  const f = pl.format;
+  if (ctx.sensitive) return preview() ? `<div class="slot slot-${f} slot-off" data-placement="${id}"><div class="slot-box"><span>Advertising switched off on this sensitive article</span></div>${invTag(pl, 'off')}</div>` : '';
+  const b = pickBooking(pl, eligible(pl, ctx).filter(x => x.kind === 'display'));
+  if (b) { usedAdv.add(b.advertiser); return `<aside class="slot slot-${f}" data-placement="${id}" data-booking="${b.id}" aria-label="Advertisement"><span class="ad-label">${esc(b.label)}</span><div class="slot-box">${creative(b, f)}</div>${invTag(pl, 'booked: ' + esc(b.advertiser))}</aside>`; }
+  const h = pl.house && ADS.house[pl.house];
+  if (h) return `<aside class="slot slot-${f} slot-house" data-placement="${id}" data-house="${pl.house}" aria-label="From the Meon Valley Times"><span class="ad-label">From the Meon Valley Times</span><div class="slot-box"><a class="cr cr-${f} house" href="${h.href}"><span class="cr-txt"><span class="cr-brand">Meon Valley Times</span><span class="cr-head">${h.head}</span><span class="cr-sub">${h.sub}</span></span><span class="cr-cta">${h.cta}</span></a></div>${invTag(pl, 'unsold, house promotion')}</aside>`;
+  return preview() ? `<div class="slot slot-${f} slot-empty" data-placement="${id}"><div class="slot-box"><span><b>${id}</b><br>${esc(ADS.formats[f].name)} · available</span></div>${invTag(pl, 'unsold, collapses')}</div>` : '';
+}
+function partnerBox(id, ctx = {}) {
+  const pl = plOf(id); if (!pl) return '';
+  const b = pickBooking(pl, eligible(pl, ctx).filter(x => x.kind === 'partner'));
+  if (!b) return preview() ? `<div class="partner-box pb-empty" data-placement="${id}"><span><b>${id}</b> · section partner · available</span>${invTag(pl, 'unsold, collapses')}</div>` : '';
+  usedAdv.add(b.advertiser);
+  const n = esc(b.advertiser);
+  return `<aside class="partner-box" data-placement="${id}" data-booking="${b.id}" aria-label="Section partner">
+    <div class="pb-logo tone-${b.logo.tone}" role="img" aria-label="${n} logo"><b>${esc(b.logo.text)}</b><small>${esc(b.logo.sub)}</small></div>
+    <div class="pb-txt"><p class="pb-label">${esc(b.label)} <b>${n}</b></p>${b.desc ? `<p class="pb-desc">${esc(b.desc)}</p>` : ''}<p class="pb-note">Partners support this section. Our journalism is independent and partners have no say over it. <a href="#work-with-us">About partnerships</a></p></div>
+    <a class="btn-line sm" href="${esc(b.url)}" rel="sponsored noopener">Visit ${n}</a>${b.sample ? '<span class="cr-sample">Illustrative sample</span>' : ''}${invTag(pl, 'booked: ' + n)}</aside>`;
+}
+const S = key => ({ partner: (c) => partnerBox(`${key}-PARTNER`, c), lb: (c) => slot(`${key}-LB`, c), mrec: (c) => slot(`${key}-MREC`, c), lb2: (c) => slot(`${key}-LB-2`, c) });
+
 function home() {
   const news = sorted(articles.filter(a => !a.brief && !a.partner && !a.themes.includes('nostalgia') && a.sec !== 'opinion'));
   const lead = news.find(a => a.photo), seconds = news.filter(a => a !== lead).slice(0, 2);
@@ -81,7 +136,7 @@ function home() {
   const nost = inTheme('nostalgia');
   const areaChips = areas.map(x => `<div class="area"><h3>${esc(x.name)}</h3><p>${x.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`).join('')}</p></div>`).join('');
   return `
-  <div class="wrap">
+  <div class="wrap">${slot('HOME-TOP-SLB')}
     <section class="w-top" aria-label="Latest news">
       <div class="w-lead">
         <article class="lead">${lead.photo ? `<a href="${link(lead)}" tabindex="-1" aria-hidden="true">${pic(lead)}</a>` : ''}${kicker(lead)}<a href="${link(lead)}"><h2 class="hl">${esc(lead.title)}</h2></a><p class="ex">${esc(lead.excerpt)}</p><div class="meta"><time>${when(lead)}</time>${saveBtn(lead)}</div></article>
@@ -91,6 +146,7 @@ function home() {
         <h2 id="nib">News in brief</h2>
         <ul>${briefs.map(a => `<li><a href="${link(a)}">${esc(a.title)}</a><span>${esc(a.village)} &middot; ${when(a)}</span></li>`).join('')}</ul>
         <a class="more" href="#s-brief">All news in brief &rsaquo;</a>
+        ${slot('HOME-RAIL-MREC-1')}
         <div class="w-most"><h2>Most read</h2><ol>${most.map(a => `<li><a href="${link(a)}">${esc(a.title)}</a></li>`).join('')}</ol></div>
       </aside>
     </section>
@@ -109,6 +165,7 @@ function home() {
       <ul><li><b>Inform</b> Independent local journalism you can trust.</li><li><b>Connect</b> Local people, businesses and communities.</li><li><b>Champion</b> The people and places that make local life special.</li></ul>
       <a class="more" href="#about">About the Meon Valley Times &rsaquo;</a></div>
   </div></section>
+  <div class="wrap">${slot('HOME-MID-LB')}</div>
 
   <div class="wrap">
     <section class="w-sec w-villages" aria-labelledby="hVil">
@@ -163,13 +220,14 @@ function home() {
       </div>
     </section>
   </div>
-  ${leaderboard()}
   <div class="wrap">
     <section class="w-sec w-local" aria-labelledby="hLocal">
       ${wHead('<span id="hLocal">Discover local businesses</span>', '#discover-local', '<p class="w-sub">Helping local businesses thrive</p>', 'Discover local')}
-      <div class="guide-row">${guides.map(g => `<a class="guide-chip" href="#discover-local" data-guide="${g.id}"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>
+      <div class="two-col local-cols"><div>
+      <div class="guide-row">${guides.filter(guideLive).map(g => `<a class="guide-chip" href="#g-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>
       <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.village)}</span></a>`).join('')}</div>
-      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Other ways to work with us</a></span></div>
+      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Explore more ways to grow your local presence</a></span></div>
+      </div><div class="rail">${slot('HOME-RAIL-MREC-2')}</div></div>
     </section>
 
     <section class="w-sec w-contrib" aria-labelledby="hCon">
@@ -208,22 +266,28 @@ function villagesView() {
     ${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
   <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
   <p class="pg-note">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
-  <section class="w-sec">${wHead('Village in focus')}<div class="planned"><p class="tag-dev">In development</p><p>${initiatives[0].intro} Each edition will appear on the village&rsquo;s own page and in the newsletter. It isn&rsquo;t running yet.</p><a class="btn-line sm" href="${mail(contacts.news, 'Village in focus suggestion')}">Suggest your village</a></div></section></div>`;
+  ${slot('VIL-HUB-LB')}
+  <section class="w-sec">${wHead('Village in focus')}<div class="planned"><p class="tag-dev">In development</p><p>${initiatives[0].intro} Each edition will appear on the village&rsquo;s own page and in the newsletter. It isn&rsquo;t running yet.</p><a class="btn-line sm" href="${mail(contacts.news, 'Village in focus suggestion')}">Suggest your village</a></div>${preview() ? `<p class="preview-note">Preview: Village in focus partner recognition, shown with each feature once it launches.</p>${partnerBox('VIF-PARTNER')}` : ''}</section></div>`;
 }
 
 function villageView(s) {
   const v = villages.find(x => slug(x) === s); if (!v) return villagesView();
-  const area = areaOf(v), l = inVillage(v);
+  const area = areaOf(v), l = inVillage(v), ctx = { village: v }, ads = S('VIL-' + slug(v).toUpperCase());
   const near = sorted(articles.filter(a => !a.partner && a.villages.some(x => area.villages.includes(x) && x !== v) && !l.includes(a))).slice(0, 4);
   const ev = evSorted().filter(e => e.where === v);
   const biz = partners.filter(p => p.village === v);
   return `<div class="wrap"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#villages">Our villages</a> &rsaquo; ${esc(area.name)}</p><h1>${esc(v)}</h1><p>News, events and local businesses from ${esc(v)}.</p>
     <p class="pg-btns">${village === v ? `<span class="chip" aria-pressed="true">Your village</span>` : `<button class="btn-line sm" data-village="${esc(v)}" data-set-home>Make ${esc(v)} my village</button>`}</p></header>
-  ${l.length ? `<section class="w-sec">${wHead('Latest from ' + esc(v))}<div class="grid4 cards-soft">${l.slice(0, 8).map(a => card(a)).join('')}</div></section>` : ''}
-  ${near.length ? `<section class="w-sec">${wHead(l.length ? 'Nearby' : 'Latest from nearby villages')}<div class="grid4 cards-soft">${near.map(a => card(a)).join('')}</div></section>` : ''}
+  ${ads.partner(ctx)}
+  <section class="two-col w-sec"><div>
+    ${l.length ? `${wHead('Latest from ' + esc(v))}<div class="grid3 cards-soft">${l.slice(0, 6).map(a => card(a)).join('')}</div>` : ''}
+    ${ads.lb(ctx)}
+    ${near.length ? `${wHead(l.length ? 'Nearby' : 'Latest from nearby villages')}<div class="grid3 cards-soft">${near.slice(0, 3).map(a => card(a)).join('')}</div>` : ''}
+  </div><aside class="rail">${ads.mrec(ctx)}${contributeBox('Something happening in ' + esc(v) + '?', 'Send us your news, photos and events. We read everything.', 'News from ' + v)}</aside></section>
   ${ev.length ? `<section class="w-sec">${wHead("What's on in " + esc(v), '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div></section>` : ''}
   ${biz.length ? `<section class="w-sec">${wHead('Local businesses', '#discover-local')}<div class="partners">${biz.map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div></a>`).join('')}</div></section>` : ''}
-  <section class="w-sec">${contributeBox('Something happening in ' + esc(v) + '?', 'Send us your news, photos and events. We read everything.', 'News from ' + v)}</section></div>`;
+  ${ads.lb2(ctx)}
+  <p class="pg-note">Village pages show what we&rsquo;ve published about ${esc(v)}. Adverts here are chosen by page, not by tracking where readers are.</p></div>`;
 }
 
 /* ---------- Local life hub ---------- */
@@ -243,17 +307,47 @@ function localLifeView() {
 function themeView(id) {
   const t = themeOf(id); if (!t) return localLifeView();
   const l = [...inTheme(id)].sort((x, y) => !!y.photo - !!x.photo), live = t.status === 'live' && l.length;
-  return `<div class="wrap theme ${t.tone || ''}"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; ${esc(t.name)}</p><h1>${esc(t.name)}</h1><p>${t.intro}</p>
-    ${t.partner ? `<p class="sponsor-line">Supported by <b>${esc(t.partner)}</b> <span class="tag-ad">Feature partner</span></p>` : ''}</div>
+  const ads = S('LL-' + id.toUpperCase()), ctx = { theme: id };
+  if (!live && !preview()) return `<div class="wrap theme"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; ${esc(t.name)}</p><h1>${esc(t.name)}</h1><p>${t.intro}</p></header>
+    <section class="w-sec"><div class="planned"><p class="tag-dev">In development</p><p>This section isn&rsquo;t running yet. It will open once it has its first stories.</p><a class="btn-line sm" href="#local-life">Back to Local life</a></div></section></div>`;
+  return `<div class="wrap theme ${t.tone || ''}">${!live ? `<p class="preview-note"><b>Preview of an unlaunched section.</b> Readers see an &ldquo;in development&rdquo; notice here until the first stories are published. Shown to demonstrate the template and its commercial positions.</p>` : ''}
+  <header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#local-life">Local life</a> &rsaquo; ${esc(t.name)}</p><h1>${esc(t.name)}</h1><p>${t.intro}</p></div>
     ${t.img ? photo(t.img, t.alt || '') : ''}</header>
-  ${live ? `<section class="two-col w-sec"><div>
-      <div class="theme-lead">${card(l[0], { ex: true })}</div>
-      <div class="grid3 cards-soft">${l.slice(1).map(a => card(a)).join('')}</div>
-    </div>
-    <aside class="rail">${t.cta ? contributeBox(t.cta[0], t.cta[1], t.name) : ''}${mpu()}</aside></section>
-    ${t.form ? `<section class="w-sec">${wHead('Share yours')}${tallySlot(t)}</section>` : ''}`
-  : `<section class="w-sec"><div class="planned"><p class="tag-dev">In development</p><p>This section isn&rsquo;t running yet. It will open once it has its first stories.</p><a class="btn-line sm" href="#local-life">Back to Local life</a></div></section>`}
+  ${ads.partner(ctx)}
+  ${live ? sectionBody(l, ads, ctx, t.cta ? contributeBox(t.cta[0], t.cta[1], t.name) : '')
+    : `<section class="two-col w-sec"><div><div class="planned"><p>The first stories will appear here, filled automatically from articles tagged ${esc(t.name)}.</p></div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>`}
+  ${t.form || !live ? `<section class="w-sec">${wHead('Share yours')}${tallySlot(t)}</section>` : ''}
   <section class="w-sec">${nlInline('t')}</section></div>`;
+}
+
+
+/* ---------- Commercial inventory (for Andrea and the partnership visualiser) ---------- */
+function inventoryView(sec = 'home') {
+  const F = ADS.formats, secs = [['home', 'Homepage'], ['article', 'Articles'], ['news', 'News sections'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
+  const bookedOn = id => ADS.bookings.filter(b => b.placements.includes(id));
+  const live = b => b.active && b.start <= TODAY_S && TODAY_S <= b.end;
+  const rows = ADS.placements.filter(p => p.section === sec);
+  const status = p => { const bs = bookedOn(p.id).filter(live); return bs.length ? `<span class="st on">Booked</span> ${bs.map(b => esc(b.advertiser)).join(', ')}` : p.house ? `<span class="st house">House promotion</span> ${p.house}` : '<span class="st">Available</span>'; };
+  const view = p => p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
+  const tree = [
+    ['Home', '#home', 'live', ['Latest news', 'News in brief', 'Most read', 'In the Spotlight', 'Local life highlights', 'Village discovery', 'Upcoming events', 'Discover local', 'Newsletter registration', 'Reader contribution invitations']],
+    ['News', '#news', 'live', sections.filter(s => !s.hidden).map(s => s.name)],
+    ['Our villages', '#villages', 'live', [...villages, 'Village in focus (in development)']],
+    ['Local life', '#local-life', 'live', themes.map(t => t.name + (liveThemes().includes(t) ? '' : ' (in development)'))],
+    ["What's on", '#whats-on', 'live', ['Events calendar', 'Upcoming events', 'Seasonal events', 'Submit an event', 'Featured events']],
+    ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
+  ];
+  return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#work-with-us">Work with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
+    <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; a copy for the partnership visualiser is at <a href="assets/data/placements.json"><code>assets/data/placements.json</code></a>.</p>
+    <p class="pg-btns"><button class="btn-dark sm" data-preview-toggle>${preview() ? 'Hide' : 'Show'} positions on the site</button><a class="btn-line sm" href="#work-with-us">Work with us</a></p></header>
+  <section class="w-sec">${wHead('Formats')}<div class="adm-table"><table><thead><tr><th>Format</th><th>Desktop</th><th>Mobile</th><th>Notes</th></tr></thead><tbody>${Object.entries(F).map(([k, f]) => `<tr><td><b>${esc(f.name)}</b><br><code>${k}</code></td><td>${f.desktop ? f.desktop.join(' × ') : '&ndash;'}</td><td>${f.mobile ? f.mobile.join(' × ') : '&ndash;'}</td><td>${f.note || (k === 'mrec' ? 'Same artwork on mobile.' : f.desktop ? 'Separate mobile artwork, not a shrunk desktop banner.' : 'Mobile only.')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="pg-note">No pop-ups, interstitials, autoplay video or adverts over text or navigation. Space is reserved at the right size so pages don&rsquo;t jump; unsold positions collapse or show a house promotion.</p></section>
+  <section class="w-sec">${wHead('Placements')}<div class="ev-filters">${secs.map(([k, n]) => `<button class="chip" data-invsec="${k}" aria-pressed="${k === sec}">${n} <small>${ADS.placements.filter(p => p.section === k).length}</small></button>`).join('')}</div>
+    <div class="adm-table"><table><thead><tr><th>Reference</th><th>Placement</th><th>Position</th><th>Format</th><th>Type</th><th>Status today</th><th></th></tr></thead><tbody>${rows.map(p => `<tr><td><code>${p.id}</code></td><td>${esc(p.name)}${p.village ? `<br><small>Village: ${esc(p.village)}</small>` : ''}${p.category ? `<br><small>Category: ${esc(p.category)}</small>` : ''}</td><td>${esc(p.position)}</td><td>${esc(F[p.format].name)}<br><small>${dims(F[p.format])}</small></td><td>${p.type}</td><td>${status(p)}</td><td><a class="more" href="${view(p)}">View</a></td></tr>`).join('')}</tbody></table></div></section>
+  <section class="w-sec">${wHead('Sample bookings')}<div class="adm-table"><table><thead><tr><th>Booking</th><th>Advertiser or partner</th><th>Label</th><th>Placements</th><th>Dates</th><th>Priority</th><th>Status</th></tr></thead><tbody>${ADS.bookings.map(b => `<tr><td><code>${b.id}</code></td><td>${esc(b.advertiser)}<br><small>Fictional sample</small></td><td>${esc(b.label)}</td><td>${b.placements.map(x => `<code>${x}</code>`).join(' ')}${b.categories ? `<br><small>Categories: ${b.categories.join(', ')}</small>` : ''}</td><td>${b.start} to ${b.end}</td><td>${b.priority}</td><td>${live(b) ? 'Running' : b.active ? 'Outside dates' : 'Inactive'}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="w-sec">${wHead('Site architecture')}<div class="arch">${tree.map(([n, h, st, kids]) => `<div class="arch-col"><h3><a href="${h}">${n}</a></h3><ul>${kids.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="pg-note">Sections marked &ldquo;in development&rdquo; exist in the structure and have their own placements, but readers don&rsquo;t see them until they have content. Turn on &ldquo;Show positions on the site&rdquo; to preview them.</p></section>
+  <section class="w-sec">${wHead('Not built yet')}<ul class="pg-ticks"><li>Impression and click reporting (each slot carries <code>data-placement</code> and <code>data-booking</code> for it).</li><li>Booking, scheduling and payment. Dates and priorities are read from the configuration file.</li><li>Uploading artwork. Sample adverts are composed from a photo and text; finished artwork files can be set per booking (<code>desktopArt</code>, <code>mobileArt</code>).</li><li>Geographical targeting is by page only. Nothing tracks where readers are.</li></ul></section></div>`;
 }
 
 /* ---------- Support MVT (readers only; kept apart from business partnerships) ---------- */
@@ -284,39 +378,78 @@ function contactView() {
 
 /* ---------- Discover local: helping local businesses thrive ---------- */
 const guideOf = p => guides.find(g => g.cats.includes(p.cat));
-function directoryView(gid = 'all') {
-  const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
-  const g = guides.find(x => x.id === gid);
-  const l = partners.filter(p => !g || guideOf(p) === g);
-  const enh = commercial.packages.find(k => k.id === 'enhanced');
+const guideLive = g => partners.some(p => guideOf(p) === g);
+const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
+const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li><li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note">Sample businesses for the prototype.</p>`;
+const growCta = `<section class="w-sec two-up">
+    <div class="sup-card"><h2>Add your business for free</h2><p>We&rsquo;re helping local businesses become easier to find. Free listings include your contact details, opening hours, areas served and a logo or photograph.</p><a class="btn-lime sm" href="#add-business" data-src="directory">Add your business for free</a></div>
+    <div class="sup-card"><h2>Want more visibility?</h2><p>Enhanced profiles, advertising and partnerships help you reach more local people.</p><a class="btn-dark sm" href="#work-with-us">Explore more ways to grow your local presence</a></div>
+  </section>`;
+function directoryView() {
+  const ads = S('DL-HUB');
   return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Discover local</p><h1>Discover local</h1><p class="lede">Helping local businesses thrive. Independent shops, trades, food and drink, services and things to do across the valley.</p>
-    <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a><a class="btn-line" href="#work-with-us">Work with us</a></p></div>
+    <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore more ways to grow your local presence</a></p></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
-  <section class="w-sec">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length; return `<button class="guide-chip" data-dirg="${x.id}" aria-pressed="${x.id === gid}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span>${n ? `<small>${n} listing${n === 1 ? '' : 's'}</small>` : '<small class="tag-dev">In development</small>'}</button>`; }).join('')}</div>
-    ${g ? `<p class="pg-btns"><button class="btn-line sm" data-dirg="all">Show all businesses</button></p>` : ''}</section>
-  ${g && !l.length ? `<section class="w-sec"><div class="planned"><p class="tag-dev">In development</p><p>The ${esc(g.name.toLowerCase())} guide isn&rsquo;t live yet. It will open once local businesses have listed with us.</p><a class="btn-lime sm" href="#add-business" data-src="directory-guide">Add your business for free</a></div></section>` : ''}
-  ${l.length ? `<section class="w-sec">${wHead(g ? esc(g.name) : 'All businesses')}<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li><li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div>
-    <p class="pg-note">Sample businesses for the prototype.</p></section>` : ''}
-  <section class="add-cta" aria-labelledby="addCtaH"><div><h2 id="addCtaH">Is your business listed?</h2><p>Whether you&rsquo;re an independent retailer, a sole trader, a home-based business or an established local employer, we&rsquo;d love to include you. Free listings include your contact details, opening hours, areas served and a logo or photograph.</p><p class="add-small">No charge. No obligation. Checked by our team before publication.</p></div><a class="btn-lime" href="#add-business" data-src="directory-bottom">Add your business for free</a></section>
-  <section class="w-sec two-up">
-    <div class="sup-card"><h2>${esc(enh.name)}</h2><p>Stand out with a longer description, a photo gallery, offers and news on your profile.</p><a class="btn-line sm" href="#work-with-us" data-jumpto="wk-packages">See business options</a></div>
-    <div class="sup-card"><h2>Want to reach more local people?</h2><p>Advertising, business partnerships and feature partnerships are on our Work with us page.</p><a class="btn-dark sm" href="#work-with-us">Work with us</a></div>
-  </section></div>`;
+  ${ads.partner()}
+  <section class="w-sec">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length; return n ? `<a class="guide-chip" href="#g-${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${n} listing${n === 1 ? '' : 's'}</small></a>` : `<div class="guide-chip off"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>`; }).join('')}</div></section>
+  <section class="two-col w-sec"><div>${wHead('Local business directory')}${dirCards(partners)}${ads.lb()}</div><aside class="rail">${ads.mrec()}</aside></section>
+  ${growCta}${ads.lb2()}</div>`;
+}
+function guideView(id) {
+  const g = guides.find(x => x.id === id); if (!g) return directoryView();
+  const l = partners.filter(p => guideOf(p) === g), ads = S('DL-' + id.toUpperCase()), ctx = { guide: id };
+  if (!l.length && !preview()) return directoryView();
+  return `<div class="wrap">${!l.length ? `<p class="preview-note"><b>Preview of an unlaunched guide.</b> Readers don&rsquo;t see this page until businesses have listed.</p>` : ''}
+  <header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}</p><h1>${esc(g.name)}</h1><p>${esc(g.desc)} across the Meon Valley.</p></header>
+  ${ads.partner(ctx)}
+  <section class="two-col w-sec"><div>${l.length ? dirCards(l) : '<div class="planned"><p>Listings will appear here.</p></div>'}${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
+  ${growCta}${ads.lb2(ctx)}</div>`;
 }
 
+/* Shared section page body: lead story, grid, sidebar rectangle, banner after the first block and a lower banner on longer pages. */
+function sectionBody(l, ads, ctx = {}, side = '') {
+  return `<section class="two-col w-sec"><div><div class="theme-lead">${card(l[0], { ex: true })}</div>
+    <div class="grid3 cards-soft">${l.slice(1, 4).map(a => card(a)).join('')}</div>
+    ${ads.lb(ctx)}
+    ${l.length > 4 ? `<div class="grid3 cards-soft">${l.slice(4).map(a => card(a)).join('')}</div>` : ''}
+    ${l.length > 6 ? ads.lb2(ctx) : ''}</div>
+    <aside class="rail">${side}${ads.mrec(ctx)}</aside></section>`;
+}
 function sectionView(id) {
-  const s = secOf(id); if (s.hidden) return themeView(id === 'nostalgia' ? 'nostalgia' : id);
-  const l = inCat(id);
+  const s = secOf(id); if (s.hidden) return id === 'nostalgia' ? themeView('nostalgia') : newsView();
+  const l = inCat(id), ads = S('NEWS-' + id.toUpperCase()), ctx = { category: id };
   return `<div class="wrap"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#news">News</a> &rsaquo; ${esc(s.name)}</p><h1>${esc(s.name)}</h1><p>${esc(s.desc || '')}</p></header>
+  ${ads.partner(ctx)}
   ${catBar(id)}
-  ${l.length ? `<section class="two-col w-sec"><div><div class="theme-lead">${card(l[0], { ex: true })}</div><div class="grid3 cards-soft">${l.slice(1).map(a => card(a)).join('')}</div></div><div class="rail">${mpu()}</div></section>`
-  : `<div class="planned" style="margin-top:24px"><p>No recent stories in ${esc(s.name)}. <a href="#news"><b>See all news</b></a>.</p></div>`}</div>`;
+  ${l.length ? sectionBody(l, ads, ctx) : `<div class="planned" style="margin-top:24px"><p>No recent stories in ${esc(s.name)}. <a href="#news"><b>See all news</b></a>.</p></div>`}</div>`;
+}
+
+/* ---------- What's on: calendar, upcoming, featured, seasonal, submit ---------- */
+function eventsView(filter = 'all') {
+  const f = { all: () => true, free: e => e.free, weekend: e => [0, 6].includes(parseD(e.when).getDay()), family: e => e.cat === 'Family', seasonal: e => e.seasonal };
+  const l = evSorted().filter(f[filter]);
+  const ads = S('WO-HUB'), feat = evSorted().filter(e => e.featured);
+  const byDay = l.reduce((m, e) => ((m[e.when] = m[e.when] || []).push(e), m), {});
+  const dayHead = d => { const x = parseD(d); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][x.getDay()]} ${x.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][x.getMonth()]}`; };
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; What&rsquo;s on</p><h1>What&rsquo;s on</h1><p>Pantomimes, markets, walks and gigs across the valley.</p>
+    <nav class="sub-links" aria-label="What's on"><a href="#" data-jump="wo-cal">Events calendar</a><a href="#" data-jump="wo-feat">Featured events</a><button data-evf="seasonal">Seasonal events</button><a href="#" data-jump="wo-submit">Submit an event</a></nav></div>
+    ${photo('carols', 'Families singing carols on a village square at dusk')}</header>
+  ${ads.partner()}
+  ${feat.length ? `<section class="w-sec" id="wo-feat">${wHead('Featured events')}<div class="feat-ev">${feat.map(e => `<div class="feat-ev-card"><span class="ad-label">Featured listing &middot; Advertisement</span>${eventCard(e, true)}<small>Promoted by ${esc(e.featured)}. <span class="cr-sample-inline">Illustrative sample</span></small></div>`).join('')}</div></section>` : ''}
+  <section class="two-col w-sec" id="wo-cal"><div>
+    ${wHead('Events calendar')}
+    <div class="ev-filters" role="group" aria-label="Filter events">${[['all', 'Upcoming'], ['weekend', 'Weekends'], ['free', 'Free'], ['family', 'Family'], ['seasonal', 'Seasonal']].map(([k, n]) => `<button class="chip" data-evf="${k}" aria-pressed="${k === filter}">${n}</button>`).join('')}</div>
+    <div class="ev-days">${Object.entries(byDay).map(([d, es], i) => `<h3 class="ev-day">${dayHead(d)}</h3><div class="ev-list">${es.map(e => eventCard(e, true)).join('')}</div>${i === 1 ? ads.lb() : ''}`).join('') || '<div class="empty">Nothing matches that filter yet.</div>'}</div>
+    ${l.length > 6 ? ads.lb2() : ''}
+  </div><aside class="rail">${ads.mrec()}</aside></section>
+  <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Listing a community event in What&rsquo;s on is free. Send us the name, date, time, place and a short description. Businesses can also pay for a featured listing.</p><p class="pg-btns"><a class="btn-dark sm" href="${mail(contacts.news, "What's on: event listing")}">Send us your event</a><a class="btn-line sm" href="#work-with-us">Featured listings</a></p></div></section></div>`;
 }
 
 function articleView(id) {
   const a = byId(id); if (!a) return home();
   const s = secOf(a.sec);
   const rel = sorted(articles.filter(x => x.id !== a.id && (x.village === a.village || x.sec === a.sec) && !x.brief && !x.partner)).slice(0, 4);
+  const actx = { category: a.sec, village: a.village, sensitive: a.sensitive || !!a.partner };
   const mins = Math.max(2, Math.round((a.partnerBody || a.body).join(' ').split(' ').length / 200) + 1);
   return `<div class="progress" id="prog"></div><div class="wrap"><div class="art"><article class="art-main">
     <p class="crumb"><a href="#news">News</a> &rsaquo; <a href="#s-${s.id}">${esc(s.name)}</a> &rsaquo; ${a.villages.length ? a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`).join(', ') : esc(a.village)}</p>
@@ -328,23 +461,15 @@ function articleView(id) {
     ${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
     ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption>Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
     : `<div class="prose"><p>${esc(a.excerpt)}</p><p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p>
-      <aside class="inline-partner" aria-label="Advertisement"><span class="mono">MA</span><div><span class="tag-ad">Advertisement</span><p><b>Meon Accountancy</b>, a community partner of the Meon Valley Times. Self-assessment due on 31 January? Book a free 20-minute tax review at our Wickham office.</p><a class="btn-line sm" href="#discover-local">Book a free review</a><small>This is paid advertising from a local business. It is kept separate from our reporting.</small></div></aside>
+      ${a.body.length + 1 >= 4 ? slot('ART-INLINE-MREC', actx) : ''}
       <blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div>`}
     <p class="also-in">Also in: ${[...a.cats.filter(c => c !== a.sec).map(c => `<a href="#s-${c}">${esc(secOf(c).name)}</a>`), ...a.themes.map(t => `<a href="#t-${t}">${esc(themeOf(t).name)}</a>`), ...a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`)].join('') || '<span>News</span>'}</p>
     <div class="tagrow"><button class="chip" data-follow="${esc(a.village)}">+ Follow ${esc(a.village)}</button><button class="chip" data-follow="${esc(s.name)}">+ Follow ${esc(s.name)}</button></div>
     ${a.partner ? '' : `<div class="tips"><h3>Know more about this story?</h3><p class="muted" style="margin:0 0 12px">Send us information, photos or video in confidence.</p><a class="btn-dark" href="#newsletter">Contact the newsroom</a></div>`}
   </article>
-  <aside class="rail">${mpu()}<section>${secHead('Related')}<ul class="list">${rel.map(listItem).join('')}</ul></section></aside></div>
-  ${leaderboard().replace('<div class="wrap">', '<div>')}
+  <aside class="rail">${slot('ART-RAIL-MREC', actx)}<section>${secHead('Related')}<ul class="list">${rel.map(listItem).join('')}</ul></section></aside></div>
+  ${slot('ART-AFTER-LB', actx)}
   <section class="sec">${secHead('More from the valley', '#home')}<div class="grid4">${sorted(articles.filter(x => x.id !== a.id && !rel.includes(x) && !x.brief && !x.partner)).slice(0, 4).map(x => card(x)).join('')}</div></section></div>`;
-}
-
-function eventsView(filter = 'all') {
-  const f = { all: () => true, free: e => e.free, weekend: e => [0, 6].includes(parseD(e.when).getDay()), family: e => e.cat === 'Family' };
-  const l = evSorted().filter(f[filter]);
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; Listings</p><h1>What&rsquo;s On</h1><p>Pantomimes, markets, walks and gigs across the valley.</p><p class="sponsor-line">Presented by <b>Brew House</b> <span class="tag-ad">Sample partner</span></p></header>
-  <div class="ev-filters" role="group" aria-label="Filter events">${[['all', 'All'], ['weekend', 'This weekend'], ['free', 'Free'], ['family', 'Family']].map(([k, n]) => `<button class="chip" data-evf="${k}" aria-pressed="${k === filter}">${n}</button>`).join('')}<a class="btn-lime" href="#whats-on" style="margin-left:auto">+ Add your event</a></div>
-  <section class="two-col"><div class="ev-list">${l.map(e => eventCard(e, true)).join('') || '<div class="empty">Nothing matches that filter yet.</div>'}</div><div class="rail">${mpu()}</div></section></div>`;
 }
 
 function savedView() {
@@ -362,7 +487,7 @@ function briefingView() {
   ${top.slice(0, 2).map(a => `<div class="mail-story"><span class="kicker">${esc(secOf(a.sec).name)} &middot; ${esc(a.village)}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div>`).join('')}
   <div class="mail-partner"><span class="tag-ad">Advertisement</span><div><span class="mono">MA</span><p><b>Meon Accountancy</b> &middot; Self-assessment due 31 January. Book a free 20-minute review in Wickham and file stress-free.</p></div><a class="btn-dark sm" href="#discover-local">Book a review</a></div>
   ${top.slice(2, 4).map(a => `<div class="mail-story"><span class="kicker">${esc(secOf(a.sec).name)} &middot; ${esc(a.village)}</span><h3>${esc(a.title)}</h3></div>`).join('')}
-  <div class="mail-ev"><h3>This weekend, presented by Brew House</h3>${ev.map(e => `<p><b>${esc(e.title)}</b> &middot; ${esc(e.time)}, ${esc(e.where)}</p>`).join('')}</div>
+  <div class="mail-ev"><h3>This weekend</h3>${ev.map(e => `<p><b>${esc(e.title)}</b> &middot; ${esc(e.time)}, ${esc(e.where)}</p>`).join('')}</div>
   <div class="mail-charity"><span class="tag-ad">Charity of the month</span><p><b>Meon Valley Foodbank</b> needs tins, toiletries and volunteers before Christmas. Donation points in six villages.</p></div>
   <p class="mail-foot">You&rsquo;re getting this because you signed up at meonvalleytimes.co.uk. <a href="#support">Become a reader supporter</a> &middot; Unsubscribe</p></div></div></div>`;
 }
@@ -504,17 +629,30 @@ function workView() {
 
   <section class="wk-routes" aria-labelledby="wkRoutesH"><h2 class="pg-h" id="wkRoutesH">Ways to work with us</h2>
     <div class="route-grid">
-      <a class="route" href="#" data-jump="wk-promote"><b>Advertising and promotions</b><span>One-off adverts, newsletter placements, featured events and jobs.</span></a>
+      <a class="route" href="#" data-jump="wk-display"><b>Display advertising</b><span>Banners and rectangles on the homepage, articles, sections and village pages.</span></a>
       <a class="route" href="#" data-jump="wk-packages"><b>Business partnerships</b><span>From a free listing to a year-round partnership.</span></a>
-      <a class="route" href="#" data-jump="wk-features"><b>Feature partnerships</b><span>Be the named partner of a regular feature readers use.</span></a>
+      <a class="route" href="#" data-jump="wk-features"><b>Section and feature partnerships</b><span>Be the named partner of a section or regular feature readers use.</span></a>
       <a class="route" href="#" data-jump="wk-together"><b>Community project partnerships</b><span>Work with us on projects that bring the valley together.</span></a>
+      <a class="route" href="#" data-jump="wk-promote"><b>Individual promotions</b><span>Featured events and jobs, newsletter placements and one-off features.</span></a>
       <a class="route tool" href="${tools.base}${tools.builder}" target="_blank" rel="noopener"><span class="tool-tag">Partnership builder</span><b>Find the right partnership</b><span>Five quick questions and a suggested plan. Opens our partnership builder.</span></a>
       <a class="route tool" href="${tools.base}${tools.visualiser}" target="_blank" rel="noopener"><span class="tool-tag">Partnership visualiser</span><b>See your business in the Meon Valley Times</b><span>Preview your own branding on our website, app and newsletter.</span></a>
     </div>
     <p class="pg-note">The partnership builder and visualiser are separate tools, linked here until they are integrated into the website.</p>
   </section>
 
-  <nav class="wk2-jump wk3-jump" aria-label="On this page">${[['wk-packages', 'Business partnerships'], ['wk-features', 'Feature partnerships'], ['wk-together', 'Community projects'], ['wk-promote', 'Promote your business'], ['wk-contact', 'Get in touch']].map(([id, t]) => `<a href="#" data-jump="${id}">${t}</a>`).join('')}</nav>
+  <nav class="wk2-jump wk3-jump" aria-label="On this page">${[['wk-display', 'Display advertising'], ['wk-packages', 'Business partnerships'], ['wk-features', 'Feature partnerships'], ['wk-together', 'Community projects'], ['wk-promote', 'Promote your business'], ['wk-contact', 'Get in touch']].map(([id, t]) => `<a href="#" data-jump="${id}">${t}</a>`).join('')}</nav>
+
+  <section class="wk2-sec" id="wk-display"><h2 class="pg-h">Display advertising</h2>
+    <p class="wk2-intro">Traditional advertising for your business, products, services and events, always clearly labelled as an advertisement. Choose the whole site, a section readers care about, or the page for your own village.</p>
+    <div class="route-grid">
+      <div class="route"><b>Homepage</b><span>Premium leaderboard under the navigation, a mid-page banner and two sidebar rectangles.</span></div>
+      <div class="route"><b>Articles</b><span>Sidebar, in-article and after-article positions, matched to article categories. Never on sensitive stories.</span></div>
+      <div class="route"><b>Sections and guides</b><span>Banners and rectangles on News categories, Local life, What&rsquo;s on and Discover local guides such as Food and drink.</span></div>
+      <div class="route"><b>Village pages</b><span>Each of our 21 village pages can carry its own adverts, so a Wickham business can appear on the Wickham page without buying the whole site.</span></div>
+    </div>
+    <p class="wk3-notes"><span>Standard sizes: 970&times;90, 728&times;90 and 300&times;250, with separate 320&times;100 or 320&times;50 artwork for phones.</span> <span>Website display rates are to be agreed.</span> <span>Village pages are chosen by page content, not by tracking readers.</span></p>
+    <p class="pg-btns"><a class="btn-line" href="#inventory">See every advertising position</a>${jump('wk-contact', 'Ask about advertising', 'btn-dark')}</p>
+  </section>
 
   <section class="wk2-sec" id="wk-packages"><h2 class="pg-h">Business partnerships</h2>
     <p class="wk2-intro">Whether you&rsquo;re a sole trader, an independent shop or an established local employer, there&rsquo;s a way to suit your ambitions and budget. Start free and grow at your own pace.</p>
@@ -626,7 +764,7 @@ function aboutView() {
 
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' ? 'discover-local' : h;
+const NAV_OF = h => h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
@@ -634,7 +772,7 @@ $('#drawerBody').innerHTML = `
   <h3>News categories</h3><ul class="vgrid">${sections.filter(s => !s.hidden && s.id !== 'news').map(s => `<li><a href="#s-${s.id}">${s.name}</a></li>`).join('')}</ul>
   <h3>Our villages</h3><ul class="vgrid">${villages.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul>
   <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}</ul>
-  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li></ul>`;
+  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#" data-install>Install the app</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
@@ -654,12 +792,11 @@ function setVillageLabel() {
 }
 
 /* ---------- Router ---------- */
-let pendingGuide = null;
 const ANCHORS = ['newsletter', 'local', 'top'];
 function render() {
   const h = location.hash.slice(1) || 'home';
   if (ANCHORS.includes(h)) { if (!main.innerHTML) main.innerHTML = home(); $('#newsletter').hidden = false; document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); return; }
-  let html;
+  let html; usedAdv = new Set();
   if (h === 'home') html = home();
   else if (h === 'news') html = newsView();
   else if (h === 'villages') html = villagesView();
@@ -672,7 +809,9 @@ function render() {
   else if (h === 'support') html = supportView();
   else if (h === 'contact') html = contactView();
   else if (h === 'work-with-us' || h === 'advertise') html = workView();
-  else if (h === 'discover-local' || h === 'support-local') { html = directoryView(pendingGuide || 'all'); pendingGuide = null; }
+  else if (h === 'discover-local' || h === 'support-local') html = directoryView();
+  else if (h.startsWith('g-')) html = guideView(h.slice(2));
+  else if (h === 'inventory') html = inventoryView();
   else if (h === 'briefing') html = briefingView();
   else if (h === 'about') html = aboutView();
   else if (h === 'add-business') html = addBusinessView();
@@ -728,10 +867,10 @@ document.addEventListener('click', e => {
     if (location.hash === '#near-me') render();
   } else if (t.dataset.open) open(t.dataset.open);
   else if (t.dataset.car) { const c = $('#evCar'); c.scrollBy({ left: Number(t.dataset.car) * c.clientWidth * 0.8, behavior: 'smooth' }); }
-  else if (t.dataset.evf) main.innerHTML = eventsView(t.dataset.evf);
-  else if (t.dataset.dirg) main.innerHTML = directoryView(t.dataset.dirg);
+  else if (t.dataset.evf) { usedAdv = new Set(); main.innerHTML = eventsView(t.dataset.evf); }
+  else if ('previewToggle' in t.dataset) { setPreview(!preview()); }
+  else if (t.dataset.invsec) { usedAdv = new Set(); main.innerHTML = inventoryView(t.dataset.invsec); }
   else if ('openSearch' in t.dataset) { open('searchSheet'); $('#q').focus(); }
-  else if (t.dataset.guide) { e.preventDefault(); pendingGuide = t.dataset.guide; if (location.hash === '#discover-local') render(); else location.hash = 'discover-local'; }
   else if (t.dataset.follow) { t.setAttribute('aria-pressed', 'true'); t.textContent = 'Following ' + t.dataset.follow; toast(`You'll get ${t.dataset.follow} stories first`); }
   else if ('share' in t.dataset) { navigator.clipboard?.writeText(location.href).then(() => toast('Link copied'), () => toast('Copy the address bar to share')); }
   else if (t.closest('.amounts')) { t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); e.preventDefault(); }
@@ -796,12 +935,20 @@ window.addEventListener('scroll', () => { const p = $('#prog'); if (!p) return; 
 
 /* PWA: install prompt + service worker (both fail quietly where not allowed) */
 let deferred = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!store.get('installDismissed', false)) $('#install').hidden = false; });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
 const standalone = window.matchMedia?.('(display-mode: standalone)').matches;
-if (!standalone && !store.get('installDismissed', false) && window.innerWidth < 641) setTimeout(() => { $('#install').hidden = false; }, 2500);
+// Install prompt: phones only, never on the first page view, never over the article being read on desktop.
+window.addEventListener('hashchange', () => { const n = Number(sessionStorage.getItem('mvtViews') || 0) + 1; sessionStorage.setItem('mvtViews', n); if (n === 3 && !standalone && !store.get('installDismissed', false) && window.innerWidth < 641) $('#install').hidden = false; });
+document.addEventListener('click', e => { if (e.target.closest('[data-install]')) { e.preventDefault(); if (deferred) { deferred.prompt(); deferred = null; } else toast('On iPhone: tap Share, then Add to Home Screen'); } });
 $('#installX').onclick = () => { $('#install').hidden = true; store.set('installDismissed', true); };
 $('#installGo').onclick = async () => { if (deferred) { deferred.prompt(); deferred = null; } else toast('On iPhone: tap Share, then Add to Home Screen'); $('#install').hidden = true; };
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+
+/* Preview mode: outlines every commercial position with its reference (for demonstrating the inventory). */
+function setPreview(on) { document.documentElement.classList.toggle('inv', on); try { sessionStorage.setItem('mvtPreview', on ? '1' : ''); } catch {} $('#previewBtn').textContent = on ? 'Hide advertising positions' : 'Show advertising positions'; render(); }
+if (/[?&]preview=ads/.test(location.search) || sessionStorage.getItem('mvtPreview')) document.documentElement.classList.add('inv');
+$('#previewBtn').textContent = preview() ? 'Hide advertising positions' : 'Show advertising positions';
+$('#previewBtn').onclick = () => setPreview(!preview());
 
 setVillageLabel();
 render();
