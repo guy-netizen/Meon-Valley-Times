@@ -354,7 +354,6 @@ window.MVT = (() => {
       { id: 'milestones', name: 'Life&rsquo;s milestones', desc: 'Births, birthdays, engagements, weddings and anniversaries.' },
       { id: 'remembering', name: 'Remembering', desc: 'Personal tributes, remembrance messages and celebrating lives.' },
       { id: 'just-because', name: 'Just because', desc: 'Everyday moments that made someone smile.' },
-      { id: 'heroes', name: 'Community heroes', desc: 'People who quietly make a difference.' },
     ],
     items: [
       { id: 'lost-keys', cat: 'thanks', village: "Bishop's Waltham", date: '2026-12-08', img: 'moment-keys', alt: 'An older man handing a bunch of keys back to a smiling young woman at a cottage door',
@@ -363,8 +362,8 @@ window.MVT = (() => {
         title: 'Bramble takes first prize', text: 'Our rescue springer, Bramble, won Best in Show at the winter dog show. Two years ago she was too nervous to leave the house. We couldn&rsquo;t be prouder of her, and she&rsquo;s been very smug about her rosette ever since.', from: 'The Harris family, Droxford', example: true },
       { id: 'diamond-anniversary', cat: 'milestones', village: 'Wickham', date: '2026-12-05', img: 'moment-anniversary', alt: 'A couple in their late seventies laughing together over tea and cake in a cottage garden',
         title: 'Sixty years: happy diamond anniversary, Pat and Ken', text: 'Married at St Nicholas&rsquo; on a snowy December morning in 1966, and still making each other laugh every day. Happy anniversary to the best mum and dad, nan and grandad. All our love.', from: 'Your children and grandchildren', example: true },
-      { id: 'bulb-planter', cat: 'heroes', village: 'Soberton', date: '2026-12-03', img: 'moment-volunteer', alt: 'A smiling volunteer in a high-visibility vest planting bulbs on a village verge',
-        title: 'Margaret, our bulb-planting hero', text: 'For the third autumn running, Margaret has planted bulbs along the verges on her own time and with her own trowel, over two thousand this year. Come spring, the whole village will see what she&rsquo;s been up to. Thank you, Margaret.', from: 'Your neighbours in Soberton', example: true },
+      { id: 'bulb-planter', cat: 'thanks', village: 'Soberton', date: '2026-12-03', img: 'moment-volunteer', alt: 'A smiling volunteer in a high-visibility vest planting bulbs on a village verge',
+        title: 'Thank you, Margaret, for two thousand bulbs', text: 'For the third autumn running, Margaret has planted bulbs along the verges on her own time and with her own trowel, over two thousand this year. Come spring, the whole village will see what she&rsquo;s been up to. Thank you, Margaret.', from: 'Your neighbours in Soberton', example: true },
       { id: 'remembering-joan', cat: 'remembering', village: 'West Meon', date: '2026-12-01', img: null,
         title: 'Remembering Joan', text: 'Joan loved her garden, the church choir and a proper cup of tea. For forty years she welcomed everyone to the Thursday coffee morning as if they were family. We miss her laugh and her lemon drizzle. Remembered with love.', from: 'Friends at the Thursday coffee morning', example: true },
       { id: 'carol-singers', cat: 'just-because', village: 'Hambledon', date: '2026-12-07', img: null,

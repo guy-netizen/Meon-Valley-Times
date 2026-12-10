@@ -54,7 +54,7 @@ All configured in `assets/js/data.js`; existing placement references are unchang
 
 ## Meon Moments (10 Dec)
 
-"Celebrating valley life, one little moment at a time." A space for reader thank-yous, proud moments, milestones, tributes, everyday moments and community heroes. It is not a news category.
+"Celebrating valley life, one little moment at a time." A space for reader thank-yous, proud moments, milestones, tributes and everyday moments, in five categories: Meon Thanks, Proud moments, Life's milestones, Remembering and Just because. It is not a news category. Community heroes was removed (Guy, 10 Dec) to avoid confusion with the separate Meon Valley Heroes campaign, which has its own nomination process and partnerships.
 
 - Main navigation item between Local life and What's on, plus menu and footer links. Routes: `#moments` (landing page), `#m-<id>` (a single moment, the link people share), `#share-moment` (the landing page, scrolled to the form).
 - Data: `MVT.moments` in `data.js` holds six categories and the moments. The eight example moments are fictional (`example: true`) and labelled only in the development view. Four have photo-real AI images (`assets/img/photos/moment-*.jpg`, ElevenLabs flow YQUFzuInOJHi3BL4jHmO).
