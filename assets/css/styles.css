@@ -1335,3 +1335,41 @@ html.inv .dev-only:not(.proto-tools):not(.proto-note):not(.tag-prop){outline:1px
 /* Placement visualiser (?viz): development view without its markings; only the previewed position is drawn */
 html.viz .slot,html.viz .partner-box{outline:none}
 html.viz .inv-tag,html.viz .slot-empty,html.viz .pb-empty,html.viz .slot-off,html.viz .dev-only{display:none!important}
+/* Work with us, simplified (10 Dec): four journeys, preview band, secondary pages */
+.wk4 .wk3-hero{padding-bottom:22px}
+.wk4-ways{padding-top:36px}
+.wk4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wk4-way{position:relative;display:flex;flex-direction:column;background:var(--cream);border-radius:var(--r);padding:22px 20px 20px;font-family:var(--sans)}
+.wk4-way h3{font:700 21px/1.2 var(--serif);margin:10px 0 8px}.wk4-way h3 a{color:var(--ink)}
+.wk4-way p{margin:0 0 16px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.wk4-way .wk4-cta{margin:auto 0 0}
+.wk4-way .wk4-cta a{display:inline-block}
+.wk4-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font:700 15px/1 var(--sans)}
+.wk4-advertise{background:var(--green-deep,#2f4f24);color:#fff}
+.wk4-advertise h3 a{color:#fff}.wk4-advertise p{color:#e8eedb}.wk4-advertise .wk4-n{background:var(--lime);color:var(--ink)}
+.wk4-viz{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;margin:44px 0 0;padding:32px;border-radius:var(--r);background:var(--tint);font-family:var(--sans)}
+.wk4-viz h2{font:700 clamp(24px,3vw,32px)/1.15 var(--serif);margin:0 0 10px}
+.wk4-viz p{font-size:17px;line-height:1.55;margin:0 0 18px;color:var(--ink2)}
+.wk4-viz-shots{position:relative;padding-right:60px}
+.wk4-viz-shots .d{width:100%;display:block;border-radius:8px;border:6px solid #1d2216;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.wk4-viz-shots .m{position:absolute;right:0;bottom:-14px;width:31%;border-radius:16px;border:5px solid #1d2216;box-shadow:0 10px 24px rgba(0,0,0,.25);background:#fff}
+.wk4-viz.compact{grid-template-columns:1fr;padding:24px 28px;margin-top:36px}.wk4-viz.compact p:last-child{margin:0}
+.wk4-contact{margin-top:8px}
+.wk4-subhead{padding:24px 0 8px;border-bottom:1px solid var(--rule)}
+.wk4-subhead h1{font:700 clamp(30px,4vw,42px)/1.1 var(--serif);margin:4px 0 10px}
+.wk4-adgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wk4-ad{border:1px solid var(--rule);border-top:4px solid var(--green);border-radius:var(--r);padding:20px;font-family:var(--sans)}
+.wk4-ad h2{font:700 20px/1.2 var(--serif);margin:0 0 6px}.wk4-ad>p{margin:0 0 12px;color:var(--ink2);font-size:15.5px;line-height:1.5}
+.wk4-ad .wk2-list{margin:0}
+.wk4-price{font-weight:700;color:var(--green);margin:0 0 6px!important}.wk4-small{font-size:13.5px!important;color:var(--muted)!important;margin:0!important}
+.wk4-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-family:var(--sans)}
+.wk4-steps li{counter-increment:s;display:flex;flex-direction:column;gap:4px;padding:18px;background:var(--cream);border-radius:var(--r)}
+.wk4-steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:6px}
+.wk4-steps span{color:var(--ink2);font-size:15px;line-height:1.5}
+.wk4-pkgs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wk4-inc summary{cursor:pointer;font-weight:600;color:var(--green);margin-top:6px}
+.wk4-feats li div{display:flex;flex-direction:column;gap:2px}.wk4-feats li div span{font-size:14px;color:var(--ink2)}
+.wk3-projects h3 a{color:inherit}
+@media (max-width:1000px){.wk4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk4-pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}.wk4-viz{grid-template-columns:1fr}}
+@media (max-width:640px){.wk4-grid,.wk4-adgrid,.wk4-steps,.wk4-pkgs{grid-template-columns:1fr}.wk4-viz{padding:22px 18px}.wk4-viz-shots{padding-right:40px}.wk4-way{padding:18px}}
+@media (max-width:640px){.wk4 .wk3-hero-img{display:none}.wk4 .wk3-hero{padding-bottom:8px}}
