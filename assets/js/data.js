@@ -90,17 +90,34 @@ window.MVT = (() => {
   ];
 
   // All partners and adverts are sample placements for the prototype.
+  // Each listing has a specific business type (bizTypes below), optional search keywords, and area: 'valley' when it serves the wider Meon Valley.
   const partners = [
-    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink', village: 'Droxford', hours: 'Wed to Sun, 12 to 10pm', offer: 'Free dessert with Sunday lunch for supporters', featured: true },
-    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring', village: 'Droxford', hours: 'Mon to Sat, 8am to 5.30pm', offer: 'Winter car check £25' },
-    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts', village: 'Wickham', hours: 'Tue to Sat, 9am to 5pm', offer: 'Order wreaths by 18 Dec', featured: true },
-    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home', village: "Bishop's Waltham", hours: 'Mon to Fri, 8am to 6pm', offer: 'Free home survey' },
-    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
-    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', village: 'Wickham', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
-    { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
-    { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
-    { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
-    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', village: "Bishop's Waltham", hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
+    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink', type: 'restaurant', tags: 'sunday lunch roast dinner riverside dining', village: 'Droxford', hours: 'Wed to Sun, 12 to 10pm', offer: 'Free dessert with Sunday lunch for supporters', featured: true },
+    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring', type: 'garage', tags: 'mot service servicing repairs car mechanic tyres', village: 'Droxford', hours: 'Mon to Sat, 8am to 5.30pm', offer: 'Winter car check £25' },
+    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts', type: 'florist', tags: 'flowers bouquets wreaths weddings funerals', village: 'Wickham', hours: 'Tue to Sat, 9am to 5pm', offer: 'Order wreaths by 18 Dec', featured: true },
+    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home', type: 'builder', tags: 'building extensions renovations restoration loft conversions', village: "Bishop's Waltham", area: 'valley', hours: 'Mon to Fri, 8am to 6pm', offer: 'Free home survey' },
+    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', type: 'vet', tags: 'veterinary pets dogs cats horses equine emergency', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
+    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', type: 'accountant', tags: 'tax returns self-assessment bookkeeping payroll vat', village: 'Wickham', area: 'valley', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
+    { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', type: 'bakery', tags: 'bread sourdough cakes pastries', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
+    { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', type: 'pub', tags: 'pub food rooms accommodation quiz', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
+    { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', type: 'garden-centre', tags: 'plants gardening logs firewood christmas trees', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
+    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', type: 'charity', tags: 'food parcels donations volunteering support', village: "Bishop's Waltham", area: 'valley', hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
+    { name: 'Kingfisher Plumbing and Heating', line: 'Boilers, bathrooms and emergency call-outs', cat: 'Home', type: 'plumber', tags: 'plumbing heating boiler servicing bathrooms leaks', village: 'Soberton', area: 'valley', hours: 'Mon to Sat, 8am to 6pm', offer: '' },
+    { name: 'Brightwire Electrical', line: 'Rewiring, EV chargers and safety checks', cat: 'Home', type: 'electrician', tags: 'electrics rewiring ev charger lighting fuse board', village: 'Denmead', area: 'valley', hours: 'Mon to Fri, 8am to 5pm', offer: '' },
+    { name: 'The Old Forge Café', line: 'Breakfasts, light lunches and homemade cakes', cat: 'Food & drink', type: 'cafe', tags: 'coffee tea breakfast lunch cakes', village: 'Hambledon', hours: 'Tue to Sun, 8.30am to 4pm', offer: '' },
+    { name: 'The Hair Loft', line: 'Cuts, colour and blow-dries', cat: 'Services', type: 'hairdresser', tags: 'hair salon haircut barber colour', village: 'Waltham Chase', hours: 'Tue to Sat, 9am to 5.30pm', offer: '' },
+  ];
+
+  // Specific business types for the directory filter, grouped by guide. Only types with listings are offered to readers.
+  const bizTypes = [
+    { id: 'restaurant', name: 'Restaurants', one: 'restaurant', guide: 'food' }, { id: 'pub', name: 'Pubs', one: 'pub', guide: 'food' }, { id: 'cafe', name: 'Cafés', one: 'café', guide: 'food' },
+    { id: 'bakery', name: 'Bakeries', one: 'bakery', guide: 'food' }, { id: 'farm-shop', name: 'Farm shops', one: 'farm shop', guide: 'food' },
+    { id: 'builder', name: 'Builders', one: 'builder', guide: 'homes' }, { id: 'plumber', name: 'Plumbers', one: 'plumber', guide: 'homes' }, { id: 'electrician', name: 'Electricians', one: 'electrician', guide: 'homes' },
+    { id: 'garden-centre', name: 'Garden centres', one: 'garden centre', guide: 'homes' }, { id: 'gardener', name: 'Gardeners', one: 'gardener', guide: 'homes' },
+    { id: 'florist', name: 'Florists', one: 'florist', guide: 'shopping' }, { id: 'accountant', name: 'Accountants', one: 'accountant', guide: 'shopping' }, { id: 'garage', name: 'Garages', one: 'garage', guide: 'shopping' },
+    { id: 'hairdresser', name: 'Hairdressers', one: 'hairdresser', guide: 'shopping' }, { id: 'shop', name: 'Shops', one: 'shop', guide: 'shopping' },
+    { id: 'vet', name: 'Veterinary practices', one: 'vet', guide: 'health' }, { id: 'fitness', name: 'Fitness', one: 'gym', guide: 'health' },
+    { id: 'charity', name: 'Charities and community groups', one: 'charity', guide: '' },
   ];
 
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
@@ -374,5 +391,5 @@ window.MVT = (() => {
         title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
     ],
   };
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes };
 })();

@@ -1,5 +1,5 @@
 {
-const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts } = window.MVT;
+const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, bizTypes } = window.MVT;
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const TODAY = new Date(2026, 11, 9); // prototype "today", matches scraped content
@@ -548,29 +548,81 @@ function contactView() {
 const guideOf = p => guides.find(g => g.cats.includes(p.cat));
 const guideLive = g => partners.some(p => guideOf(p) === g);
 const mono = n => esc(n.split(' ').map(w => w[0]).join('').slice(0, 2));
-const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}"><span class="mono">${mono(p.name)}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li><li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note dev-only">Sample businesses for the prototype.</p>`;
+const typeOf = p => bizTypes.find(t => t.id === p.type);
+const fold = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '');
+const dirHay = p => { const t = typeOf(p), g = guideOf(p); return fold([p.name, p.line, p.tags, p.cat, p.village, p.offer, t && t.name, t && t.one, g && g.name, p.area === 'valley' ? 'meon valley' : ''].join(' ')); };
+const byName = (a, b) => a.name.localeCompare(b.name, 'en-GB', { sensitivity: 'base' });
+const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}${p.charity ? ' charity' : ''}" data-name="${esc(p.name)}" data-type="${esc(p.type || '')}" data-guide="${esc(guideOf(p)?.id || '')}" data-village="${esc(p.village)}" data-area="${p.area || ''}" data-q="${esc(dirHay(p))}"><span class="mono">${mono(p.name)}</span><div>${typeOf(p) ? `<p class="dir-type">${esc(typeOf(p).one.charAt(0).toUpperCase() + typeOf(p).one.slice(1))}</p>` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li>${p.area === 'valley' ? '<li>Serves the whole Meon Valley</li>' : ''}<li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note dev-only">Sample businesses for the prototype.</p>`;
+/* Directory search and filters (Guy, 10 Dec). Everything runs in the browser over the listings on the page; filters combine. */
+let dirState = { q: '', type: '', vil: '', sort: 'az' };
+function dirTools(g) {
+  const used = new Set(partners.map(p => p.type)), groups = [...guides.filter(x => !g || x === g).map(x => [x.name, x.id]), ...(g ? [] : [['Community', '']])];
+  const typeOpts = groups.map(([label, id]) => { const ts = bizTypes.filter(t => t.guide === id && used.has(t.id)); return ts.length ? `<optgroup label="${esc(label)}">${ts.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  return `<form class="dir-tools" role="search" aria-label="Search the business directory" onsubmit="return false">
+    <label class="dt-q"><span>Search</span><input type="search" id="dirQ" placeholder="Business name, service, trade or keyword" autocomplete="off"></label>
+    <label><span>Business type</span><select id="dirType"><option value="">All business types</option>${typeOpts}</select></label>
+    <label><span>Village or area</span><select id="dirVil"><option value="">All villages</option><option value="valley">Serving the whole Meon Valley</option><optgroup label="Villages">${villages.map(v => `<option>${esc(v)}</option>`).join('')}</optgroup></select></label>
+    <label><span>Sort by</span><select id="dirSort"><option value="az">Name A to Z</option><option value="za">Name Z to A</option></select></label>
+    <button type="button" class="btn-line sm" id="dirClear">Clear filters</button>
+  </form>
+  <p class="dir-count" id="dirCount" aria-live="polite"></p>
+  <div class="dir-empty" id="dirEmpty" hidden><p><b>No businesses match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-dirclear>clear the filters</button>.</p><p>Know a local business that should be here? <a href="#add-business" data-src="directory-search">Listing is free</a>.</p></div>`;
+}
+function dirFilter(save = true) {
+  const box = $('#dirList'); if (!box) return;
+  const q = $('#dirQ').value, type = $('#dirType').value, vil = $('#dirVil').value, sort = $('#dirSort').value, g = box.dataset.guide || '';
+  if (save) dirState = { q, type, vil, sort };
+  const words = fold(q).split(/\s+/).filter(Boolean), cards = [...box.querySelectorAll('.dir-card')];
+  let n = 0;
+  cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'en-GB', { sensitivity: 'base' }) * (sort === 'za' ? -1 : 1)).forEach(c => {
+    const d = c.dataset, ok = (!g || d.guide === g) && (!type || d.type === type) && (!vil || (vil === 'valley' ? d.area === 'valley' : d.village === vil || d.area === 'valley')) && words.every(w => d.q.includes(w));
+    c.hidden = !ok; if (ok) n++; c.parentNode.appendChild(c);
+  });
+  const gName = g ? guides.find(x => x.id === g)?.name : '', where = vil === 'valley' ? ' serving the whole Meon Valley' : vil ? ` in or serving ${vil}` : '';
+  $('#dirCount').textContent = `${n} ${n === 1 ? 'business' : 'businesses'}${gName ? ' in ' + gName : ''}${where}`;
+  $('#dirEmpty').hidden = n > 0;
+  $('#dirClear').disabled = !(q || type || vil || sort !== 'az' || g);
+}
+function dirInit() {
+  if (!$('#dirList')) return;
+  const ok = v => [...$('#dirType').options].some(o => o.value === v);
+  $('#dirQ').value = dirState.q; $('#dirType').value = ok(dirState.type) ? dirState.type : ''; $('#dirVil').value = dirState.vil; $('#dirSort').value = dirState.sort;
+  dirFilter();
+}
+let dirJump = false;
+function dirClear() {
+  dirState = { q: '', type: '', vil: '', sort: 'az' };
+  if ($('#dirList')?.dataset.guide) { dirJump = true; location.hash = '#discover-local'; } else { dirInit(); $('#dirQ').focus(); }
+}
+document.addEventListener('input', e => { if (e.target.id === 'dirQ') dirFilter(); });
+document.addEventListener('change', e => { if (['dirType', 'dirVil', 'dirSort'].includes(e.target.id)) dirFilter(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('#dirClear,[data-dirclear]')) { dirClear(); return; }
+  if (e.target.closest('#dl-guides .guide-chip')) dirJump = true;
+});
 const growCta = `<section class="w-sec two-up">
     <div class="sup-card"><h2>Add your business for free</h2><p>We&rsquo;re helping local businesses become easier to find. Free listings include your contact details, opening hours, areas served and a logo or photograph.</p><a class="btn-lime sm" href="#add-business" data-src="directory">Add your business for free</a></div>
     <div class="sup-card"><h2>Want more visibility?</h2><p>Enhanced profiles, advertising and partnerships help you reach more local people.</p><a class="btn-dark sm" href="#work-with-us">Explore more ways to grow your local presence</a></div>
   </section>`;
-function directoryView() {
-  const ads = S('DL-HUB');
-  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Discover local</p><h1>Discover local</h1><p class="lede">Helping local businesses thrive. Independent shops, trades, food and drink, services and things to do across the valley.</p>
+function directoryView(gid = '') {
+  const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Helping local businesses thrive. Independent shops, trades, food and drink, services and things to do across the valley.</p>
     <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore more ways to grow your local presence</a></p></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
-  ${ads.partner()}
-  <section class="w-sec">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length; return n ? `<a class="guide-chip" href="#g-${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${n} listing${n === 1 ? '' : 's'}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
-  <section class="two-col w-sec"><div>${wHead('Local business directory')}${dirCards(partners)}${ads.lb()}</div><aside class="rail">${ads.mrec()}</aside></section>
-  ${growCta}${ads.lb2()}</div>`;
+  ${ads.partner(ctx)}
+  <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
+  <section class="two-col w-sec" id="dl-directory"><div>${wHead(g ? `Local business directory: ${esc(g.name)}` : 'Local business directory')}${dirTools(g)}<div id="dirList" data-guide="${g ? g.id : ''}">${dirCards([...partners].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
+  ${growCta}${ads.lb2(ctx)}</div>`;
 }
 function guideView(id) {
   const g = guides.find(x => x.id === id); if (!g) return directoryView();
   const l = partners.filter(p => guideOf(p) === g), ads = S('DL-' + id.toUpperCase()), ctx = { guide: id };
-  if (!l.length && !preview()) return directoryView();
-  return `<div class="wrap">${!l.length ? `<p class="preview-note"><b>Preview of an unlaunched guide.</b> Readers don&rsquo;t see this page until businesses have listed.</p>` : ''}
+  if (l.length) return directoryView(id);
+  if (!preview()) return directoryView();
+  return `<div class="wrap"><p class="preview-note"><b>Preview of an unlaunched guide.</b> Readers don&rsquo;t see this page until businesses have listed.</p>
   <header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}</p><h1>${esc(g.name)}</h1><p>${esc(g.desc)} across the Meon Valley.</p></header>
   ${ads.partner(ctx)}
-  <section class="two-col w-sec"><div>${l.length ? dirCards(l) : '<div class="planned"><p>Listings will appear here.</p></div>'}${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
+  <section class="two-col w-sec"><div><div class="planned"><p>Listings will appear here.</p></div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
   ${growCta}${ads.lb2(ctx)}</div>`;
 }
 
@@ -882,7 +934,7 @@ const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, no) => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/vendor/leaflet/leaflet.css'; document.head.appendChild(css);
   const s = document.createElement('script'); s.src = 'assets/vendor/leaflet/leaflet.js'; s.onload = () => ok(window.L); s.onerror = no; document.head.appendChild(s);
 }));
-const loadMapData = () => mapDataP || (mapDataP = fetch('assets/data/meon-map.json').then(r => { if (!r.ok) throw new Error('map data'); return r.json(); }));
+const loadMapData = () => mapDataP || (mapDataP = fetch('assets/data/meon-map.json?v=22').then(r => { if (!r.ok) throw new Error('map data'); return r.json(); }));
 const coverageMap = (id, title = 'Map of the villages and towns we cover') => `<figure class="cov">
   <div class="cov-map" id="${id}" data-cov-map role="region" aria-label="${esc(title)}. Select a name to go to its page."></div>
   <figcaption class="cov-key" aria-hidden="true"><span><i class="k-our"></i>Villages and towns we cover</span><span><i class="k-par"></i>Their parishes</span><span><i class="k-oth"></i>Neighbouring towns</span><span><i class="k-riv"></i>River Meon</span></figcaption>
@@ -1211,6 +1263,7 @@ function render() {
   if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
   main.innerHTML = html;
   initMaps();
+  dirInit();
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
   $('#support-band').hidden = h === 'support' || h === 'about';
   const nk = NAV_OF(h); document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === nk); if (k === nk) el.setAttribute('aria-current', 'page'); });
@@ -1221,6 +1274,8 @@ function render() {
   document.title = t ? t + ' | Meon Valley Times' : h === 'moments' ? 'Meon Moments | Meon Valley Times' : 'Meon Valley Times';
   window.scrollTo(0, 0);
   if (h === 'share-moment') setTimeout(() => document.getElementById('mm-share')?.scrollIntoView(), 80);
+  if ((h.startsWith('g-') || dirJump) && $('#dl-guides')) setTimeout(() => $('#dl-guides').scrollIntoView(), 80);
+  dirJump = false;
   closeAll();
 }
 window.addEventListener('hashchange', render);

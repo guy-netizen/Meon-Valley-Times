@@ -52,6 +52,12 @@ All configured in `assets/js/data.js`; existing placement references are unchang
 - Base map: `assets/data/meon-map.json`. Coastline from OpenStreetMap land polygons (ODbL, attribution shown on the map), clipped and smoothed. River Meon is a simplified course through its source and mouth grid references (Wikipedia) and the villages it flows through; replace with OS Open Rivers geometry (free, OGL) before launch. Neighbouring towns from GeoNames (CC BY 4.0). Parish outlines: ONS Parishes and Non Civil Parished Areas (December 2024) Boundaries EW BGC (Open Government Licence v3.0, contains OS data); the 17 parishes containing our 21 communities are tinted, neighbours outlined. Newtown sits in Soberton parish; Shirrell Heath and Waltham Chase in Shedfield; Corhampton and Meonstoke share one parish.
 - The village list matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
 
+## Discover local: directory search (10 Dec)
+
+Above the Local business directory listings: search (name, service, trade or keyword, accent-insensitive), business type (specific types from `MVT.bizTypes`, grouped by guide; only types with listings are offered), village or area (a village shows businesses based there plus those with `area: 'valley'`; "Serving the whole Meon Valley" shows only those), sort A to Z (default) or Z to A, Clear filters, and a live results count. All filters combine and run in the browser. The four guides above now filter the directory in place: `#g-<guide>` renders Discover local with that guide applied (and its DL-<GUIDE> placements), and tapping the active guide shows all again. Free listings and enhanced profiles are both searchable and keep their styling. Each listing has `type`, `tags` (search keywords) and optional `area`. Four fictional sample listings were added (plumber, electrician, café, hairdresser).
+
+The service worker now fetches `.json` data network first, and the map data URL is versioned, so map changes show without a second reload.
+
 ## Meon Moments (10 Dec)
 
 "Celebrating valley life, one little moment at a time." A space for reader thank-yous, proud moments, milestones, tributes and everyday moments, in five categories: Meon Thanks, Proud moments, Life's milestones, Remembering and Just because. It is not a news category. Community heroes was removed (Guy, 10 Dec) to avoid confusion with the separate Meon Valley Heroes campaign, which has its own nomination process and partnerships.
