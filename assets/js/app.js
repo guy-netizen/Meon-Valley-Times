@@ -878,7 +878,7 @@ const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, no) => {
 const loadMapData = () => mapDataP || (mapDataP = fetch('assets/data/meon-map.json').then(r => { if (!r.ok) throw new Error('map data'); return r.json(); }));
 const coverageMap = (id, title = 'Map of the villages and towns we cover') => `<figure class="cov">
   <div class="cov-map" id="${id}" data-cov-map role="region" aria-label="${esc(title)}. Select a name to go to its page."></div>
-  <figcaption class="cov-key" aria-hidden="true"><span><i class="k-our"></i>Villages and towns we cover</span><span><i class="k-oth"></i>Neighbouring towns</span><span><i class="k-riv"></i>River Meon</span></figcaption>
+  <figcaption class="cov-key" aria-hidden="true"><span><i class="k-our"></i>Villages and towns we cover</span><span><i class="k-par"></i>Their parishes</span><span><i class="k-oth"></i>Neighbouring towns</span><span><i class="k-riv"></i>River Meon</span></figcaption>
   <nav class="cov-list" aria-label="Villages and towns we cover, A to Z"><h3>Villages and towns A to Z</h3><ul>${[...villages].sort((a, b) => a.localeCompare(b)).map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul></nav></figure>`;
 
 // Smooth a line through points (Catmull-Rom), so the river reads as a river rather than a zigzag.
@@ -895,15 +895,26 @@ function initMaps() {
 function buildMap(L, D, el) {
   const touch = L.Browser.mobile;
   const map = L.map(el, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, zoomDelta: 0.5, maxZoom: 14, attributionControl: true });
-  map.attributionControl.setPrefix(false).addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
+  map.attributionControl.setPrefix(false).addAttribution('Parish boundaries: <a href="https://geoportal.statistics.gov.uk/">ONS</a>, OGL v3.0. Contains OS data &copy; Crown copyright and database right 2024. Coastline &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
   L.polygon(D.land, { color: '#c9cfbf', weight: 1, fillColor: '#f6f3ea', fillOpacity: 1, interactive: false }).addTo(map);
+  // Parish outlines (ONS, Open Government Licence). The parishes of the communities we cover are tinted;
+  // neighbouring parishes are outlined only, so the map has texture without competing with our villages.
+  const TINTS = ['#e4ecd0', '#f1e8cf', '#dbe6d6', '#ece3d9'];
+  (D.parishes || []).forEach(q => {
+    const pg = L.polygon(q.g, q.o ? { color: '#8e9a62', weight: 1.3, opacity: 0.9, fillColor: TINTS[q.c % TINTS.length], fillOpacity: 1, interactive: true }
+      : { color: '#d3cbb5', weight: 0.8, opacity: 1, fillColor: '#f6f3ea', fillOpacity: 1, interactive: false }).addTo(map);
+    if (q.o) {
+      pg.bindTooltip(`Parish of ${esc(q.n)}`, { sticky: true, direction: 'top', className: 'cm-ptip', opacity: 1 });
+      pg.on('mouseover', () => pg.setStyle({ fillColor: '#d6e4a8' })).on('mouseout', () => pg.setStyle({ fillColor: TINTS[q.c % TINTS.length] }));
+    }
+  });
   const river = smoothLine(D.river);
   L.polyline(river, { color: '#f6f3ea', weight: 7, opacity: 1, interactive: false }).addTo(map);
   L.polyline(river, { color: '#4c8db6', weight: 2.6, opacity: 1, lineCap: 'round', interactive: false }).addTo(map);
   const icon = html => L.divIcon({ className: 'cm-icon', html, iconSize: [0, 0], iconAnchor: [0, 0] });
   // Neighbouring towns: quieter, not links, hidden where they would collide with our labels.
   const towns = D.towns.map(([n, lat, lng]) => { const m = L.marker([lat, lng], { icon: icon(`<span class="cm-t" aria-hidden="true"><i class="cm-tdot"></i><span class="cm-lab">${esc(n)}</span></span>`), keyboard: false, interactive: false, zIndexOffset: -100 }).addTo(map); return { m, ll: L.latLng(lat, lng) }; });
-  (D.water || []).forEach(([n, lat, lng]) => L.marker([lat, lng], { icon: icon(`<span class="cm-water" aria-hidden="true">${esc(n)}</span>`), keyboard: false, interactive: false, zIndexOffset: -200 }).addTo(map));
+  const waters = (D.water || []).map(([n, lat, lng]) => L.marker([lat, lng], { icon: icon(`<span class="cm-water" aria-hidden="true">${esc(n)}</span>`), keyboard: false, interactive: false, zIndexOffset: -200 }).addTo(map));
   const rl = L.marker(river[Math.round(river.length * 0.9)], { icon: icon('<span class="cm-riv" aria-hidden="true">River Meon</span>'), keyboard: false, interactive: false }).addTo(map);
   // Our 21 communities, A to Z so the tab order follows the list below.
   const V = [...villages].sort((a, b) => a.localeCompare(b)).filter(v => MVT.villageGeo[v]).map(v => {
@@ -948,6 +959,8 @@ function buildMap(L, D, el) {
       ln.setAttribute('x1', lead ? (best.ax - o.p.x) * 5 / d : 0); ln.setAttribute('y1', lead ? (best.ay - o.p.y) * 5 / d : 0);
       ln.setAttribute('x2', lead ? best.ax - o.p.x : 0); ln.setAttribute('y2', lead ? best.ay - o.p.y : 0);
     });
+    // Water names only when they fit inside the map.
+    waters.forEach(w => { const e = w.getElement()?.firstChild; if (!e) return; const p = map.latLngToContainerPoint(w.getLatLng()), hw = e.offsetWidth / 2; e.style.visibility = p.x - hw < 4 || p.x + hw > size.x - 4 || p.y < 8 || p.y > size.y - 8 ? 'hidden' : ''; });
     // Neighbouring towns only where there is room.
     towns.forEach(t => {
       const s = t.m.getElement()?.firstChild; if (!s) return; const lab = s.querySelector('.cm-lab'), p = map.latLngToContainerPoint(t.ll), w = lab.offsetWidth, h = lab.offsetHeight;
