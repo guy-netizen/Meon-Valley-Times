@@ -71,11 +71,12 @@ const CT = {
   news: { n: 'Community news', h: 'Clubs, schools, churches, groups and good news from your village.', m: 'Your news', b: 'Send your news' },
   letter: { n: 'Letter to the editor', h: 'Have your say on a local issue. Letters may be edited for length.', m: 'Your letter', b: 'Send your letter' },
   event: { n: 'Event listing', h: 'Listing a community event in What&rsquo;s on is free.', m: 'Short description', b: 'Send your event' },
+  moment: { n: 'Moment', h: 'Thank someone, celebrate a milestone, remember someone special or share something that made you smile.', m: 'Your moment', b: 'Share your moment' },
   photo: { n: 'Photograph', h: 'Tell us where and when it was taken. We&rsquo;ll credit you if we use it.', m: 'Where and when was it taken?', b: 'Send your photograph' },
 };
 const CT_ONLY = { event: ['event'], photo: ['news', 'event', 'photo', 'letter', 'tip'] };
 let cfN = 0;
-const contribForm = (type = 'news', { types = Object.keys(CT), topic = '' } = {}) => {
+const contribForm = (type = 'news', { types = Object.keys(CT).filter(k => k !== 'moment'), topic = '' } = {}) => {
   const i = 'cf' + (++cfN), c = CT[type], only = (k, h) => `data-only="${CT_ONLY[k].join(' ')}"${CT_ONLY[k].includes(type) ? '' : ' hidden'}`;
   const dis = k => CT_ONLY[k].includes(type) ? '' : ' disabled';
   return `<form class="cf" data-contrib data-type="${type}" name="reader-contribution" method="POST" enctype="multipart/form-data" novalidate>
@@ -86,6 +87,9 @@ const contribForm = (type = 'news', { types = Object.keys(CT), topic = '' } = {}
     <div class="cf-f"><label for="${i}n">Your name</label><input id="${i}n" name="name" required autocomplete="name"></div>
     <div class="cf-f"><label for="${i}e">Email address <span>(so we can reply)</span></label><input id="${i}e" name="email" type="email" required autocomplete="email"></div>
     <div class="cf-f"><label for="${i}v">Village or town</label><select id="${i}v" name="village"><option value="">Choose</option>${villages.map(v => `<option${v === village ? ' selected' : ''}>${esc(v)}</option>`).join('')}<option>Elsewhere</option></select></div>
+    ${type === 'moment' ? `<div class="cf-f"><label for="${i}k">Type of moment</label><select id="${i}k" name="moment-type" required><option value="">Choose</option>${MVT.moments.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+    <div class="cf-f"><label for="${i}s">Sign it from <span>(for example, Ellie, Bishop&rsquo;s Waltham)</span></label><input id="${i}s" name="signed"></div>
+    <div class="cf-f cf-wide"><label for="${i}t">A short headline <span>(optional)</span></label><input id="${i}t" name="headline"></div>` : ''}
     <div class="cf-f" ${only('event')}><label for="${i}t">Event name</label><input id="${i}t" name="event-name" required${dis('event')}></div>
     <div class="cf-f" ${only('event')}><label for="${i}d">Date</label><input id="${i}d" name="event-date" type="date" required${dis('event')}></div>
     <div class="cf-f" ${only('event')}><label for="${i}h">Start time <span>(optional)</span></label><input id="${i}h" name="event-time" type="time"${dis('event')}></div>
@@ -234,6 +238,8 @@ function home() {
       ${wHead('<span id="hGood">Good news</span>', '#t-good-news')}
       <div class="grid4 cards-soft">${good.map(a => card(a)).join('')}</div>
     </section>
+
+    ${momentsHome()}
 
     <section class="w-sec w-events" aria-labelledby="hEv">
       ${wHead('<span id="hEv">Upcoming events</span>', '#whats-on', '<div class="car-ctl"><button data-car="-1" aria-label="Previous">&lsaquo;</button><button data-car="1" aria-label="Next">&rsaquo;</button></div>', "What's on")}
@@ -479,17 +485,18 @@ function campaignView(id) {
 
 /* ---------- Commercial inventory (for Andrea and the partnership visualiser) ---------- */
 function inventoryView(sec = 'home') {
-  const F = ADS.formats, secs = [['home', 'Homepage'], ['article', 'Articles'], ['news', 'News sections'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local'], ['campaigns', 'Seasonal campaigns']];
+  const F = ADS.formats, secs = [['home', 'Homepage'], ['article', 'Articles'], ['news', 'News sections'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local'], ['moments', 'Meon Moments'], ['campaigns', 'Seasonal campaigns']];
   const bookedOn = id => ADS.bookings.filter(b => b.placements.includes(id));
   const live = b => b.active && b.start <= TODAY_S && TODAY_S <= b.end;
   const rows = ADS.placements.filter(p => p.section === sec);
   const status = p => { const bs = bookedOn(p.id).filter(live); return bs.length ? `<span class="st on">Booked</span> ${bs.map(b => esc(b.advertiser)).join(', ')}` : p.house ? `<span class="st house">House promotion</span> ${p.house}` : '<span class="st">Available</span>'; };
-  const view = p => p.campaign ? '#c-' + p.campaign : p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
+  const view = p => p.section === 'moments' ? '#moments' : p.campaign ? '#c-' + p.campaign : p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
   const tree = [
-    ['Home', '#home', 'live', ['Latest news', 'News in brief', 'Most read', 'In the Spotlight', 'Local life highlights', 'Village discovery', 'Upcoming events', 'Discover local', 'Newsletter registration', 'Reader contribution invitations']],
+    ['Home', '#home', 'live', ['Latest news', 'News in brief', 'Most read', 'In the Spotlight', 'Local life highlights', 'Village discovery', 'Meon Moments', 'Upcoming events', 'Discover local', 'Newsletter registration', 'Reader contribution invitations']],
     ['News', '#news', 'live', sections.filter(s => !s.hidden).map(s => s.name)],
     ['Our villages', '#villages', 'live', [...villages, 'Village in focus (in development)']],
     ['Local life', '#local-life', 'live', themes.map(t => t.name + (liveThemes().includes(t) ? '' : ' (in development)'))],
+    ['Meon Moments', '#moments', 'live', [...MVT.moments.categories.map(c => plain(c.name)), 'Share your moment (moderated)', 'Founding supporter']],
     ["What's on", '#whats-on', 'live', ['Events calendar', 'Upcoming events', 'Seasonal events', 'Submit an event', 'Featured events']],
     ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
   ];
@@ -1054,9 +1061,89 @@ function appView() {
   return pg.page('Get the app', 'Get the Meon Valley Times app', ios ? 'Add the Meon Valley Times to your home screen in three taps.' : 'Local news one tap from your home screen. Free, with no app store needed.', main, pg.side([['app-why', 'Why install it?'], ['app-iphone', 'iPhone or iPad'], ['app-android', 'Android'], ['app-desktop', 'Computer']], box));
 }
 
+/* ---------- Meon Moments: "Celebrating valley life, one little moment at a time." ----------
+   Reader thank-yous, milestones, achievements and tributes. Every moment is moderated before it
+   appears: no automatic publishing, no comments, no accounts. One founding supporter (MOMENTS-PARTNER);
+   no display advertising on the feature. #moments (landing), #m-<id> (one moment, for sharing),
+   #share-moment (landing, scrolled to the submission form). */
+const MM = () => MVT.moments;
+const mmCat = id => MM().categories.find(c => c.id === id);
+const mmSorted = () => [...MM().items].sort((a, b) => b.date.localeCompare(a.date));
+const mmDate = d => `${+d.slice(8, 10)} ${MONTHS_L[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const plain = h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; };
+const mmUrl = m => location.href.split('#')[0] + '#m-' + m.id;
+const mmShare = m => { const u = encodeURIComponent(mmUrl(m)), t = encodeURIComponent(plain(m.title) + ' | Meon Moments');
+  return `<details class="mm-share"><summary>Share<span class="vh"> this moment</span></summary><div class="mm-share-menu">
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/intent/post?url=${u}&amp;text=${t}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${esc(mmUrl(m))}">Copy link</button></div></details>`; };
+const mmCard = (m, big = false) => `<article class="mm-card mm-c-${m.cat}${m.img ? ' has-img' : ''}${big ? ' big' : ''}" data-cat="${m.cat}" data-village="${esc(m.village)}">
+  ${m.img ? `<a class="mm-img" href="#m-${m.id}" tabindex="-1"><img src="${P(m.img)}" alt="${esc(m.alt || '')}" loading="lazy"></a>` : ''}
+  <div class="mm-body"><p class="mm-cat"><span>${mmCat(m.cat).name}</span></p>
+    <h3>${big ? m.title : `<a href="#m-${m.id}">${m.title}</a>`}</h3><p class="mm-text">${m.text}</p><p class="mm-from">${m.from}</p>
+    <div class="mm-meta"><span class="mm-vil">${esc(m.village)}</span><time datetime="${m.date}">${mmDate(m.date)}</time>${mmShare(m)}</div>
+    ${m.example ? '<p class="dev-only mm-ex">Fictional example moment, written to demonstrate the layout.</p>' : ''}</div></article>`;
+// The founding supporter: full recognition on the landing page, a credit line elsewhere. Same placement.
+function momentsPartner(compact = false) {
+  const pl = plOf('MOMENTS-PARTNER'); if (!pl) return '';
+  const b = pickBooking(pl, eligible(pl, {}).filter(x => x.kind === 'partner' && !usedAdv.has(x.advertiser)));
+  if (!b) return preview() && !compact ? `<div class="partner-box pb-empty" data-placement="MOMENTS-PARTNER"><span><b>MOMENTS-PARTNER</b> · founding supporter · available</span>${invTag(pl, 'unsold, collapses')}</div>` : '';
+  usedAdv.add(b.advertiser); const n = esc(b.advertiser);
+  if (compact) return `<p class="mm-credit" data-placement="MOMENTS-PARTNER" data-booking="${b.id}">Meon Moments is proudly supported by <a href="${esc(b.url)}" rel="sponsored noopener">${n}</a>.${b.sample ? '<span class="cr-sample-inline">Illustrative sample</span>' : ''}</p>`;
+  return `<aside class="mm-partner" data-placement="MOMENTS-PARTNER" data-booking="${b.id}" aria-label="Founding supporter">
+    <div class="pb-logo tone-${b.logo.tone}" role="img" aria-label="${n} logo"><b>${esc(b.logo.text)}</b><small>${esc(b.logo.sub)}</small></div>
+    <div class="mm-p-txt"><p class="pb-label">Supported by <b>${n}</b></p><p>Meon Moments is proudly supported by ${n}, helping us celebrate the people and communities that make the Meon Valley special.</p>
+    <p class="pb-note">Our supporters have no say over which moments we publish. <a href="#work-with-us">About partnerships</a></p></div>
+    <a class="btn-line sm" href="${esc(b.url)}" rel="sponsored noopener">Visit ${n}</a>${b.sample ? '<span class="cr-sample">Illustrative sample</span>' : ''}${invTag(pl, 'booked: ' + n)}</aside>`;
+}
+function momentsView() {
+  const M = MM(), items = mmSorted();
+  return `<div class="wrap mm-page"><header class="mm-hero"><div class="mm-hero-txt"><p class="crumb"><a href="#home">Home</a> &rsaquo; Meon Moments</p>
+    <h1>Meon Moments</h1><p class="mm-strap">${M.strap}</p>
+    <div class="mm-intro"><p>Life isn&rsquo;t always about the big headlines. Sometimes it&rsquo;s the little things that matter most.</p>
+    <p>Perhaps someone returned your lost wallet, a neighbour went out of their way to help, your dog won first prize at the village show or someone special is celebrating a milestone.</p>
+    <p>Whatever your moment, we&rsquo;d love to hear about it.</p><p class="mm-space">This is your space to celebrate, thank, recognise and remember.</p></div>
+    <p class="pg-btns"><a class="btn-dark" href="#mm-share" data-jump="mm-share">Share your moment</a></p></div>
+    ${photo('moment-anniversary', 'A couple in their late seventies laughing together over tea and cake in a cottage garden', 'mm-hero-img')}</header>
+  ${momentsPartner()}
+  <section class="w-sec mm-list" aria-label="Moments">
+    <div class="mm-filters"><div class="mm-chips" role="group" aria-label="Filter by type of moment"><button type="button" class="chip" data-mmcat="" aria-pressed="true">All moments</button>${M.categories.map(c => `<button type="button" class="chip mm-chip mm-c-${c.id}" data-mmcat="${c.id}" aria-pressed="false">${c.name}</button>`).join('')}</div>
+      <label class="mm-vsel"><span>Village</span><select id="mmVillage"><option value="">All villages</option>${villages.map(v => `<option>${esc(v)}</option>`).join('')}</select></label></div>
+    <p class="mm-count" role="status" aria-live="polite">${items.length} moments</p>
+    <div class="mm-grid">${items.map(m => mmCard(m)).join('')}</div>
+    <div class="mm-none" hidden><p>No moments here yet.</p><a class="btn-line sm" href="#mm-share" data-jump="mm-share">Be the first to share one</a></div></section>
+  <section class="w-sec mm-submit" id="mm-share">${wHead('Share your moment')}<div class="mm-submit-in">
+    <div class="mm-submit-txt"><p>Thank someone, celebrate a milestone, remember someone special or share something that made you smile.</p>
+      <dl class="mm-catlist">${M.categories.map(c => `<div class="mm-c-${c.id}"><dt>${c.name}</dt><dd>${c.desc}</dd></div>`).join('')}</dl>
+      <p class="mm-mod">Every moment is read by our team before it appears, and we may edit it for length or clarity. Sharing a moment is free.</p>
+      <div class="tally-note dev-only"><b>Tally form placeholder</b><span>The dedicated Meon Moments Tally form will sit here, feeding the Airtable MVT community content hub, where the newsroom moderates each moment before publication. The form beside this shows the fields it will collect.</span></div></div>
+    <div class="cf-panel">${contribForm('moment', { types: ['moment'], topic: 'Meon Moments' })}</div></div></section></div>`;
+}
+function momentView(id) {
+  const m = MM().items.find(x => x.id === id); if (!m) return momentsView();
+  const same = mmSorted().filter(x => x !== m && x.cat === m.cat), more = [...same, ...mmSorted().filter(x => x !== m && x.cat !== m.cat)].slice(0, 3);
+  return `<div class="wrap mm-page mm-single"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#moments">Meon Moments</a> &rsaquo; ${mmCat(m.cat).name}</p>
+    <div class="mm-one">${mmCard(m, true)}</div>${momentsPartner(true)}
+    <p class="pg-btns mm-one-btns"><a class="btn-dark" href="#share-moment">Share your moment</a><a class="btn-line" href="#moments">See all Meon Moments</a></p>
+    <section class="w-sec">${wHead('More Meon Moments', '#moments', '', 'See all')}<div class="mm-grid">${more.map(x => mmCard(x)).join('')}</div></section></div>`;
+}
+const momentsHome = () => `<section class="w-sec mm-home" aria-labelledby="hMm"><div class="mm-home-head">
+    <div><p class="eyebrow">Meon Moments</p><h2 id="hMm"><a href="#moments">${MM().strap}</a></h2><p>Thank-yous, milestones, proud moments and tributes from across the valley.</p></div>
+    <p class="pg-btns"><a class="btn-dark sm" href="#share-moment">Share your moment</a><a class="btn-line sm" href="#moments">See all moments</a></p></div>
+  <div class="mm-grid mm-grid-home">${mmSorted().slice(0, 4).map(m => mmCard(m)).join('')}</div>${momentsPartner(true)}</section>`;
+function mmFilter() {
+  const pg = main.querySelector('.mm-list'); if (!pg) return;
+  const cat = pg.querySelector('[data-mmcat][aria-pressed="true"]')?.dataset.mmcat || '', v = $('#mmVillage')?.value || '';
+  let n = 0; pg.querySelectorAll('.mm-card').forEach(c => { const on = (!cat || c.dataset.cat === cat) && (!v || c.dataset.village === v); c.hidden = !on; n += on; });
+  pg.querySelector('.mm-count').textContent = `${n} ${n === 1 ? 'moment' : 'moments'}`; pg.querySelector('.mm-none').hidden = n > 0;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-mmcat]'); if (c) { c.parentNode.querySelectorAll('[data-mmcat]').forEach(b => b.setAttribute('aria-pressed', b === c)); mmFilter(); return; }
+  const k = e.target.closest('[data-copy]'); if (k) { navigator.clipboard?.writeText(k.dataset.copy).then(() => toast('Link copied'), () => toast('Copy the address bar to share')); k.closest('details')?.removeAttribute('open'); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'mmVillage') mmFilter(); });
+
 /* ---------- Chrome: nav, menu, footer ---------- */
-const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
+const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['moments', 'Meon Moments'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
+const NAV_OF = h => h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
@@ -1064,12 +1151,13 @@ $('#drawerBody').innerHTML = `
   <h3>News categories</h3><ul class="vgrid">${sections.filter(s => !s.hidden && s.id !== 'news').map(s => `<li><a href="#s-${s.id}">${s.name}</a></li>`).join('')}</ul>
   <h3>Our villages</h3><ul class="vgrid">${villages.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul>
   <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}<li><a href="#photography">Photography</a></li><li><a href="#village-in-focus">Village in focus</a></li></ul>
+  <h3>Meon Moments</h3><ul><li><a href="#moments">All moments</a></li><li><a href="#share-moment">Share your moment</a></li></ul>
   <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#app" data-install>Get the app</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
   ['Our villages', [...areas.map(x => [x.name, '#villages']), ['All 21 villages', '#villages']]],
-  ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
+  ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Meon Moments', '#moments'], ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
   ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', '#add-business'], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
   ['About', [['About us', '#about'], ['Editorial guidelines', contacts.guidelines], ['Support MVT', '#support'], ['Newsletter', '#newsletter'], ['Contact', '#contact']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
@@ -1101,6 +1189,8 @@ function render() {
   else if (h === 'photography') html = photographyView();
   else if (h === 'village-in-focus') html = vifView();
   else if (h.startsWith('c-')) html = campaignView(h.slice(2));
+  else if (h === 'moments' || h === 'share-moment') html = momentsView();
+  else if (h.startsWith('m-')) html = momentView(h.slice(2));
   else if (h === 'whats-on') html = eventsView();
   else if (h === 'saved') html = savedView();
   else if (h === 'app') html = appView();
@@ -1128,8 +1218,9 @@ function render() {
   if (cur && sl.scrollWidth > sl.clientWidth) { const l = cur.offsetLeft - sl.offsetLeft; if (l < sl.scrollLeft || l + cur.offsetWidth > sl.scrollLeft + sl.clientWidth) sl.scrollLeft = l - 24; }
   navFade();
   const t = h.startsWith('a-') ? byId(h.slice(2))?.title : null;
-  document.title = t ? t + ' | Meon Valley Times' : 'Meon Valley Times';
+  document.title = t ? t + ' | Meon Valley Times' : h === 'moments' ? 'Meon Moments | Meon Valley Times' : 'Meon Valley Times';
   window.scrollTo(0, 0);
+  if (h === 'share-moment') setTimeout(() => document.getElementById('mm-share')?.scrollIntoView(), 80);
   closeAll();
 }
 window.addEventListener('hashchange', render);

@@ -338,5 +338,42 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body };
+
+  /* ---------- Meon Moments: "Celebrating valley life, one little moment at a time." ----------
+     Short reader messages: thanks, achievements, milestones, tributes. Not a news category.
+     Every moment is moderated by the newsroom before it appears; there is no automatic publishing,
+     commenting or reader account. Submissions will come from a Tally form feeding the Airtable
+     community content hub (tally: null until it exists).
+     The example moments below are FICTIONAL, written to demonstrate the layout (example: true). */
+  const moments = {
+    strap: 'Celebrating valley life, one little moment at a time.',
+    tally: null,
+    categories: [
+      { id: 'thanks', name: 'Meon Thanks', desc: 'Acts of kindness, thank-yous and good deeds.' },
+      { id: 'proud', name: 'Proud moments', desc: 'Achievements, sporting and school successes, and prize-winning pets.' },
+      { id: 'milestones', name: 'Life&rsquo;s milestones', desc: 'Births, birthdays, engagements, weddings and anniversaries.' },
+      { id: 'remembering', name: 'Remembering', desc: 'Personal tributes, remembrance messages and celebrating lives.' },
+      { id: 'just-because', name: 'Just because', desc: 'Everyday moments that made someone smile.' },
+      { id: 'heroes', name: 'Community heroes', desc: 'People who quietly make a difference.' },
+    ],
+    items: [
+      { id: 'lost-keys', cat: 'thanks', village: "Bishop's Waltham", date: '2026-12-08', img: 'moment-keys', alt: 'An older man handing a bunch of keys back to a smiling young woman at a cottage door',
+        title: 'Thank you for bringing my keys home', text: 'To the kind gentleman who found my keys by the bus stop on Tuesday and walked them all the way round to my door: you saved my day, and probably my week. I didn&rsquo;t catch your name, but I hope you see this. Thank you.', from: 'Ellie, Bishop&rsquo;s Waltham', example: true },
+      { id: 'bramble', cat: 'proud', village: 'Droxford', date: '2026-12-06', img: 'moment-dog', alt: 'A woman kneeling beside her springer spaniel, which wears a red first-prize rosette',
+        title: 'Bramble takes first prize', text: 'Our rescue springer, Bramble, won Best in Show at the winter dog show. Two years ago she was too nervous to leave the house. We couldn&rsquo;t be prouder of her, and she&rsquo;s been very smug about her rosette ever since.', from: 'The Harris family, Droxford', example: true },
+      { id: 'diamond-anniversary', cat: 'milestones', village: 'Wickham', date: '2026-12-05', img: 'moment-anniversary', alt: 'A couple in their late seventies laughing together over tea and cake in a cottage garden',
+        title: 'Sixty years: happy diamond anniversary, Pat and Ken', text: 'Married at St Nicholas&rsquo; on a snowy December morning in 1966, and still making each other laugh every day. Happy anniversary to the best mum and dad, nan and grandad. All our love.', from: 'Your children and grandchildren', example: true },
+      { id: 'bulb-planter', cat: 'heroes', village: 'Soberton', date: '2026-12-03', img: 'moment-volunteer', alt: 'A smiling volunteer in a high-visibility vest planting bulbs on a village verge',
+        title: 'Margaret, our bulb-planting hero', text: 'For the third autumn running, Margaret has planted bulbs along the verges on her own time and with her own trowel, over two thousand this year. Come spring, the whole village will see what she&rsquo;s been up to. Thank you, Margaret.', from: 'Your neighbours in Soberton', example: true },
+      { id: 'remembering-joan', cat: 'remembering', village: 'West Meon', date: '2026-12-01', img: null,
+        title: 'Remembering Joan', text: 'Joan loved her garden, the church choir and a proper cup of tea. For forty years she welcomed everyone to the Thursday coffee morning as if they were family. We miss her laugh and her lemon drizzle. Remembered with love.', from: 'Friends at the Thursday coffee morning', example: true },
+      { id: 'carol-singers', cat: 'just-because', village: 'Hambledon', date: '2026-12-07', img: null,
+        title: 'Carols at the window', text: 'To the children who sang carols outside our window on Sunday evening: my husband hasn&rsquo;t been well enough to get out this winter, and you brought Christmas to us. We&rsquo;re still humming.', from: 'Ann, Hambledon', example: true },
+      { id: 'welcome-isla', cat: 'milestones', village: 'Swanmore', date: '2026-11-28', img: null,
+        title: 'Welcome to the world, Isla', text: 'Isla arrived on 21 November weighing 7lb 2oz, and has already wrapped her big brother round her little finger. Thank you to the midwives and to everyone who has dropped round with meals.', from: 'Sophie and Tom, Swanmore', example: true },
+      { id: 'roadside-help', cat: 'thanks', village: 'Denmead', date: '2026-11-30', img: null,
+        title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
+    ],
+  };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments };
 })();

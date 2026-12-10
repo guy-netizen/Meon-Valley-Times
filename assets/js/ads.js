@@ -72,6 +72,10 @@ window.MVT_ADS = (() => {
   add('VIL-HUB-LB', { name: 'Our villages: banner', page: 'Our villages', section: 'villages', position: 'Below the list of villages', format: 'leaderboard', house: 'listing' });
   add('VIF-PARTNER', { name: 'Village in focus: partner', page: 'Village in focus', section: 'villages', position: 'With each Village in focus feature', format: 'partner', type: 'exclusive' });
 
+  // Meon Moments: one founding supporter, recognised under the introduction and credited in the homepage feature.
+  // A community contribution, not display advertising: no banners or rectangles on Meon Moments.
+  add('MOMENTS-PARTNER', { name: 'Meon Moments: founding supporter', page: 'Meon Moments', section: 'moments', position: 'Under the Meon Moments introduction, with a credit line in the homepage Meon Moments feature', format: 'partner', type: 'exclusive' });
+
   // Calendar photography competition: category and prize partners (the headline partner is LL-CALENDAR-PARTNER)
   for (const [k, n] of [['U16', 'Under-16 category partner'], ['16PLUS', 'Age 16 and over category partner'], ['PRIZE', 'Prize partner']])
     add(`LL-CALENDAR-${k}-PARTNER`, { name: `Calendar competition: ${n}`, page: SITE.themes.find(t => t.id === 'calendar').name, section: 'local-life', position: k === 'PRIZE' ? 'With the prizes' : 'With the category details', format: 'partner', type: 'exclusive', theme: 'calendar' });
@@ -115,6 +119,7 @@ window.MVT_ADS = (() => {
     b({ id: 'PT-006', kind: 'partner', label: 'Supported by', advertiser: 'Meon Accountancy', placements: ['DL-HUB-PARTNER'], logo: { text: 'Meon Accountancy', sub: 'Wickham', tone: 'navy' }, desc: 'Accountants to local sole traders and family firms.' }),
     b({ id: 'PT-007', kind: 'partner', label: 'Supported by', advertiser: 'Hillside Builders', placements: ['VIF-PARTNER'], logo: { text: 'Hillside Builders', sub: "Bishop's Waltham", tone: 'slate' }, desc: 'Builders restoring flint and brick homes across the valley.' }),
     b({ id: 'PT-008', kind: 'partner', label: 'Supported by', advertiser: 'The Drovers Arms', placements: ['CAMP-CHRISTMAS-DINING-PARTNER'], start: '2026-11-01', end: '2026-12-31', logo: { text: 'The Drovers Arms', sub: 'West Meon', tone: 'olive' }, desc: 'Village pub serving Christmas lunches through December.' }),
+    b({ id: 'PT-009', kind: 'partner', label: 'Supported by', advertiser: 'Valley Vets', placements: ['MOMENTS-PARTNER'], start: '2026-12-01', end: '2027-11-30', logo: { text: 'Valley Vets', sub: 'Swanmore', tone: 'navy' }, desc: 'Founding supporter of Meon Moments.' }),
   ];
 
   const house = {

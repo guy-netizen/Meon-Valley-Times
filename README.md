@@ -52,6 +52,17 @@ All configured in `assets/js/data.js`; existing placement references are unchang
 - Base map: `assets/data/meon-map.json`. Coastline from OpenStreetMap land polygons (ODbL, attribution shown on the map), clipped and smoothed. River Meon is a simplified course through its source and mouth grid references (Wikipedia) and the villages it flows through; replace with OS Open Rivers geometry (free, OGL) before launch. Neighbouring towns from GeoNames (CC BY 4.0). Parish outlines: ONS Parishes and Non Civil Parished Areas (December 2024) Boundaries EW BGC (Open Government Licence v3.0, contains OS data); the 17 parishes containing our 21 communities are tinted, neighbours outlined. Newtown sits in Soberton parish; Shirrell Heath and Waltham Chase in Shedfield; Corhampton and Meonstoke share one parish.
 - The village list matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
 
+## Meon Moments (10 Dec)
+
+"Celebrating valley life, one little moment at a time." A space for reader thank-yous, proud moments, milestones, tributes, everyday moments and community heroes. It is not a news category.
+
+- Main navigation item between Local life and What's on, plus menu and footer links. Routes: `#moments` (landing page), `#m-<id>` (a single moment, the link people share), `#share-moment` (the landing page, scrolled to the form).
+- Data: `MVT.moments` in `data.js` holds six categories and the moments. The eight example moments are fictional (`example: true`) and labelled only in the development view. Four have photo-real AI images (`assets/img/photos/moment-*.jpg`, ElevenLabs flow YQUFzuInOJHi3BL4jHmO).
+- Cards show the category, title, message, who it is from, the village and the date, with or without a photo. Readers can filter by category and village, and share a moment by Facebook, WhatsApp, X or copied link.
+- Homepage: a permanent feature showing the latest four moments, with "Share your moment" and "See all moments".
+- Submission: the in-page form (`contribForm('moment')`) sends to the existing Netlify form `reader-contribution`, adding moment type, signature and headline fields. The dedicated Tally form goes where the development-view placeholder sits, feeding the Airtable MVT community content hub (`MVT.moments.tally`). Every moment is moderated, with no automatic publishing, comments or accounts.
+- Commercial: one founding supporter, `MOMENTS-PARTNER`, exclusive, labelled "Supported by". It shows under the introduction and as a credit line in the homepage feature and on single moments. The sample booking is PT-009, fictional. There is no display advertising on Meon Moments.
+
 ## Development view
 
 Readers never see notes for the team. Add `?preview=dev` (or `?preview=ads`) to any URL to switch on the development view: it shows every advertising position with its reference, AI image captions, sample labels, unconfirmed schedules, unlaunched sections and the prototype notes in the footer. The footer button turns it off again.

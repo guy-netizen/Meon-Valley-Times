@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "note": "Prototype inventory. All bookings are fictional samples.",
   "formats": {
     "super-leaderboard": {
@@ -2334,6 +2334,16 @@
       "format": "partner"
     },
     {
+      "id": "MOMENTS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Meon Moments: founding supporter",
+      "page": "Meon Moments",
+      "section": "moments",
+      "position": "Under the Meon Moments introduction, with a credit line in the homepage Meon Moments feature",
+      "format": "partner"
+    },
+    {
       "id": "LL-CALENDAR-U16-PARTNER",
       "type": "exclusive",
       "house": null,
@@ -3308,6 +3318,29 @@
         "tone": "olive"
       },
       "desc": "Village pub serving Christmas lunches through December."
+    },
+    {
+      "kind": "partner",
+      "label": "Supported by",
+      "active": true,
+      "priority": 1,
+      "start": "2026-12-01",
+      "end": "2027-11-30",
+      "sample": true,
+      "desktopArt": null,
+      "mobileArt": null,
+      "url": "#",
+      "id": "PT-009",
+      "advertiser": "Valley Vets",
+      "placements": [
+        "MOMENTS-PARTNER"
+      ],
+      "logo": {
+        "text": "Valley Vets",
+        "sub": "Swanmore",
+        "tone": "navy"
+      },
+      "desc": "Founding supporter of Meon Moments."
     }
   ],
   "reporting": {
