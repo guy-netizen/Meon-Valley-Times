@@ -195,7 +195,8 @@
   $('#b-village').innerHTML = M.villages.map(v => `<option>${esc(v)}</option>`).join('');
   const fillForm = () => { for (const k of fields) $('#b-' + k).value = brand[k] && brand[k] !== DEF[k] ? brand[k] : (k === 'c1' || k === 'c2' || k === 'village' ? DEF[k] : ''); };
   fillForm();
-  if (Object.keys(load('brand', {})).length) $('#brandBox').open = true;
+  // Open the "Try it with your business" panel straight away on larger screens, or once branding has been added.
+  if (Object.keys(load('brand', {})).length || matchMedia('(min-width: 1200px) and (min-height: 860px)').matches) $('#brandBox').open = true;
   let t;
   const changed = () => { save('brand', brand); clearTimeout(t); t = setTimeout(loadFrames, 450); };
   for (const k of fields) $('#b-' + k).addEventListener('input', e => { brand[k] = e.target.value; changed(); });
