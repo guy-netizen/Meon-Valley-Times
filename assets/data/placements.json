@@ -228,9 +228,7 @@
       "opportunity": "advertising",
       "route": "s-news",
       "devices": "both",
-      "conditions": [
-        "Appears once this category has stories of its own"
-      ]
+      "conditions": []
     },
     {
       "id": "NEWS-NEWS-MREC",
@@ -245,9 +243,7 @@
       "opportunity": "advertising",
       "route": "s-news",
       "devices": "both",
-      "conditions": [
-        "Appears once this category has stories of its own"
-      ]
+      "conditions": []
     },
     {
       "id": "NEWS-NEWS-LB-2",
@@ -263,8 +259,7 @@
       "route": "s-news",
       "devices": "both",
       "conditions": [
-        "Only on longer pages (more than six stories or listings)",
-        "Appears once this category has stories of its own"
+        "Only on longer pages (more than six stories or listings)"
       ]
     },
     {

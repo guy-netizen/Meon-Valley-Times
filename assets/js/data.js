@@ -7,7 +7,8 @@ window.MVT = (() => {
   // News categories, as on the live site (Business, Crime, Education, Environment, Good News, Leisure,
   // Opinion, Spotlight, Sport, News in Brief). They live inside News, not in the main navigation.
   const sections = [
-    { id: 'news', name: 'Latest news', desc: 'Everything happening across the Meon Valley' },
+    // aggregate: Latest news has no stories of its own; it lists the newest stories from every news category.
+    { id: 'news', name: 'Latest news', desc: 'Everything happening across the Meon Valley', aggregate: true },
     { id: 'crime', name: 'Crime and courts', desc: 'Police, courts and community safety' },
     { id: 'council', name: 'Council and planning', desc: 'Decisions that shape where we live' },
     { id: 'environment', name: 'Environment', desc: 'Downs, rivers, wildlife and climate' },

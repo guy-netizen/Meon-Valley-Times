@@ -1373,3 +1373,5 @@ html.viz .inv-tag,html.viz .slot-empty,html.viz .pb-empty,html.viz .slot-off,htm
 @media (max-width:1000px){.wk4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk4-pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}.wk4-viz{grid-template-columns:1fr}}
 @media (max-width:640px){.wk4-grid,.wk4-adgrid,.wk4-steps,.wk4-pkgs{grid-template-columns:1fr}.wk4-viz{padding:22px 18px}.wk4-viz-shots{padding-right:40px}.wk4-way{padding:18px}}
 @media (max-width:640px){.wk4 .wk3-hero-img{display:none}.wk4 .wk3-hero{padding-bottom:8px}}
+/* Featured events: keep the Add to calendar button under the event text */
+.feat-ev .ev .btn-line{grid-column:2;justify-self:start}

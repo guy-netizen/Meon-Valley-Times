@@ -2,8 +2,8 @@
 // Pages, manifest and icons: network first (so updates show straight away), cache as fallback.
 // Data (.json): network first too, so map and placement updates show straight away.
 // Other same-origin files: cache first.
-const CACHE = 'mvt-v24';
-const SHELL = ['./', 'index.html', 'assets/css/styles.css?v=24', 'assets/js/data.js?v=24', 'assets/js/ads.js?v=24', 'assets/js/app.js?v=24', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
+const CACHE = 'mvt-v25';
+const SHELL = ['./', 'index.html', 'assets/css/styles.css?v=25', 'assets/js/data.js?v=25', 'assets/js/ads.js?v=25', 'assets/js/app.js?v=25', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const fresh = req => fetch(req.mode === 'navigate' ? req : new Request(req, { cache: 'no-cache' })).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => caches.match(req));

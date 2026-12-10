@@ -60,7 +60,9 @@ const themeOf = id => themes.find(t => t.id === id);
 const liveThemes = () => themes.filter(t => t.status === 'live' && articles.some(a => a.themes.includes(t.id)));
 const inTheme = id => sorted(articles.filter(a => a.themes.includes(id)));
 const inVillage = v => sorted(articles.filter(a => a.villages.includes(v) && !a.partner));
-const inCat = id => sorted(articles.filter(a => a.cats.includes(id) && (id === 'brief' || !a.brief)));
+const inCat = id => secOf(id).aggregate
+  ? sorted(articles.filter(a => !a.brief && !a.partner && !secOf(a.sec).hidden)) // Latest news: the newest stories from every news category
+  : sorted(articles.filter(a => a.cats.includes(id) && (id === 'brief' || !a.brief)));
 const areaOf = v => areas.find(x => x.villages.includes(v));
 const vLink = v => `#v-${slug(v)}`;
 const mail = (to, subject) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
@@ -684,7 +686,7 @@ function articleView(id) {
     <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'Advertisement feature for ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
     ${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
-    ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p${/^This is a sample/.test(p) ? ' class="dev-only"' : ''}>${esc(p)}</p>`).join('')}</div>`
+    ${a.partner ? `<div class="prose">${a.partnerBody.map(p => `<p${/^This is a sample/.test(p) ? ' class="dev-only"' : ''}>${esc(p)}</p>`).join('')}</div>`
     : `<div class="prose"><p>${esc(a.excerpt)}</p>${a.body === MVT.sampleBody ? '<div class="dev-only">' : '<div>'}<p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p></div>
       ${a.body.length + 1 >= 4 || VIZ ? slot('ART-INLINE-MREC', actx) : ''}
       <div${a.body === MVT.sampleBody ? ' class="dev-only"' : ''}><blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div></div>`}
@@ -1418,8 +1420,18 @@ document.addEventListener('submit', e => {
     .then(r => { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Thank you. Andrea will be in touch soon.'; })
     .catch(() => { msg.textContent = 'Sorry, that didn\u2019t send. Please email andrea.wilcox@meonvalleytimes.co.uk.'; });
 });
-$('#nlForm').addEventListener('submit', e => { e.preventDefault(); $('#nlMsg').textContent = 'Thank you.'; });
-document.addEventListener('submit', e => { if (!e.target.matches('.nl-inline')) return; e.preventDefault(); e.target.querySelector('.form-msg').textContent = 'Thank you.'; });
+/* Newsletter sign-ups are sent to the Netlify form "newsletter-signup" (no mailing-list service is connected yet).
+   The thank-you message only shows once the sign-up has been received. */
+function nlSend(f, msg, src) {
+  const email = f.querySelector('input[type=email]').value, lists = [...f.querySelectorAll('.chips label')].filter(l => l.querySelector('input').checked).map(l => l.textContent.trim()).join(', ');
+  const btn = f.querySelector('button'); if (btn) btn.disabled = true;
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'newsletter-signup', email, lists: lists || 'Weekly newsletter (Fridays)', source: src || 'footer' }).toString() })
+    .then(r => { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Thank you. You’re signed up.'; })
+    .catch(() => { msg.textContent = 'Sorry, that didn’t work. Please try again later.'; })
+    .finally(() => { if (btn) btn.disabled = false; });
+}
+$('#nlForm').addEventListener('submit', e => { e.preventDefault(); nlSend(e.target, $('#nlMsg'), 'footer'); });
+document.addEventListener('submit', e => { if (!e.target.matches('.nl-inline')) return; e.preventDefault(); nlSend(e.target, e.target.querySelector('.form-msg'), e.target.dataset.nl); });
 
 /* sticky header state + reading progress */
 const secnav = $('#secnav');

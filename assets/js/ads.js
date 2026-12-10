@@ -147,7 +147,7 @@ window.MVT_ADS = (() => {
     if (p.id === 'ART-INLINE-MREC') c.push('Only in longer articles');
     if (p.section === 'article' && p.id !== 'ART-AD-FEATURE') c.push('Never on sensitive stories (serious crime, abuse, bereavement, safeguarding)');
     if (p.campaign) c.push('Only while the campaign is running');
-    if (p.category && f !== 'partner' && !SITE.articles.some(x => x.cats.includes(p.category))) c.push('Appears once this category has stories of its own');
+    if (p.category && f !== 'partner' && !SITE.sections.find(s => s.id === p.category)?.aggregate && !SITE.articles.some(x => x.cats.includes(p.category))) c.push('Appears once this category has stories of its own');
     if (p.id === 'MOMENTS-PARTNER') c.push('No display advertising on Meon Moments');
     if (p.theme && (t => t.status !== 'live' && !t.group)(SITE.themes.find(t => t.id === p.theme))) c.push('Section in development: appears when it launches');
     p.conditions = c;

@@ -104,7 +104,7 @@
     if (el) brandIt(el, b, d);
     finish(dev, p, g, el);
     // Photos and fonts load after the first paint; re-centre once the layout settles.
-    setTimeout(() => { if (g === gen && el) { el.scrollIntoView({ block: 'center' }); measure(dev, el); } }, 700);
+    setTimeout(() => { if (g === gen && el) { el.scrollIntoView({ block: el.offsetHeight > 500 ? 'start' : 'center' }); measure(dev, el); } }, 700);
   }
 
   function brandIt(el, b, d) {
@@ -139,7 +139,7 @@
       const dm = $('#dm-' + dev); if (dm) dm.textContent = 'Not on this page at the moment';
       return;
     }
-    el.scrollIntoView({ block: 'center' });
+    el.scrollIntoView({ block: el.offsetHeight > 500 ? 'start' : 'center' });
     const shown = measure(dev, el);
     flag.textContent = shown ? (p.devices === 'both' ? 'Shown' : `${DEVICES[p.devices]}`) : `Not shown on ${dev}`;
     flag.className = 'vz-flag ' + (shown ? 'on' : 'off');
