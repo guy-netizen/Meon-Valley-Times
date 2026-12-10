@@ -317,14 +317,11 @@ function newsView() {
 
 /* ---------- Our villages ---------- */
 function villagesView() {
-  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; Our villages</p><h1>Our villages</h1><p>The Meon Valley is a collection of individual communities, each with its own character. Find news, events and businesses from yours.</p>
-    <p class="pg-btns"><button class="btn-dark" data-open="villageSheet">${village ? 'Change my village' : 'Choose my village'}</button>${village ? `<a class="btn-line" href="${vLink(village)}">Go to ${esc(village)}</a>` : ''}</p></div>
-    ${photo('village', 'Neighbours chatting over a garden gate in a flint-cottage village lane')}</header>
-  <section class="w-sec">${wHead('Explore the map')}${coverageMap('villagesMap', 'Map of our villages and towns')}</section>
-  <section class="w-sec"><div class="area-cards">${areas.map(x => `<section class="area-card"><h2>${esc(x.name)}</h2><ul>${x.villages.map(v => { const n = inVillage(v).length; return `<li><a href="${vLink(v)}"><span>${esc(v)}</span>${n ? `<small>${n} recent ${n === 1 ? 'story' : 'stories'}</small>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}</div>
-  <p class="pg-note dev-only">Area groupings are a proposal for this prototype. Each village keeps its own page; stories are tagged with every village they concern, so one story can appear on several village pages without being duplicated.</p></section>
-  ${slot('VIL-HUB-LB')}
-  <section class="w-sec">${wHead('Village in focus', '#village-in-focus', '', 'About Village in focus')}${vifBlock()}${partnerBox('VIF-PARTNER', vifNow().cur ? { village: vifNow().cur.village } : {})}</section></div>`;
+  const az = [...villages].sort((a, b) => a.localeCompare(b));
+  return `<div class="wrap"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; Our villages</p><h1>Our villages</h1>
+    <p class="lede">We cover ${az.length} villages and towns across the Meon Valley. Each has its own page with local news, events and businesses.</p></header>
+  <section class="w-sec"><ul class="village-az">${az.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul></section>
+  ${slot('VIL-HUB-LB')}</div>`;
 }
 
 function villageView(s) {
@@ -607,14 +604,19 @@ document.addEventListener('click', e => {
   if (e.target.closest('#dirClear,[data-dirclear]')) { dirClear(); return; }
   if (e.target.closest('#dl-guides .guide-chip')) dirJump = true;
 });
-const growCta = `<section class="w-sec two-up">
-    <div class="sup-card"><h2>Add your business for free</h2><p>We&rsquo;re helping local businesses become easier to find. Free listings include your contact details, opening hours, areas served and a logo or photograph.</p><a class="btn-lime sm" href="#add-business" data-src="directory">Add your business for free</a></div>
-    <div class="sup-card"><h2>Want more visibility?</h2><p>Enhanced profiles, advertising and partnerships help you reach more local people.</p><a class="btn-dark sm" href="#work-with-us">Explore more ways to grow your local presence</a></div>
-  </section>`;
+/* Business-facing invitation, below the reader-led directory. */
+const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div class="dl-biz-in">
+    <h2 id="dlBizH">Proud to be a local business?</h2>
+    <p class="lede">Let us help more people discover what you do.</p>
+    <p>Add your business to our directory for free or explore the many other ways you can grow your local presence and be part of something you can be proud of.</p>
+    <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-bottom">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
+  </div></section>`;
 function directoryView(gid = '') {
   const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
-  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Helping local businesses thrive. Independent shops, trades, food and drink, services and things to do across the valley.</p>
-    <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-top">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore more ways to grow your local presence</a></p></div>
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Discover more of what&rsquo;s on your doorstep.</p>
+    <div class="dl-intro"><p>From independent shops and welcoming pubs to local trades, professional services and family days out, there&rsquo;s so much to discover across the Meon Valley.</p>
+    <p>Every time we shop, eat, visit or use a local service, we&rsquo;re helping our communities thrive.</p>
+    <p>Explore our local businesses, discover somewhere new and support the people who make the Meon Valley such a special place to live.</p></div></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
   ${ads.partner(ctx)}
   <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
@@ -864,17 +866,25 @@ function workView() {
   return `<div class="wrap wk2 wk3 wk4">
   <header class="wk3-hero"><div class="wk3-hero-txt">${wkCrumb()}
     <h1>Good for local business. Good for our community.</h1>
-    <p class="standfirst">Reach local people across the Meon Valley with the independent paper they trust. Here&rsquo;s how we can work together.</p></div>
+    <div class="wk-intro">
+      <p class="standfirst">The Meon Valley is more than a place to do business. It&rsquo;s where we live, work, raise our families and build relationships.</p>
+      <p>Our local businesses are part of what makes this area special. They provide employment, bring people together, support local causes and contribute to the character of our villages and towns.</p>
+      <p>At the Meon Valley Times, we want to help those businesses thrive.</p>
+      <p>Whether you&rsquo;re looking to reach new customers, strengthen your local presence or play a more active role in your community, we offer opportunities to make that happen.</p>
+      <p>From advertising and business promotion to community partnerships and local initiatives, there are plenty of ways to get involved.</p>
+      <p class="wk-strap">Be seen. Be connected. Be part of something you can be proud of.</p>
+    </div></div>
     <figure class="wk3-hero-img"><img src="assets/img/photos/chalk-stream.jpg" alt="Staff serving Sunday lunch at a riverside village restaurant"><figcaption class="dev-only">${AI_CAP}</figcaption></figure>
   </header>
+
+
+  <section class="wk4-ways" aria-labelledby="wkWaysH"><h2 class="pg-h" id="wkWaysH">How would you like to work with us?</h2>
+    <div class="wk4-grid">${J.map(([id, t, d, h, c, cls], i) => `<article class="wk4-way wk4-${id}"><span class="wk4-n">${i + 1}</span><h3><a href="${h}">${t}</a></h3><p>${d}</p><p class="wk4-cta"><a class="${cls}" href="${h}"${h === '#add-business' ? ' data-src="work-with-us"' : ''}>${c}</a></p></article>`).join('')}</div>
+  </section>
 
   <section class="wk3-stats" aria-label="Our audience"><ul>
     <li><b>19,800</b> monthly website users</li><li><b>10,681</b> Facebook followers</li><li><b>1,100</b> email subscribers</li><li><b>33,000</b> Facebook engagements</li><li><b>145,000</b> Facebook post reach</li></ul>
     <p class="pg-note">Website users are the average monthly active users, September to November 2026. Facebook figures are for November 2026; post reach is cumulative, not unique people.</p>
-  </section>
-
-  <section class="wk4-ways" aria-labelledby="wkWaysH"><h2 class="pg-h" id="wkWaysH">How would you like to work with us?</h2>
-    <div class="wk4-grid">${J.map(([id, t, d, h, c, cls], i) => `<article class="wk4-way wk4-${id}"><span class="wk4-n">${i + 1}</span><h3><a href="${h}">${t}</a></h3><p>${d}</p><p class="wk4-cta"><a class="${cls}" href="${h}"${h === '#add-business' ? ' data-src="work-with-us"' : ''}>${c}</a></p></article>`).join('')}</div>
   </section>
 
   ${wkVizBand()}

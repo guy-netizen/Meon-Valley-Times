@@ -104,9 +104,15 @@
     if (el) brandIt(el, b, d);
     finish(dev, p, g, el);
     // Photos and fonts load after the first paint; re-centre once the layout settles.
-    setTimeout(() => { if (g === gen && el) { el.scrollIntoView({ block: el.offsetHeight > 500 ? 'start' : 'center' }); measure(dev, el); } }, 700);
+    setTimeout(() => { if (g === gen && el) { reveal(el); measure(dev, el); } }, 700);
   }
 
+  // Scroll only the preview's own page (scrollIntoView would also scroll this page).
+  function reveal(el) {
+    const w = el.ownerDocument.defaultView, r = el.getBoundingClientRect(), vh = w.innerHeight;
+    const y = r.height > vh * 0.6 ? r.top + w.scrollY - 90 : r.top + w.scrollY - (vh - r.height) / 2;
+    w.scrollTo(0, Math.max(0, y));
+  }
   function brandIt(el, b, d) {
     el.classList.add('viz-hit');
     const cr = el.querySelector('.cr');
@@ -139,7 +145,7 @@
       const dm = $('#dm-' + dev); if (dm) dm.textContent = 'Not on this page at the moment';
       return;
     }
-    el.scrollIntoView({ block: el.offsetHeight > 500 ? 'start' : 'center' });
+    reveal(el);
     const shown = measure(dev, el);
     flag.textContent = shown ? (p.devices === 'both' ? 'Shown' : `${DEVICES[p.devices]}`) : `Not shown on ${dev}`;
     flag.className = 'vz-flag ' + (shown ? 'on' : 'off');
@@ -152,7 +158,7 @@
       const box = $('#box-' + dev), wrap = box.querySelector('.vz-fwrap'), fr = frames[dev];
       if (!box.offsetParent) continue;
       const bw = wrap.clientWidth, bh = wrap.clientHeight;
-      const s = dev === 'desktop' ? bw / W.desktop : Math.min(bw / W.mobile, 1.1);
+      const s = dev === 'desktop' ? bw / W.desktop : Math.min(bw / W.mobile, 1);
       fr.style.width = W[dev] + 'px';
       fr.style.height = Math.max(bh / s, dev === 'mobile' ? H.mobile * 0.5 : 300) + 'px';
       fr.style.transform = `scale(${s})`;
@@ -185,7 +191,7 @@
     st.exp = st.exp === dev ? null : dev;
     $('#stage').dataset.exp = st.exp || '';
     document.querySelectorAll('.vz-exp').forEach(b => { const on = b.dataset.exp === st.exp; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Side by side' : 'Expand'; });
-    requestAnimationFrame(() => { fit(); for (const d of ['desktop', 'mobile']) { const el = frames[d].contentDocument?.querySelector('.viz-hit'); el?.scrollIntoView({ block: 'center' }); } });
+    requestAnimationFrame(() => { fit(); for (const d of ['desktop', 'mobile']) { const el = frames[d].contentDocument?.querySelector('.viz-hit'); if (el) reveal(el); } });
   }
   document.querySelectorAll('.vz-exp').forEach(b => b.addEventListener('click', () => expand(b.dataset.exp)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && st.exp) expand(st.exp); });
