@@ -39,3 +39,17 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Short addresses for "See your business on our website" (the placement visualiser)
+[[redirects]]
+  from = "/visualiser"
+  to = "/visualiser.html"
+  status = 301
+[[redirects]]
+  from = "/visualizer*"
+  to = "/visualiser.html"
+  status = 301
+[[redirects]]
+  from = "/see-your-business"
+  to = "/visualiser.html"
+  status = 301

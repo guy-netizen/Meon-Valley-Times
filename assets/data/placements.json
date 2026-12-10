@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "note": "Prototype inventory. All bookings are fictional samples.",
   "formats": {
     "super-leaderboard": {
@@ -11,7 +11,8 @@
       "mobile": [
         320,
         100
-      ]
+      ],
+      "creative": "Two artworks: 970×90 for desktop and 320×100 for mobile. JPG, PNG or GIF, up to 150 KB each, plus a link. Or send a photo, headline, short line and button text and we build it in our template."
     },
     "leaderboard": {
       "name": "Leaderboard",
@@ -22,7 +23,8 @@
       "mobile": [
         320,
         100
-      ]
+      ],
+      "creative": "Two artworks: 728×90 for desktop and 320×100 for mobile. JPG, PNG or GIF, up to 150 KB each, plus a link. Or send a photo, headline, short line and button text and we build it in our template."
     },
     "mrec": {
       "name": "Medium rectangle",
@@ -33,7 +35,8 @@
       "mobile": [
         300,
         250
-      ]
+      ],
+      "creative": "One 300×250 artwork, used on desktop and mobile. JPG, PNG or GIF, up to 150 KB, plus a link. Or send a photo, headline, short line and button text and we build it in our template."
     },
     "mobile-banner": {
       "name": "Mobile banner",
@@ -41,13 +44,54 @@
       "mobile": [
         320,
         50
-      ]
+      ],
+      "creative": "One 320×50 artwork. JPG, PNG or GIF, up to 50 KB, plus a link."
     },
     "partner": {
       "name": "Section partner recognition",
       "desktop": null,
       "mobile": null,
-      "note": "Logo, name, short description and link. No fixed pixel size."
+      "note": "Logo, name, short description and link. No fixed pixel size.",
+      "creative": "Logo (SVG, or PNG at least 400 pixels wide), business name, a description of up to 120 characters and a link. Shown as \"Supported by\". Partners have no say over editorial content."
+    },
+    "profile": {
+      "name": "Enhanced business profile",
+      "desktop": null,
+      "mobile": null,
+      "note": "A directory card in the standard layout. No fixed pixel size.",
+      "creative": "Business name, a one-line description, opening hours, village, an offer for readers (optional) and a link. Labelled \"Enhanced profile\"."
+    },
+    "featured-listing": {
+      "name": "Featured listing",
+      "desktop": null,
+      "mobile": null,
+      "note": "An event card in the standard layout. No fixed pixel size.",
+      "creative": "Event name, date, time, venue, price and a link. Labelled \"Featured listing\" and \"Advertisement\"."
+    },
+    "ad-feature": {
+      "name": "Advertisement feature",
+      "desktop": null,
+      "mobile": null,
+      "note": "A full article page. No fixed pixel size.",
+      "creative": "A brief, facts and photographs (at least 1600 pixels wide). Written with the business and produced separately from the newsroom. Labelled \"Advertisement feature\" and \"Paid for by\"."
+    }
+  },
+  "opportunities": {
+    "advertising": {
+      "name": "Advertising",
+      "desc": "Display adverts, featured listings and advertisement features, labelled \"Advertisement\"."
+    },
+    "profile": {
+      "name": "Enhanced business profiles",
+      "desc": "A fuller listing in Discover local, the business directory."
+    },
+    "section": {
+      "name": "Section partnerships",
+      "desc": "One partner recognised on a section, guide or village page, labelled \"Supported by\"."
+    },
+    "initiative": {
+      "name": "Initiative sponsorship",
+      "desc": "Supporting a community initiative, campaign or competition, labelled \"Supported by\"."
     }
   },
   "placements": [
@@ -59,7 +103,11 @@
       "page": "Home",
       "section": "home",
       "position": "Below the main navigation, above the lead story",
-      "format": "super-leaderboard"
+      "format": "super-leaderboard",
+      "opportunity": "advertising",
+      "route": "home",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "HOME-RAIL-MREC-1",
@@ -69,7 +117,11 @@
       "page": "Home",
       "section": "home",
       "position": "Right-hand column, between News in brief and Most read",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "home",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "HOME-MID-LB",
@@ -79,7 +131,11 @@
       "page": "Home",
       "section": "home",
       "position": "Between the news and the Local life and community sections",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "home",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "HOME-RAIL-MREC-2",
@@ -89,17 +145,27 @@
       "page": "Home",
       "section": "home",
       "position": "Beside Discover local businesses, lower down the page",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "home",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "ART-RAIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Article sidebar rectangle",
       "page": "Article",
       "section": "article",
       "position": "Right-hand column on desktop, after the article on mobile",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "a-bw-lidl",
+      "devices": "both",
+      "conditions": [
+        "Never on sensitive stories (serious crime, abuse, bereavement, safeguarding)"
+      ]
     },
     {
       "id": "ART-INLINE-MREC",
@@ -109,7 +175,14 @@
       "page": "Article",
       "section": "article",
       "position": "Between paragraphs, after the third paragraph of longer articles",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "a-bw-lidl",
+      "devices": "both",
+      "conditions": [
+        "Only in longer articles",
+        "Never on sensitive stories (serious crime, abuse, bereavement, safeguarding)"
+      ]
     },
     {
       "id": "ART-AFTER-LB",
@@ -119,7 +192,13 @@
       "page": "Article",
       "section": "article",
       "position": "Below the article, before More from the valley",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "a-bw-lidl",
+      "devices": "both",
+      "conditions": [
+        "Never on sensitive stories (serious crime, abuse, bereavement, safeguarding)"
+      ]
     },
     {
       "id": "NEWS-NEWS-PARTNER",
@@ -130,7 +209,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "news"
+      "category": "news",
+      "opportunity": "section",
+      "route": "s-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-NEWS-LB",
@@ -141,18 +224,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "news"
+      "category": "news",
+      "opportunity": "advertising",
+      "route": "s-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Latest news: sidebar rectangle",
       "page": "Latest news",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "news"
+      "category": "news",
+      "opportunity": "advertising",
+      "route": "s-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-NEWS-LB-2",
@@ -163,7 +254,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "news"
+      "category": "news",
+      "opportunity": "advertising",
+      "route": "s-news",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-CRIME-PARTNER",
@@ -174,7 +271,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "crime"
+      "category": "crime",
+      "opportunity": "section",
+      "route": "s-crime",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-CRIME-LB",
@@ -185,18 +286,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "crime"
+      "category": "crime",
+      "opportunity": "advertising",
+      "route": "s-crime",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-CRIME-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Crime and courts: sidebar rectangle",
       "page": "Crime and courts",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "crime"
+      "category": "crime",
+      "opportunity": "advertising",
+      "route": "s-crime",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-CRIME-LB-2",
@@ -207,7 +316,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "crime"
+      "category": "crime",
+      "opportunity": "advertising",
+      "route": "s-crime",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-COUNCIL-PARTNER",
@@ -218,7 +333,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "council"
+      "category": "council",
+      "opportunity": "section",
+      "route": "s-council",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-COUNCIL-LB",
@@ -229,18 +348,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "council"
+      "category": "council",
+      "opportunity": "advertising",
+      "route": "s-council",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-COUNCIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Council and planning: sidebar rectangle",
       "page": "Council and planning",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "council"
+      "category": "council",
+      "opportunity": "advertising",
+      "route": "s-council",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-COUNCIL-LB-2",
@@ -251,7 +378,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "council"
+      "category": "council",
+      "opportunity": "advertising",
+      "route": "s-council",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-ENVIRONMENT-PARTNER",
@@ -262,7 +395,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "environment"
+      "category": "environment",
+      "opportunity": "section",
+      "route": "s-environment",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-ENVIRONMENT-LB",
@@ -273,18 +410,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "environment"
+      "category": "environment",
+      "opportunity": "advertising",
+      "route": "s-environment",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-ENVIRONMENT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Environment: sidebar rectangle",
       "page": "Environment",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "environment"
+      "category": "environment",
+      "opportunity": "advertising",
+      "route": "s-environment",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-ENVIRONMENT-LB-2",
@@ -295,7 +440,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "environment"
+      "category": "environment",
+      "opportunity": "advertising",
+      "route": "s-environment",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-EDUCATION-PARTNER",
@@ -306,7 +457,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "education"
+      "category": "education",
+      "opportunity": "section",
+      "route": "s-education",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-EDUCATION-LB",
@@ -317,18 +472,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "education"
+      "category": "education",
+      "opportunity": "advertising",
+      "route": "s-education",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-EDUCATION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Schools and education: sidebar rectangle",
       "page": "Schools and education",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "education"
+      "category": "education",
+      "opportunity": "advertising",
+      "route": "s-education",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-EDUCATION-LB-2",
@@ -339,7 +502,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "education"
+      "category": "education",
+      "opportunity": "advertising",
+      "route": "s-education",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-BUSINESS-PARTNER",
@@ -350,7 +519,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "business"
+      "category": "business",
+      "opportunity": "section",
+      "route": "s-business",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BUSINESS-LB",
@@ -361,18 +534,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "business"
+      "category": "business",
+      "opportunity": "advertising",
+      "route": "s-business",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BUSINESS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Business news: sidebar rectangle",
       "page": "Business news",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "business"
+      "category": "business",
+      "opportunity": "advertising",
+      "route": "s-business",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BUSINESS-LB-2",
@@ -383,7 +564,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "business"
+      "category": "business",
+      "opportunity": "advertising",
+      "route": "s-business",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-SPORT-PARTNER",
@@ -394,7 +581,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "sport"
+      "category": "sport",
+      "opportunity": "section",
+      "route": "s-sport",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPORT-LB",
@@ -405,18 +596,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "sport"
+      "category": "sport",
+      "opportunity": "advertising",
+      "route": "s-sport",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPORT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Sport: sidebar rectangle",
       "page": "Sport",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "sport"
+      "category": "sport",
+      "opportunity": "advertising",
+      "route": "s-sport",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPORT-LB-2",
@@ -427,7 +626,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "sport"
+      "category": "sport",
+      "opportunity": "advertising",
+      "route": "s-sport",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-OPINION-PARTNER",
@@ -438,7 +643,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "opinion"
+      "category": "opinion",
+      "opportunity": "section",
+      "route": "s-opinion",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-OPINION-LB",
@@ -449,18 +658,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "opinion"
+      "category": "opinion",
+      "opportunity": "advertising",
+      "route": "s-opinion",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-OPINION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Opinion: sidebar rectangle",
       "page": "Opinion",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "opinion"
+      "category": "opinion",
+      "opportunity": "advertising",
+      "route": "s-opinion",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-OPINION-LB-2",
@@ -471,7 +688,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "opinion"
+      "category": "opinion",
+      "opportunity": "advertising",
+      "route": "s-opinion",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-SPOTLIGHT-PARTNER",
@@ -482,7 +705,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "spotlight"
+      "category": "spotlight",
+      "opportunity": "section",
+      "route": "s-spotlight",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPOTLIGHT-LB",
@@ -493,18 +720,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "spotlight"
+      "category": "spotlight",
+      "opportunity": "advertising",
+      "route": "s-spotlight",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPOTLIGHT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "In the Spotlight: sidebar rectangle",
       "page": "In the Spotlight",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "spotlight"
+      "category": "spotlight",
+      "opportunity": "advertising",
+      "route": "s-spotlight",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-SPOTLIGHT-LB-2",
@@ -515,7 +750,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "spotlight"
+      "category": "spotlight",
+      "opportunity": "advertising",
+      "route": "s-spotlight",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "NEWS-BRIEF-PARTNER",
@@ -526,7 +767,11 @@
       "section": "news",
       "position": "Under the page introduction",
       "format": "partner",
-      "category": "brief"
+      "category": "brief",
+      "opportunity": "section",
+      "route": "s-brief",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BRIEF-LB",
@@ -537,18 +782,26 @@
       "section": "news",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "category": "brief"
+      "category": "brief",
+      "opportunity": "advertising",
+      "route": "s-brief",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BRIEF-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "News in brief: sidebar rectangle",
       "page": "News in brief",
       "section": "news",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "category": "brief"
+      "category": "brief",
+      "opportunity": "advertising",
+      "route": "s-brief",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "NEWS-BRIEF-LB-2",
@@ -559,7 +812,13 @@
       "section": "news",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "category": "brief"
+      "category": "brief",
+      "opportunity": "advertising",
+      "route": "s-brief",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-GOOD-NEWS-PARTNER",
@@ -570,7 +829,11 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "good-news"
+      "theme": "good-news",
+      "opportunity": "section",
+      "route": "t-good-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GOOD-NEWS-LB",
@@ -581,18 +844,26 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "good-news"
+      "theme": "good-news",
+      "opportunity": "advertising",
+      "route": "t-good-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GOOD-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Good news: sidebar rectangle",
       "page": "Good news",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "good-news"
+      "theme": "good-news",
+      "opportunity": "advertising",
+      "route": "t-good-news",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GOOD-NEWS-LB-2",
@@ -603,7 +874,13 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "good-news"
+      "theme": "good-news",
+      "opportunity": "advertising",
+      "route": "t-good-news",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-NOSTALGIA-PARTNER",
@@ -614,7 +891,11 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "nostalgia"
+      "theme": "nostalgia",
+      "opportunity": "section",
+      "route": "t-nostalgia",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-NOSTALGIA-LB",
@@ -625,18 +906,26 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "nostalgia"
+      "theme": "nostalgia",
+      "opportunity": "advertising",
+      "route": "t-nostalgia",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-NOSTALGIA-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Nostalgia and heritage: sidebar rectangle",
       "page": "Nostalgia and heritage",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "nostalgia"
+      "theme": "nostalgia",
+      "opportunity": "advertising",
+      "route": "t-nostalgia",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-NOSTALGIA-LB-2",
@@ -647,7 +936,13 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "nostalgia"
+      "theme": "nostalgia",
+      "opportunity": "advertising",
+      "route": "t-nostalgia",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-GREENER-PARTNER",
@@ -658,7 +953,11 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "greener"
+      "theme": "greener",
+      "opportunity": "initiative",
+      "route": "t-greener",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GREENER-LB",
@@ -669,18 +968,26 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "greener"
+      "theme": "greener",
+      "opportunity": "advertising",
+      "route": "t-greener",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GREENER-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "A greener Meon Valley: sidebar rectangle",
       "page": "A greener Meon Valley",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "greener"
+      "theme": "greener",
+      "opportunity": "advertising",
+      "route": "t-greener",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-GREENER-LB-2",
@@ -691,7 +998,13 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "greener"
+      "theme": "greener",
+      "opportunity": "advertising",
+      "route": "t-greener",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-HEROES-PARTNER",
@@ -702,7 +1015,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "heroes"
+      "theme": "heroes",
+      "opportunity": "initiative",
+      "route": "t-heroes",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-HEROES-LB",
@@ -713,18 +1032,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "heroes"
+      "theme": "heroes",
+      "opportunity": "advertising",
+      "route": "t-heroes",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-HEROES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meon Valley Heroes: sidebar rectangle",
       "page": "Meon Valley Heroes",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "heroes"
+      "theme": "heroes",
+      "opportunity": "advertising",
+      "route": "t-heroes",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-HEROES-LB-2",
@@ -735,7 +1066,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "heroes"
+      "theme": "heroes",
+      "opportunity": "advertising",
+      "route": "t-heroes",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-OUR-STORIES-PARTNER",
@@ -746,7 +1084,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "our-stories"
+      "theme": "our-stories",
+      "opportunity": "section",
+      "route": "t-our-stories",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-OUR-STORIES-LB",
@@ -757,18 +1101,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "our-stories"
+      "theme": "our-stories",
+      "opportunity": "advertising",
+      "route": "t-our-stories",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-OUR-STORIES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Our valley, our stories: sidebar rectangle",
       "page": "Our valley, our stories",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "our-stories"
+      "theme": "our-stories",
+      "opportunity": "advertising",
+      "route": "t-our-stories",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-OUR-STORIES-LB-2",
@@ -779,7 +1135,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "our-stories"
+      "theme": "our-stories",
+      "opportunity": "advertising",
+      "route": "t-our-stories",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-WHY-WE-LOVE-PARTNER",
@@ -790,7 +1153,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "why-we-love"
+      "theme": "why-we-love",
+      "opportunity": "section",
+      "route": "t-why-we-love",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-WHY-WE-LOVE-LB",
@@ -801,18 +1170,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "why-we-love"
+      "theme": "why-we-love",
+      "opportunity": "advertising",
+      "route": "t-why-we-love",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-WHY-WE-LOVE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Why we love the Meon Valley: sidebar rectangle",
       "page": "Why we love the Meon Valley",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "why-we-love"
+      "theme": "why-we-love",
+      "opportunity": "advertising",
+      "route": "t-why-we-love",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-WHY-WE-LOVE-LB-2",
@@ -823,7 +1204,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "why-we-love"
+      "theme": "why-we-love",
+      "opportunity": "advertising",
+      "route": "t-why-we-love",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-LENS-PARTNER",
@@ -834,7 +1222,11 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "lens"
+      "theme": "lens",
+      "opportunity": "section",
+      "route": "t-lens",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-LENS-LB",
@@ -845,18 +1237,26 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "lens"
+      "theme": "lens",
+      "opportunity": "advertising",
+      "route": "t-lens",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-LENS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Through your lens: sidebar rectangle",
       "page": "Through your lens",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "lens"
+      "theme": "lens",
+      "opportunity": "advertising",
+      "route": "t-lens",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-LENS-LB-2",
@@ -867,51 +1267,75 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "lens"
+      "theme": "lens",
+      "opportunity": "advertising",
+      "route": "t-lens",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-CALENDAR-PARTNER",
       "type": "exclusive",
       "house": null,
-      "name": "Meon Valley photography calendar: headline partner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: headline partner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "calendar"
+      "theme": "calendar",
+      "opportunity": "initiative",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-CALENDAR-LB",
       "type": "rotating",
       "house": null,
-      "name": "Meon Valley photography calendar: banner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: banner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "calendar"
+      "theme": "calendar",
+      "opportunity": "advertising",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-CALENDAR-MREC",
       "type": "rotating",
-      "house": null,
-      "name": "Meon Valley photography calendar: sidebar rectangle",
-      "page": "Meon Valley photography calendar",
+      "house": "app",
+      "name": "Meon Valley calendar photography competition: sidebar rectangle",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "calendar"
+      "theme": "calendar",
+      "opportunity": "advertising",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "LL-CALENDAR-LB-2",
       "type": "rotating",
       "house": null,
-      "name": "Meon Valley photography calendar: lower banner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: lower banner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "calendar"
+      "theme": "calendar",
+      "opportunity": "advertising",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "LL-YOUNG-PARTNER",
@@ -922,7 +1346,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "young"
+      "theme": "young",
+      "opportunity": "initiative",
+      "route": "t-young",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-YOUNG-LB",
@@ -933,18 +1363,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "young"
+      "theme": "young",
+      "opportunity": "advertising",
+      "route": "t-young",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-YOUNG-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Young Meon Valley: sidebar rectangle",
       "page": "Young Meon Valley",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "young"
+      "theme": "young",
+      "opportunity": "advertising",
+      "route": "t-young",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-YOUNG-LB-2",
@@ -955,7 +1397,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "young"
+      "theme": "young",
+      "opportunity": "advertising",
+      "route": "t-young",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-AWARDS-PARTNER",
@@ -966,7 +1415,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "awards"
+      "theme": "awards",
+      "opportunity": "initiative",
+      "route": "t-awards",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-AWARDS-LB",
@@ -977,18 +1432,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "awards"
+      "theme": "awards",
+      "opportunity": "advertising",
+      "route": "t-awards",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-AWARDS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community awards: sidebar rectangle",
       "page": "Community awards",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "awards"
+      "theme": "awards",
+      "opportunity": "advertising",
+      "route": "t-awards",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-AWARDS-LB-2",
@@ -999,7 +1466,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "awards"
+      "theme": "awards",
+      "opportunity": "advertising",
+      "route": "t-awards",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-GROUPS-PARTNER",
@@ -1010,7 +1484,13 @@
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
-      "theme": "groups"
+      "theme": "groups",
+      "opportunity": "section",
+      "route": "t-groups",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-GROUPS-LB",
@@ -1021,18 +1501,30 @@
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "theme": "groups"
+      "theme": "groups",
+      "opportunity": "advertising",
+      "route": "t-groups",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-GROUPS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community groups and volunteering: sidebar rectangle",
       "page": "Community groups and volunteering",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "theme": "groups"
+      "theme": "groups",
+      "opportunity": "advertising",
+      "route": "t-groups",
+      "devices": "both",
+      "conditions": [
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "LL-GROUPS-LB-2",
@@ -1043,7 +1535,14 @@
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "theme": "groups"
+      "theme": "groups",
+      "opportunity": "advertising",
+      "route": "t-groups",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)",
+        "Section in development: appears when it launches"
+      ]
     },
     {
       "id": "DL-FOOD-PARTNER",
@@ -1054,7 +1553,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "food"
+      "guide": "food",
+      "opportunity": "section",
+      "route": "g-food",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-FOOD-LB",
@@ -1065,18 +1568,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "food"
+      "guide": "food",
+      "opportunity": "advertising",
+      "route": "g-food",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-FOOD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Food and drink: sidebar rectangle",
       "page": "Food and drink",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "food"
+      "guide": "food",
+      "opportunity": "advertising",
+      "route": "g-food",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-FOOD-LB-2",
@@ -1087,7 +1598,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "food"
+      "guide": "food",
+      "opportunity": "advertising",
+      "route": "g-food",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-HOMES-PARTNER",
@@ -1098,7 +1615,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "homes"
+      "guide": "homes",
+      "opportunity": "section",
+      "route": "g-homes",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HOMES-LB",
@@ -1109,18 +1630,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "homes"
+      "guide": "homes",
+      "opportunity": "advertising",
+      "route": "g-homes",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HOMES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Homes and gardens: sidebar rectangle",
       "page": "Homes and gardens",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "homes"
+      "guide": "homes",
+      "opportunity": "advertising",
+      "route": "g-homes",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HOMES-LB-2",
@@ -1131,7 +1660,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "homes"
+      "guide": "homes",
+      "opportunity": "advertising",
+      "route": "g-homes",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-SHOPPING-PARTNER",
@@ -1142,7 +1677,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "shopping"
+      "guide": "shopping",
+      "opportunity": "section",
+      "route": "g-shopping",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-SHOPPING-LB",
@@ -1153,18 +1692,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "shopping"
+      "guide": "shopping",
+      "opportunity": "advertising",
+      "route": "g-shopping",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-SHOPPING-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shopping and services: sidebar rectangle",
       "page": "Shopping and services",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "shopping"
+      "guide": "shopping",
+      "opportunity": "advertising",
+      "route": "g-shopping",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-SHOPPING-LB-2",
@@ -1175,7 +1722,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "shopping"
+      "guide": "shopping",
+      "opportunity": "advertising",
+      "route": "g-shopping",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-HEALTH-PARTNER",
@@ -1186,7 +1739,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "health"
+      "guide": "health",
+      "opportunity": "section",
+      "route": "g-health",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HEALTH-LB",
@@ -1197,18 +1754,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "health"
+      "guide": "health",
+      "opportunity": "advertising",
+      "route": "g-health",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HEALTH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Health and wellbeing: sidebar rectangle",
       "page": "Health and wellbeing",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "health"
+      "guide": "health",
+      "opportunity": "advertising",
+      "route": "g-health",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HEALTH-LB-2",
@@ -1219,7 +1784,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "health"
+      "guide": "health",
+      "opportunity": "advertising",
+      "route": "g-health",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-JOBS-PARTNER",
@@ -1230,7 +1801,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "jobs"
+      "guide": "jobs",
+      "opportunity": "section",
+      "route": "g-jobs",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-JOBS-LB",
@@ -1241,18 +1816,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "jobs"
+      "guide": "jobs",
+      "opportunity": "advertising",
+      "route": "g-jobs",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-JOBS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Local jobs and careers: sidebar rectangle",
       "page": "Local jobs and careers",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "jobs"
+      "guide": "jobs",
+      "opportunity": "advertising",
+      "route": "g-jobs",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-JOBS-LB-2",
@@ -1263,7 +1846,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "jobs"
+      "guide": "jobs",
+      "opportunity": "advertising",
+      "route": "g-jobs",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-THINGS-TO-DO-PARTNER",
@@ -1274,7 +1863,11 @@
       "section": "discover-local",
       "position": "Under the page introduction",
       "format": "partner",
-      "guide": "things-to-do"
+      "guide": "things-to-do",
+      "opportunity": "section",
+      "route": "g-things-to-do",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-THINGS-TO-DO-LB",
@@ -1285,18 +1878,26 @@
       "section": "discover-local",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "guide": "things-to-do"
+      "guide": "things-to-do",
+      "opportunity": "advertising",
+      "route": "g-things-to-do",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-THINGS-TO-DO-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Things to do: sidebar rectangle",
       "page": "Things to do",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "guide": "things-to-do"
+      "guide": "things-to-do",
+      "opportunity": "advertising",
+      "route": "g-things-to-do",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-THINGS-TO-DO-LB-2",
@@ -1307,7 +1908,13 @@
       "section": "discover-local",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "guide": "things-to-do"
+      "guide": "things-to-do",
+      "opportunity": "advertising",
+      "route": "g-things-to-do",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "DL-HUB-PARTNER",
@@ -1317,7 +1924,11 @@
       "page": "Discover local",
       "section": "discover-local",
       "position": "Under the page introduction",
-      "format": "partner"
+      "format": "partner",
+      "opportunity": "section",
+      "route": "discover-local",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HUB-LB",
@@ -1327,17 +1938,25 @@
       "page": "Discover local",
       "section": "discover-local",
       "position": "After the first block of stories or listings",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "discover-local",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Discover local: sidebar rectangle",
       "page": "Discover local",
       "section": "discover-local",
       "position": "Right-hand column on desktop",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "discover-local",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "DL-HUB-LB-2",
@@ -1347,7 +1966,13 @@
       "page": "Discover local",
       "section": "discover-local",
       "position": "Further down longer pages",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "discover-local",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "WO-HUB-PARTNER",
@@ -1357,7 +1982,11 @@
       "page": "What's on",
       "section": "whats-on",
       "position": "Under the page introduction",
-      "format": "partner"
+      "format": "partner",
+      "opportunity": "section",
+      "route": "whats-on",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "WO-HUB-LB",
@@ -1367,17 +1996,25 @@
       "page": "What's on",
       "section": "whats-on",
       "position": "After the first block of stories or listings",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "whats-on",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "WO-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "What's on: sidebar rectangle",
       "page": "What's on",
       "section": "whats-on",
       "position": "Right-hand column on desktop",
-      "format": "mrec"
+      "format": "mrec",
+      "opportunity": "advertising",
+      "route": "whats-on",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "WO-HUB-LB-2",
@@ -1387,7 +2024,13 @@
       "page": "What's on",
       "section": "whats-on",
       "position": "Further down longer pages",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "whats-on",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-BISHOPS-WALTHAM-PARTNER",
@@ -1398,7 +2041,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Bishop's Waltham"
+      "village": "Bishop's Waltham",
+      "opportunity": "section",
+      "route": "v-bishops-waltham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BISHOPS-WALTHAM-LB",
@@ -1409,18 +2056,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Bishop's Waltham"
+      "village": "Bishop's Waltham",
+      "opportunity": "advertising",
+      "route": "v-bishops-waltham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BISHOPS-WALTHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Bishop's Waltham: sidebar rectangle",
       "page": "Bishop's Waltham",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Bishop's Waltham"
+      "village": "Bishop's Waltham",
+      "opportunity": "advertising",
+      "route": "v-bishops-waltham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BISHOPS-WALTHAM-LB-2",
@@ -1431,7 +2086,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Bishop's Waltham"
+      "village": "Bishop's Waltham",
+      "opportunity": "advertising",
+      "route": "v-bishops-waltham",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-BOTLEY-PARTNER",
@@ -1442,7 +2103,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Botley"
+      "village": "Botley",
+      "opportunity": "section",
+      "route": "v-botley",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BOTLEY-LB",
@@ -1453,18 +2118,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Botley"
+      "village": "Botley",
+      "opportunity": "advertising",
+      "route": "v-botley",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BOTLEY-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Botley: sidebar rectangle",
       "page": "Botley",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Botley"
+      "village": "Botley",
+      "opportunity": "advertising",
+      "route": "v-botley",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-BOTLEY-LB-2",
@@ -1475,7 +2148,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Botley"
+      "village": "Botley",
+      "opportunity": "advertising",
+      "route": "v-botley",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-CORHAMPTON-PARTNER",
@@ -1486,7 +2165,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Corhampton"
+      "village": "Corhampton",
+      "opportunity": "section",
+      "route": "v-corhampton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CORHAMPTON-LB",
@@ -1497,18 +2180,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Corhampton"
+      "village": "Corhampton",
+      "opportunity": "advertising",
+      "route": "v-corhampton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CORHAMPTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Corhampton: sidebar rectangle",
       "page": "Corhampton",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Corhampton"
+      "village": "Corhampton",
+      "opportunity": "advertising",
+      "route": "v-corhampton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CORHAMPTON-LB-2",
@@ -1519,7 +2210,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Corhampton"
+      "village": "Corhampton",
+      "opportunity": "advertising",
+      "route": "v-corhampton",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-CURDRIDGE-PARTNER",
@@ -1530,7 +2227,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Curdridge"
+      "village": "Curdridge",
+      "opportunity": "section",
+      "route": "v-curdridge",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CURDRIDGE-LB",
@@ -1541,18 +2242,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Curdridge"
+      "village": "Curdridge",
+      "opportunity": "advertising",
+      "route": "v-curdridge",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CURDRIDGE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Curdridge: sidebar rectangle",
       "page": "Curdridge",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Curdridge"
+      "village": "Curdridge",
+      "opportunity": "advertising",
+      "route": "v-curdridge",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-CURDRIDGE-LB-2",
@@ -1563,7 +2272,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Curdridge"
+      "village": "Curdridge",
+      "opportunity": "advertising",
+      "route": "v-curdridge",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-DENMEAD-PARTNER",
@@ -1574,7 +2289,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Denmead"
+      "village": "Denmead",
+      "opportunity": "section",
+      "route": "v-denmead",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DENMEAD-LB",
@@ -1585,18 +2304,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Denmead"
+      "village": "Denmead",
+      "opportunity": "advertising",
+      "route": "v-denmead",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DENMEAD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Denmead: sidebar rectangle",
       "page": "Denmead",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Denmead"
+      "village": "Denmead",
+      "opportunity": "advertising",
+      "route": "v-denmead",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DENMEAD-LB-2",
@@ -1607,7 +2334,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Denmead"
+      "village": "Denmead",
+      "opportunity": "advertising",
+      "route": "v-denmead",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-DROXFORD-PARTNER",
@@ -1618,7 +2351,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Droxford"
+      "village": "Droxford",
+      "opportunity": "section",
+      "route": "v-droxford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DROXFORD-LB",
@@ -1629,18 +2366,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Droxford"
+      "village": "Droxford",
+      "opportunity": "advertising",
+      "route": "v-droxford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DROXFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Droxford: sidebar rectangle",
       "page": "Droxford",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Droxford"
+      "village": "Droxford",
+      "opportunity": "advertising",
+      "route": "v-droxford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-DROXFORD-LB-2",
@@ -1651,7 +2396,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Droxford"
+      "village": "Droxford",
+      "opportunity": "advertising",
+      "route": "v-droxford",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-EAST-MEON-PARTNER",
@@ -1662,7 +2413,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "East Meon"
+      "village": "East Meon",
+      "opportunity": "section",
+      "route": "v-east-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EAST-MEON-LB",
@@ -1673,18 +2428,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "East Meon"
+      "village": "East Meon",
+      "opportunity": "advertising",
+      "route": "v-east-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EAST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "East Meon: sidebar rectangle",
       "page": "East Meon",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "East Meon"
+      "village": "East Meon",
+      "opportunity": "advertising",
+      "route": "v-east-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EAST-MEON-LB-2",
@@ -1695,7 +2458,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "East Meon"
+      "village": "East Meon",
+      "opportunity": "advertising",
+      "route": "v-east-meon",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-EXTON-PARTNER",
@@ -1706,7 +2475,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Exton"
+      "village": "Exton",
+      "opportunity": "section",
+      "route": "v-exton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EXTON-LB",
@@ -1717,18 +2490,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Exton"
+      "village": "Exton",
+      "opportunity": "advertising",
+      "route": "v-exton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EXTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Exton: sidebar rectangle",
       "page": "Exton",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Exton"
+      "village": "Exton",
+      "opportunity": "advertising",
+      "route": "v-exton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-EXTON-LB-2",
@@ -1739,7 +2520,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Exton"
+      "village": "Exton",
+      "opportunity": "advertising",
+      "route": "v-exton",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-HAMBLEDON-PARTNER",
@@ -1750,7 +2537,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Hambledon"
+      "village": "Hambledon",
+      "opportunity": "section",
+      "route": "v-hambledon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-HAMBLEDON-LB",
@@ -1761,18 +2552,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Hambledon"
+      "village": "Hambledon",
+      "opportunity": "advertising",
+      "route": "v-hambledon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-HAMBLEDON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Hambledon: sidebar rectangle",
       "page": "Hambledon",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Hambledon"
+      "village": "Hambledon",
+      "opportunity": "advertising",
+      "route": "v-hambledon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-HAMBLEDON-LB-2",
@@ -1783,7 +2582,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Hambledon"
+      "village": "Hambledon",
+      "opportunity": "advertising",
+      "route": "v-hambledon",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-MEONSTOKE-PARTNER",
@@ -1794,7 +2599,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Meonstoke"
+      "village": "Meonstoke",
+      "opportunity": "section",
+      "route": "v-meonstoke",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-MEONSTOKE-LB",
@@ -1805,18 +2614,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Meonstoke"
+      "village": "Meonstoke",
+      "opportunity": "advertising",
+      "route": "v-meonstoke",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-MEONSTOKE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meonstoke: sidebar rectangle",
       "page": "Meonstoke",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Meonstoke"
+      "village": "Meonstoke",
+      "opportunity": "advertising",
+      "route": "v-meonstoke",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-MEONSTOKE-LB-2",
@@ -1827,7 +2644,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Meonstoke"
+      "village": "Meonstoke",
+      "opportunity": "advertising",
+      "route": "v-meonstoke",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-NEWTOWN-PARTNER",
@@ -1838,7 +2661,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Newtown"
+      "village": "Newtown",
+      "opportunity": "section",
+      "route": "v-newtown",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-NEWTOWN-LB",
@@ -1849,18 +2676,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Newtown"
+      "village": "Newtown",
+      "opportunity": "advertising",
+      "route": "v-newtown",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-NEWTOWN-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Newtown: sidebar rectangle",
       "page": "Newtown",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Newtown"
+      "village": "Newtown",
+      "opportunity": "advertising",
+      "route": "v-newtown",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-NEWTOWN-LB-2",
@@ -1871,7 +2706,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Newtown"
+      "village": "Newtown",
+      "opportunity": "advertising",
+      "route": "v-newtown",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-SHEDFIELD-PARTNER",
@@ -1882,7 +2723,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Shedfield"
+      "village": "Shedfield",
+      "opportunity": "section",
+      "route": "v-shedfield",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHEDFIELD-LB",
@@ -1893,18 +2738,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Shedfield"
+      "village": "Shedfield",
+      "opportunity": "advertising",
+      "route": "v-shedfield",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHEDFIELD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shedfield: sidebar rectangle",
       "page": "Shedfield",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Shedfield"
+      "village": "Shedfield",
+      "opportunity": "advertising",
+      "route": "v-shedfield",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHEDFIELD-LB-2",
@@ -1915,7 +2768,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Shedfield"
+      "village": "Shedfield",
+      "opportunity": "advertising",
+      "route": "v-shedfield",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-SHIRRELL-HEATH-PARTNER",
@@ -1926,7 +2785,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Shirrell Heath"
+      "village": "Shirrell Heath",
+      "opportunity": "section",
+      "route": "v-shirrell-heath",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHIRRELL-HEATH-LB",
@@ -1937,18 +2800,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Shirrell Heath"
+      "village": "Shirrell Heath",
+      "opportunity": "advertising",
+      "route": "v-shirrell-heath",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHIRRELL-HEATH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shirrell Heath: sidebar rectangle",
       "page": "Shirrell Heath",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Shirrell Heath"
+      "village": "Shirrell Heath",
+      "opportunity": "advertising",
+      "route": "v-shirrell-heath",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SHIRRELL-HEATH-LB-2",
@@ -1959,7 +2830,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Shirrell Heath"
+      "village": "Shirrell Heath",
+      "opportunity": "advertising",
+      "route": "v-shirrell-heath",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-SOBERTON-PARTNER",
@@ -1970,7 +2847,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Soberton"
+      "village": "Soberton",
+      "opportunity": "section",
+      "route": "v-soberton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SOBERTON-LB",
@@ -1981,18 +2862,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Soberton"
+      "village": "Soberton",
+      "opportunity": "advertising",
+      "route": "v-soberton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SOBERTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Soberton: sidebar rectangle",
       "page": "Soberton",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Soberton"
+      "village": "Soberton",
+      "opportunity": "advertising",
+      "route": "v-soberton",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SOBERTON-LB-2",
@@ -2003,7 +2892,75 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Soberton"
+      "village": "Soberton",
+      "opportunity": "advertising",
+      "route": "v-soberton",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
+    },
+    {
+      "id": "VIL-SOUTHWICK-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Southwick: headline partner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Under the page introduction",
+      "format": "partner",
+      "village": "Southwick",
+      "opportunity": "section",
+      "route": "v-southwick",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "After the first block of stories or listings",
+      "format": "leaderboard",
+      "village": "Southwick",
+      "opportunity": "advertising",
+      "route": "v-southwick",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "VIL-SOUTHWICK-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Southwick: sidebar rectangle",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "village": "Southwick",
+      "opportunity": "advertising",
+      "route": "v-southwick",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB-2",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: lower banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Further down longer pages",
+      "format": "leaderboard",
+      "village": "Southwick",
+      "opportunity": "advertising",
+      "route": "v-southwick",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-SWANMORE-PARTNER",
@@ -2014,7 +2971,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Swanmore"
+      "village": "Swanmore",
+      "opportunity": "section",
+      "route": "v-swanmore",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SWANMORE-LB",
@@ -2025,18 +2986,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Swanmore"
+      "village": "Swanmore",
+      "opportunity": "advertising",
+      "route": "v-swanmore",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SWANMORE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Swanmore: sidebar rectangle",
       "page": "Swanmore",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Swanmore"
+      "village": "Swanmore",
+      "opportunity": "advertising",
+      "route": "v-swanmore",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-SWANMORE-LB-2",
@@ -2047,7 +3016,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Swanmore"
+      "village": "Swanmore",
+      "opportunity": "advertising",
+      "route": "v-swanmore",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-UPHAM-PARTNER",
@@ -2058,7 +3033,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Upham"
+      "village": "Upham",
+      "opportunity": "section",
+      "route": "v-upham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-UPHAM-LB",
@@ -2069,18 +3048,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Upham"
+      "village": "Upham",
+      "opportunity": "advertising",
+      "route": "v-upham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-UPHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Upham: sidebar rectangle",
       "page": "Upham",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Upham"
+      "village": "Upham",
+      "opportunity": "advertising",
+      "route": "v-upham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-UPHAM-LB-2",
@@ -2091,7 +3078,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Upham"
+      "village": "Upham",
+      "opportunity": "advertising",
+      "route": "v-upham",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-WALTHAM-CHASE-PARTNER",
@@ -2102,7 +3095,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Waltham Chase"
+      "village": "Waltham Chase",
+      "opportunity": "section",
+      "route": "v-waltham-chase",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WALTHAM-CHASE-LB",
@@ -2113,18 +3110,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Waltham Chase"
+      "village": "Waltham Chase",
+      "opportunity": "advertising",
+      "route": "v-waltham-chase",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WALTHAM-CHASE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Waltham Chase: sidebar rectangle",
       "page": "Waltham Chase",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Waltham Chase"
+      "village": "Waltham Chase",
+      "opportunity": "advertising",
+      "route": "v-waltham-chase",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WALTHAM-CHASE-LB-2",
@@ -2135,7 +3140,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Waltham Chase"
+      "village": "Waltham Chase",
+      "opportunity": "advertising",
+      "route": "v-waltham-chase",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-WARNFORD-PARTNER",
@@ -2146,7 +3157,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Warnford"
+      "village": "Warnford",
+      "opportunity": "section",
+      "route": "v-warnford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WARNFORD-LB",
@@ -2157,18 +3172,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Warnford"
+      "village": "Warnford",
+      "opportunity": "advertising",
+      "route": "v-warnford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WARNFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Warnford: sidebar rectangle",
       "page": "Warnford",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Warnford"
+      "village": "Warnford",
+      "opportunity": "advertising",
+      "route": "v-warnford",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WARNFORD-LB-2",
@@ -2179,7 +3202,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Warnford"
+      "village": "Warnford",
+      "opportunity": "advertising",
+      "route": "v-warnford",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-WEST-MEON-PARTNER",
@@ -2190,7 +3219,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "West Meon"
+      "village": "West Meon",
+      "opportunity": "section",
+      "route": "v-west-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WEST-MEON-LB",
@@ -2201,18 +3234,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "West Meon"
+      "village": "West Meon",
+      "opportunity": "advertising",
+      "route": "v-west-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WEST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "West Meon: sidebar rectangle",
       "page": "West Meon",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "West Meon"
+      "village": "West Meon",
+      "opportunity": "advertising",
+      "route": "v-west-meon",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WEST-MEON-LB-2",
@@ -2223,51 +3264,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "West Meon"
-    },
-    {
-      "id": "VIL-WHITELEY-PARTNER",
-      "type": "exclusive",
-      "house": null,
-      "name": "Whiteley: headline partner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Under the page introduction",
-      "format": "partner",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "After the first block of stories or listings",
-      "format": "leaderboard",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-MREC",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: sidebar rectangle",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Right-hand column on desktop",
-      "format": "mrec",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB-2",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: lower banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Further down longer pages",
-      "format": "leaderboard",
-      "village": "Whiteley"
+      "village": "West Meon",
+      "opportunity": "advertising",
+      "route": "v-west-meon",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-WICKHAM-PARTNER",
@@ -2278,7 +3281,11 @@
       "section": "villages",
       "position": "Under the page introduction",
       "format": "partner",
-      "village": "Wickham"
+      "village": "Wickham",
+      "opportunity": "section",
+      "route": "v-wickham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WICKHAM-LB",
@@ -2289,18 +3296,26 @@
       "section": "villages",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
-      "village": "Wickham"
+      "village": "Wickham",
+      "opportunity": "advertising",
+      "route": "v-wickham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WICKHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Wickham: sidebar rectangle",
       "page": "Wickham",
       "section": "villages",
       "position": "Right-hand column on desktop",
       "format": "mrec",
-      "village": "Wickham"
+      "village": "Wickham",
+      "opportunity": "advertising",
+      "route": "v-wickham",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIL-WICKHAM-LB-2",
@@ -2311,7 +3326,13 @@
       "section": "villages",
       "position": "Further down longer pages",
       "format": "leaderboard",
-      "village": "Wickham"
+      "village": "Wickham",
+      "opportunity": "advertising",
+      "route": "v-wickham",
+      "devices": "both",
+      "conditions": [
+        "Only on longer pages (more than six stories or listings)"
+      ]
     },
     {
       "id": "VIL-HUB-LB",
@@ -2321,7 +3342,11 @@
       "page": "Our villages",
       "section": "villages",
       "position": "Below the list of villages",
-      "format": "leaderboard"
+      "format": "leaderboard",
+      "opportunity": "advertising",
+      "route": "villages",
+      "devices": "both",
+      "conditions": []
     },
     {
       "id": "VIF-PARTNER",
@@ -2331,7 +3356,981 @@
       "page": "Village in focus",
       "section": "villages",
       "position": "With each Village in focus feature",
-      "format": "partner"
+      "format": "partner",
+      "opportunity": "initiative",
+      "route": "village-in-focus",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "MOMENTS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Meon Moments: founding supporter",
+      "page": "Meon Moments",
+      "section": "moments",
+      "position": "Under the Meon Moments introduction, with a credit line in the homepage Meon Moments feature",
+      "format": "partner",
+      "opportunity": "initiative",
+      "route": "moments",
+      "devices": "both",
+      "conditions": [
+        "No display advertising on Meon Moments"
+      ]
+    },
+    {
+      "id": "LL-CALENDAR-U16-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Under-16 category partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the category details",
+      "format": "partner",
+      "theme": "calendar",
+      "opportunity": "initiative",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "LL-CALENDAR-16PLUS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Age 16 and over category partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the category details",
+      "format": "partner",
+      "theme": "calendar",
+      "opportunity": "initiative",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "LL-CALENDAR-PRIZE-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Prize partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the prizes",
+      "format": "partner",
+      "theme": "calendar",
+      "opportunity": "initiative",
+      "route": "t-calendar",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "New Year and wellbeing: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing",
+      "opportunity": "initiative",
+      "route": "c-new-year-wellbeing",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "New Year and wellbeing: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing",
+      "opportunity": "advertising",
+      "route": "c-new-year-wellbeing",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "New Year and wellbeing: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing",
+      "opportunity": "advertising",
+      "route": "c-new-year-wellbeing",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-VALENTINES-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Valentine's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines",
+      "opportunity": "initiative",
+      "route": "c-valentines",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-VALENTINES-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Valentine's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines",
+      "opportunity": "advertising",
+      "route": "c-valentines",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-VALENTINES-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Valentine's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines",
+      "opportunity": "advertising",
+      "route": "c-valentines",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Mother's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day",
+      "opportunity": "initiative",
+      "route": "c-mothers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Mother's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day",
+      "opportunity": "advertising",
+      "route": "c-mothers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Mother's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day",
+      "opportunity": "advertising",
+      "route": "c-mothers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-EASTER-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Easter: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter",
+      "opportunity": "initiative",
+      "route": "c-easter",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-EASTER-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Easter: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter",
+      "opportunity": "advertising",
+      "route": "c-easter",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-EASTER-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Easter: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter",
+      "opportunity": "advertising",
+      "route": "c-easter",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Spring homes and gardens: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes",
+      "opportunity": "initiative",
+      "route": "c-spring-homes",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Spring homes and gardens: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes",
+      "opportunity": "advertising",
+      "route": "c-spring-homes",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Spring homes and gardens: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes",
+      "opportunity": "advertising",
+      "route": "c-spring-homes",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "May bank holidays: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays",
+      "opportunity": "initiative",
+      "route": "c-may-bank-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "May bank holidays: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays",
+      "opportunity": "advertising",
+      "route": "c-may-bank-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "May bank holidays: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays",
+      "opportunity": "advertising",
+      "route": "c-may-bank-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Father's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day",
+      "opportunity": "initiative",
+      "route": "c-fathers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Father's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day",
+      "opportunity": "advertising",
+      "route": "c-fathers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Father's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day",
+      "opportunity": "advertising",
+      "route": "c-fathers-day",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Village fêtes and festivals: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals",
+      "opportunity": "initiative",
+      "route": "c-fetes-festivals",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Village fêtes and festivals: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals",
+      "opportunity": "advertising",
+      "route": "c-fetes-festivals",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Village fêtes and festivals: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals",
+      "opportunity": "advertising",
+      "route": "c-fetes-festivals",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Summer holidays: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays",
+      "opportunity": "initiative",
+      "route": "c-summer-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Summer holidays: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays",
+      "opportunity": "advertising",
+      "route": "c-summer-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Summer holidays: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays",
+      "opportunity": "advertising",
+      "route": "c-summer-holidays",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Back to school: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school",
+      "opportunity": "initiative",
+      "route": "c-back-to-school",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Back to school: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school",
+      "opportunity": "advertising",
+      "route": "c-back-to-school",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Back to school: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school",
+      "opportunity": "advertising",
+      "route": "c-back-to-school",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Harvest and autumn: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn",
+      "opportunity": "initiative",
+      "route": "c-harvest-autumn",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Harvest and autumn: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn",
+      "opportunity": "advertising",
+      "route": "c-harvest-autumn",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Harvest and autumn: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn",
+      "opportunity": "advertising",
+      "route": "c-harvest-autumn",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HALLOWEEN-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Halloween: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween",
+      "opportunity": "initiative",
+      "route": "c-halloween",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HALLOWEEN-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Halloween: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween",
+      "opportunity": "advertising",
+      "route": "c-halloween",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-HALLOWEEN-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Halloween: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween",
+      "opportunity": "advertising",
+      "route": "c-halloween",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Bonfire Night: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night",
+      "opportunity": "initiative",
+      "route": "c-bonfire-night",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Bonfire Night: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night",
+      "opportunity": "advertising",
+      "route": "c-bonfire-night",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Bonfire Night: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night",
+      "opportunity": "advertising",
+      "route": "c-bonfire-night",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Christmas shopping: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping",
+      "opportunity": "initiative",
+      "route": "c-christmas-shopping",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Christmas shopping: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping",
+      "opportunity": "advertising",
+      "route": "c-christmas-shopping",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Christmas shopping: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping",
+      "opportunity": "advertising",
+      "route": "c-christmas-shopping",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Christmas dining: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining",
+      "opportunity": "initiative",
+      "route": "c-christmas-dining",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Christmas dining: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining",
+      "opportunity": "advertising",
+      "route": "c-christmas-dining",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Christmas dining: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining",
+      "opportunity": "advertising",
+      "route": "c-christmas-dining",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Festive events: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events",
+      "opportunity": "initiative",
+      "route": "c-festive-events",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Festive events: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events",
+      "opportunity": "advertising",
+      "route": "c-festive-events",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Festive events: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events",
+      "opportunity": "advertising",
+      "route": "c-festive-events",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "New Year's Eve: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve",
+      "opportunity": "initiative",
+      "route": "c-new-years-eve",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "New Year's Eve: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve",
+      "opportunity": "advertising",
+      "route": "c-new-years-eve",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "New Year's Eve: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve",
+      "opportunity": "advertising",
+      "route": "c-new-years-eve",
+      "devices": "both",
+      "conditions": [
+        "Only while the campaign is running"
+      ]
+    },
+    {
+      "id": "DL-LISTING-ENHANCED",
+      "type": "rotating",
+      "house": null,
+      "name": "Enhanced business profile",
+      "page": "Discover local",
+      "section": "discover-local",
+      "position": "In the Discover local directory and its guides, marked Enhanced profile, with an offer for readers",
+      "format": "profile",
+      "opportunity": "profile",
+      "route": "discover-local",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "WO-FEATURED-EVENT",
+      "type": "rotating",
+      "house": null,
+      "name": "What's on: featured event listing",
+      "page": "What's on",
+      "section": "whats-on",
+      "position": "In the Featured events row near the top of What’s on",
+      "format": "featured-listing",
+      "opportunity": "advertising",
+      "route": "whats-on",
+      "devices": "both",
+      "conditions": []
+    },
+    {
+      "id": "ART-AD-FEATURE",
+      "type": "rotating",
+      "house": null,
+      "name": "Advertisement feature",
+      "page": "Article",
+      "section": "article",
+      "position": "A full article page, listed with the news and clearly labelled as paid content",
+      "format": "ad-feature",
+      "opportunity": "advertising",
+      "route": "a-partner-chalk-stream",
+      "devices": "both",
+      "conditions": []
     }
   ],
   "bookings": [
@@ -2369,7 +4368,8 @@
       "placements": [
         "HOME-RAIL-MREC-1",
         "WO-HUB-LB",
-        "VIL-WICKHAM-LB"
+        "VIL-WICKHAM-LB",
+        "CAMP-FESTIVE-EVENTS-LB"
       ]
     },
     {
@@ -2690,6 +4690,52 @@
         "tone": "slate"
       },
       "desc": "Builders restoring flint and brick homes across the valley."
+    },
+    {
+      "kind": "partner",
+      "label": "Supported by",
+      "active": true,
+      "priority": 1,
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "sample": true,
+      "desktopArt": null,
+      "mobileArt": null,
+      "url": "#",
+      "id": "PT-008",
+      "advertiser": "The Drovers Arms",
+      "placements": [
+        "CAMP-CHRISTMAS-DINING-PARTNER"
+      ],
+      "logo": {
+        "text": "The Drovers Arms",
+        "sub": "West Meon",
+        "tone": "olive"
+      },
+      "desc": "Village pub serving Christmas lunches through December."
+    },
+    {
+      "kind": "partner",
+      "label": "Supported by",
+      "active": true,
+      "priority": 1,
+      "start": "2026-12-01",
+      "end": "2027-11-30",
+      "sample": true,
+      "desktopArt": null,
+      "mobileArt": null,
+      "url": "#",
+      "id": "PT-009",
+      "advertiser": "Valley Vets",
+      "placements": [
+        "MOMENTS-PARTNER"
+      ],
+      "logo": {
+        "text": "Valley Vets",
+        "sub": "Swanmore",
+        "tone": "navy"
+      },
+      "desc": "Founding supporter of Meon Moments."
     }
   ],
   "reporting": {
