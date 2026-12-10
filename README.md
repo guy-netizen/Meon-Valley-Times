@@ -86,7 +86,7 @@ Readers never see notes for the team. Add `?preview=dev` (or `?preview=ads`) to 
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-On Netlify: connect this repo, no build command, publish directory `.` (already set in `netlify.toml`).
+On Netlify: connect this repo, no build command, publish directory `.` (already set in `netlify.toml`). Netlify form detection is deliberately off: the prototype's forms are demonstrations, and live submissions will go through Tally and Airtable (see `PROTOTYPE-STATUS.md`).
 
 ## Design approach
 

@@ -15,15 +15,16 @@ On the site itself, sample content is marked "Illustrative sample" where it coul
 - **Saved stories, choosing a village, share links, Copy link and Get the app (installable).** These use the browser's own storage and features.
 - **Advertising rules:** dates, rotation, one advertiser per page, no advertising on sensitive stories, and house promotions when a position is unsold. These all run from `assets/js/ads.js`.
 
-## Built, but not connected to a live system
-- **Forms** send to Netlify Forms. There are five:
+## Built, but not connected to a live system (demonstration)
+Decision (Guy, 10 December): the prototype is for reviewing and demonstrating the proposed functionality, not for collecting live enquiries. **Netlify form detection stays off.** For the live site, submissions will be managed in **Tally and Airtable** wherever appropriate, not in another system.
+- **Forms** are front-end demonstrations. In the code they post to Netlify Forms, which is switched off. There are five:
   - contact Andrea (`work-enquiry`)
   - reader contributions and moments (`reader-contribution`)
   - add your business (`business-listing`)
   - newsletter sign-up (`newsletter-signup`)
   - the partnership finder enquiry, on the separate work-with-us site
-- **Form detection is not switched on** for the prototype site yet. Until it is, every form tells the person it couldn't send and offers an email address instead. None of them claims a submission was received when it wasn't.
-- **Nothing is emailed automatically.** That needs Netlify form notifications set up, or a mail service.
+- **Because form detection is off,** every form tells the person it couldn't send and offers an email address instead. None of them claims a submission was received when it wasn't.
+- **Nothing is sent or emailed.**
 - **Newsletter sign-ups are not added to a mailing list,** because no newsletter service is connected.
 - **Meon Moments:** submissions are moderated by hand. The Tally form for the Airtable community content hub is a placeholder, shown only in the development view.
 
@@ -35,7 +36,7 @@ On the site itself, sample content is marked "Illustrative sample" where it coul
 - **The partnership builder (separate work-with-us site)** is for internal sales conversations and is not linked from the public pages.
 
 ## Outstanding before launch
-- Switch on Netlify form detection and notifications for the forms above, or connect them to the CMS.
+- Connect the forms to Tally and the Airtable community content hub, replacing the prototype's Netlify Forms code. This covers reader contributions, Meon Moments, business listings, enquiries to Andrea and the newsletter.
 - Choose a newsletter service and connect the sign-up forms.
 - Replace sample advertisers and bookings with real ones, using an ad server or booking process.
 - Confirm prices, and the company details still marked TBC.
