@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "note": "Prototype inventory. All bookings are fictional samples.",
   "formats": {
     "super-leaderboard": {
@@ -94,7 +94,7 @@
     {
       "id": "ART-RAIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Article sidebar rectangle",
       "page": "Article",
       "section": "article",
@@ -146,7 +146,7 @@
     {
       "id": "NEWS-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Latest news: sidebar rectangle",
       "page": "Latest news",
       "section": "news",
@@ -190,7 +190,7 @@
     {
       "id": "NEWS-CRIME-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Crime and courts: sidebar rectangle",
       "page": "Crime and courts",
       "section": "news",
@@ -234,7 +234,7 @@
     {
       "id": "NEWS-COUNCIL-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Council and planning: sidebar rectangle",
       "page": "Council and planning",
       "section": "news",
@@ -278,7 +278,7 @@
     {
       "id": "NEWS-ENVIRONMENT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Environment: sidebar rectangle",
       "page": "Environment",
       "section": "news",
@@ -322,7 +322,7 @@
     {
       "id": "NEWS-EDUCATION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Schools and education: sidebar rectangle",
       "page": "Schools and education",
       "section": "news",
@@ -366,7 +366,7 @@
     {
       "id": "NEWS-BUSINESS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Business news: sidebar rectangle",
       "page": "Business news",
       "section": "news",
@@ -410,7 +410,7 @@
     {
       "id": "NEWS-SPORT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Sport: sidebar rectangle",
       "page": "Sport",
       "section": "news",
@@ -454,7 +454,7 @@
     {
       "id": "NEWS-OPINION-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Opinion: sidebar rectangle",
       "page": "Opinion",
       "section": "news",
@@ -498,7 +498,7 @@
     {
       "id": "NEWS-SPOTLIGHT-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "In the Spotlight: sidebar rectangle",
       "page": "In the Spotlight",
       "section": "news",
@@ -542,7 +542,7 @@
     {
       "id": "NEWS-BRIEF-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "News in brief: sidebar rectangle",
       "page": "News in brief",
       "section": "news",
@@ -586,7 +586,7 @@
     {
       "id": "LL-GOOD-NEWS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Good news: sidebar rectangle",
       "page": "Good news",
       "section": "local-life",
@@ -630,7 +630,7 @@
     {
       "id": "LL-NOSTALGIA-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Nostalgia and heritage: sidebar rectangle",
       "page": "Nostalgia and heritage",
       "section": "local-life",
@@ -674,7 +674,7 @@
     {
       "id": "LL-GREENER-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "A greener Meon Valley: sidebar rectangle",
       "page": "A greener Meon Valley",
       "section": "local-life",
@@ -718,7 +718,7 @@
     {
       "id": "LL-HEROES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meon Valley Heroes: sidebar rectangle",
       "page": "Meon Valley Heroes",
       "section": "local-life",
@@ -762,7 +762,7 @@
     {
       "id": "LL-OUR-STORIES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Our valley, our stories: sidebar rectangle",
       "page": "Our valley, our stories",
       "section": "local-life",
@@ -806,7 +806,7 @@
     {
       "id": "LL-WHY-WE-LOVE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Why we love the Meon Valley: sidebar rectangle",
       "page": "Why we love the Meon Valley",
       "section": "local-life",
@@ -850,7 +850,7 @@
     {
       "id": "LL-LENS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Through your lens: sidebar rectangle",
       "page": "Through your lens",
       "section": "local-life",
@@ -873,8 +873,8 @@
       "id": "LL-CALENDAR-PARTNER",
       "type": "exclusive",
       "house": null,
-      "name": "Meon Valley photography calendar: headline partner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: headline partner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Under the page introduction",
       "format": "partner",
@@ -884,8 +884,8 @@
       "id": "LL-CALENDAR-LB",
       "type": "rotating",
       "house": null,
-      "name": "Meon Valley photography calendar: banner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: banner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "After the first block of stories or listings",
       "format": "leaderboard",
@@ -894,9 +894,9 @@
     {
       "id": "LL-CALENDAR-MREC",
       "type": "rotating",
-      "house": null,
-      "name": "Meon Valley photography calendar: sidebar rectangle",
-      "page": "Meon Valley photography calendar",
+      "house": "app",
+      "name": "Meon Valley calendar photography competition: sidebar rectangle",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Right-hand column on desktop",
       "format": "mrec",
@@ -906,8 +906,8 @@
       "id": "LL-CALENDAR-LB-2",
       "type": "rotating",
       "house": null,
-      "name": "Meon Valley photography calendar: lower banner",
-      "page": "Meon Valley photography calendar",
+      "name": "Meon Valley calendar photography competition: lower banner",
+      "page": "Meon Valley calendar photography competition",
       "section": "local-life",
       "position": "Further down longer pages",
       "format": "leaderboard",
@@ -938,7 +938,7 @@
     {
       "id": "LL-YOUNG-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Young Meon Valley: sidebar rectangle",
       "page": "Young Meon Valley",
       "section": "local-life",
@@ -982,7 +982,7 @@
     {
       "id": "LL-AWARDS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community awards: sidebar rectangle",
       "page": "Community awards",
       "section": "local-life",
@@ -1026,7 +1026,7 @@
     {
       "id": "LL-GROUPS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Community groups and volunteering: sidebar rectangle",
       "page": "Community groups and volunteering",
       "section": "local-life",
@@ -1070,7 +1070,7 @@
     {
       "id": "DL-FOOD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Food and drink: sidebar rectangle",
       "page": "Food and drink",
       "section": "discover-local",
@@ -1114,7 +1114,7 @@
     {
       "id": "DL-HOMES-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Homes and gardens: sidebar rectangle",
       "page": "Homes and gardens",
       "section": "discover-local",
@@ -1158,7 +1158,7 @@
     {
       "id": "DL-SHOPPING-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shopping and services: sidebar rectangle",
       "page": "Shopping and services",
       "section": "discover-local",
@@ -1202,7 +1202,7 @@
     {
       "id": "DL-HEALTH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Health and wellbeing: sidebar rectangle",
       "page": "Health and wellbeing",
       "section": "discover-local",
@@ -1246,7 +1246,7 @@
     {
       "id": "DL-JOBS-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Local jobs and careers: sidebar rectangle",
       "page": "Local jobs and careers",
       "section": "discover-local",
@@ -1290,7 +1290,7 @@
     {
       "id": "DL-THINGS-TO-DO-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Things to do: sidebar rectangle",
       "page": "Things to do",
       "section": "discover-local",
@@ -1332,7 +1332,7 @@
     {
       "id": "DL-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Discover local: sidebar rectangle",
       "page": "Discover local",
       "section": "discover-local",
@@ -1372,7 +1372,7 @@
     {
       "id": "WO-HUB-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "What's on: sidebar rectangle",
       "page": "What's on",
       "section": "whats-on",
@@ -1414,7 +1414,7 @@
     {
       "id": "VIL-BISHOPS-WALTHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Bishop's Waltham: sidebar rectangle",
       "page": "Bishop's Waltham",
       "section": "villages",
@@ -1458,7 +1458,7 @@
     {
       "id": "VIL-BOTLEY-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Botley: sidebar rectangle",
       "page": "Botley",
       "section": "villages",
@@ -1502,7 +1502,7 @@
     {
       "id": "VIL-CORHAMPTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Corhampton: sidebar rectangle",
       "page": "Corhampton",
       "section": "villages",
@@ -1546,7 +1546,7 @@
     {
       "id": "VIL-CURDRIDGE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Curdridge: sidebar rectangle",
       "page": "Curdridge",
       "section": "villages",
@@ -1590,7 +1590,7 @@
     {
       "id": "VIL-DENMEAD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Denmead: sidebar rectangle",
       "page": "Denmead",
       "section": "villages",
@@ -1634,7 +1634,7 @@
     {
       "id": "VIL-DROXFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Droxford: sidebar rectangle",
       "page": "Droxford",
       "section": "villages",
@@ -1678,7 +1678,7 @@
     {
       "id": "VIL-EAST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "East Meon: sidebar rectangle",
       "page": "East Meon",
       "section": "villages",
@@ -1722,7 +1722,7 @@
     {
       "id": "VIL-EXTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Exton: sidebar rectangle",
       "page": "Exton",
       "section": "villages",
@@ -1766,7 +1766,7 @@
     {
       "id": "VIL-HAMBLEDON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Hambledon: sidebar rectangle",
       "page": "Hambledon",
       "section": "villages",
@@ -1810,7 +1810,7 @@
     {
       "id": "VIL-MEONSTOKE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Meonstoke: sidebar rectangle",
       "page": "Meonstoke",
       "section": "villages",
@@ -1854,7 +1854,7 @@
     {
       "id": "VIL-NEWTOWN-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Newtown: sidebar rectangle",
       "page": "Newtown",
       "section": "villages",
@@ -1898,7 +1898,7 @@
     {
       "id": "VIL-SHEDFIELD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shedfield: sidebar rectangle",
       "page": "Shedfield",
       "section": "villages",
@@ -1942,7 +1942,7 @@
     {
       "id": "VIL-SHIRRELL-HEATH-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Shirrell Heath: sidebar rectangle",
       "page": "Shirrell Heath",
       "section": "villages",
@@ -1986,7 +1986,7 @@
     {
       "id": "VIL-SOBERTON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Soberton: sidebar rectangle",
       "page": "Soberton",
       "section": "villages",
@@ -2004,6 +2004,50 @@
       "position": "Further down longer pages",
       "format": "leaderboard",
       "village": "Soberton"
+    },
+    {
+      "id": "VIL-SOUTHWICK-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Southwick: headline partner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Under the page introduction",
+      "format": "partner",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "After the first block of stories or listings",
+      "format": "leaderboard",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Southwick: sidebar rectangle",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "village": "Southwick"
+    },
+    {
+      "id": "VIL-SOUTHWICK-LB-2",
+      "type": "rotating",
+      "house": null,
+      "name": "Southwick: lower banner",
+      "page": "Southwick",
+      "section": "villages",
+      "position": "Further down longer pages",
+      "format": "leaderboard",
+      "village": "Southwick"
     },
     {
       "id": "VIL-SWANMORE-PARTNER",
@@ -2030,7 +2074,7 @@
     {
       "id": "VIL-SWANMORE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Swanmore: sidebar rectangle",
       "page": "Swanmore",
       "section": "villages",
@@ -2074,7 +2118,7 @@
     {
       "id": "VIL-UPHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Upham: sidebar rectangle",
       "page": "Upham",
       "section": "villages",
@@ -2118,7 +2162,7 @@
     {
       "id": "VIL-WALTHAM-CHASE-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Waltham Chase: sidebar rectangle",
       "page": "Waltham Chase",
       "section": "villages",
@@ -2162,7 +2206,7 @@
     {
       "id": "VIL-WARNFORD-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Warnford: sidebar rectangle",
       "page": "Warnford",
       "section": "villages",
@@ -2206,7 +2250,7 @@
     {
       "id": "VIL-WEST-MEON-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "West Meon: sidebar rectangle",
       "page": "West Meon",
       "section": "villages",
@@ -2224,50 +2268,6 @@
       "position": "Further down longer pages",
       "format": "leaderboard",
       "village": "West Meon"
-    },
-    {
-      "id": "VIL-WHITELEY-PARTNER",
-      "type": "exclusive",
-      "house": null,
-      "name": "Whiteley: headline partner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Under the page introduction",
-      "format": "partner",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "After the first block of stories or listings",
-      "format": "leaderboard",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-MREC",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: sidebar rectangle",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Right-hand column on desktop",
-      "format": "mrec",
-      "village": "Whiteley"
-    },
-    {
-      "id": "VIL-WHITELEY-LB-2",
-      "type": "rotating",
-      "house": null,
-      "name": "Whiteley: lower banner",
-      "page": "Whiteley",
-      "section": "villages",
-      "position": "Further down longer pages",
-      "format": "leaderboard",
-      "village": "Whiteley"
     },
     {
       "id": "VIL-WICKHAM-PARTNER",
@@ -2294,7 +2294,7 @@
     {
       "id": "VIL-WICKHAM-MREC",
       "type": "rotating",
-      "house": null,
+      "house": "app",
       "name": "Wickham: sidebar rectangle",
       "page": "Wickham",
       "section": "villages",
@@ -2332,6 +2332,610 @@
       "section": "villages",
       "position": "With each Village in focus feature",
       "format": "partner"
+    },
+    {
+      "id": "MOMENTS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Meon Moments: founding supporter",
+      "page": "Meon Moments",
+      "section": "moments",
+      "position": "Under the Meon Moments introduction, with a credit line in the homepage Meon Moments feature",
+      "format": "partner"
+    },
+    {
+      "id": "LL-CALENDAR-U16-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Under-16 category partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the category details",
+      "format": "partner",
+      "theme": "calendar"
+    },
+    {
+      "id": "LL-CALENDAR-16PLUS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Age 16 and over category partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the category details",
+      "format": "partner",
+      "theme": "calendar"
+    },
+    {
+      "id": "LL-CALENDAR-PRIZE-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Calendar competition: Prize partner",
+      "page": "Meon Valley calendar photography competition",
+      "section": "local-life",
+      "position": "With the prizes",
+      "format": "partner",
+      "theme": "calendar"
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "New Year and wellbeing: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing"
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "New Year and wellbeing: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing"
+    },
+    {
+      "id": "CAMP-NEW-YEAR-WELLBEING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "New Year and wellbeing: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "New Year and wellbeing",
+      "section": "campaigns",
+      "campaign": "new-year-wellbeing"
+    },
+    {
+      "id": "CAMP-VALENTINES-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Valentine's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines"
+    },
+    {
+      "id": "CAMP-VALENTINES-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Valentine's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines"
+    },
+    {
+      "id": "CAMP-VALENTINES-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Valentine's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Valentine's Day",
+      "section": "campaigns",
+      "campaign": "valentines"
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Mother's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day"
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Mother's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day"
+    },
+    {
+      "id": "CAMP-MOTHERS-DAY-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Mother's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Mother's Day",
+      "section": "campaigns",
+      "campaign": "mothers-day"
+    },
+    {
+      "id": "CAMP-EASTER-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Easter: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter"
+    },
+    {
+      "id": "CAMP-EASTER-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Easter: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter"
+    },
+    {
+      "id": "CAMP-EASTER-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Easter: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Easter",
+      "section": "campaigns",
+      "campaign": "easter"
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Spring homes and gardens: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes"
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Spring homes and gardens: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes"
+    },
+    {
+      "id": "CAMP-SPRING-HOMES-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Spring homes and gardens: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Spring homes and gardens",
+      "section": "campaigns",
+      "campaign": "spring-homes"
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "May bank holidays: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays"
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "May bank holidays: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays"
+    },
+    {
+      "id": "CAMP-MAY-BANK-HOLIDAYS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "May bank holidays: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "May bank holidays",
+      "section": "campaigns",
+      "campaign": "may-bank-holidays"
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Father's Day: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day"
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Father's Day: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day"
+    },
+    {
+      "id": "CAMP-FATHERS-DAY-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Father's Day: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Father's Day",
+      "section": "campaigns",
+      "campaign": "fathers-day"
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Village fêtes and festivals: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals"
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Village fêtes and festivals: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals"
+    },
+    {
+      "id": "CAMP-FETES-FESTIVALS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Village fêtes and festivals: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Village fêtes and festivals",
+      "section": "campaigns",
+      "campaign": "fetes-festivals"
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Summer holidays: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays"
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Summer holidays: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays"
+    },
+    {
+      "id": "CAMP-SUMMER-HOLIDAYS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Summer holidays: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Summer holidays",
+      "section": "campaigns",
+      "campaign": "summer-holidays"
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Back to school: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school"
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Back to school: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school"
+    },
+    {
+      "id": "CAMP-BACK-TO-SCHOOL-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Back to school: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Back to school",
+      "section": "campaigns",
+      "campaign": "back-to-school"
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Harvest and autumn: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn"
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Harvest and autumn: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn"
+    },
+    {
+      "id": "CAMP-HARVEST-AUTUMN-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Harvest and autumn: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Harvest and autumn",
+      "section": "campaigns",
+      "campaign": "harvest-autumn"
+    },
+    {
+      "id": "CAMP-HALLOWEEN-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Halloween: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween"
+    },
+    {
+      "id": "CAMP-HALLOWEEN-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Halloween: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween"
+    },
+    {
+      "id": "CAMP-HALLOWEEN-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Halloween: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Halloween",
+      "section": "campaigns",
+      "campaign": "halloween"
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Bonfire Night: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night"
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Bonfire Night: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night"
+    },
+    {
+      "id": "CAMP-BONFIRE-NIGHT-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Bonfire Night: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Bonfire Night",
+      "section": "campaigns",
+      "campaign": "bonfire-night"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Christmas shopping: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Christmas shopping: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-SHOPPING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Christmas shopping: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Christmas shopping",
+      "section": "campaigns",
+      "campaign": "christmas-shopping"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Christmas dining: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Christmas dining: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining"
+    },
+    {
+      "id": "CAMP-CHRISTMAS-DINING-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Christmas dining: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Christmas dining",
+      "section": "campaigns",
+      "campaign": "christmas-dining"
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "Festive events: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events"
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "Festive events: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events"
+    },
+    {
+      "id": "CAMP-FESTIVE-EVENTS-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "Festive events: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "Festive events",
+      "section": "campaigns",
+      "campaign": "festive-events"
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-PARTNER",
+      "type": "exclusive",
+      "house": null,
+      "name": "New Year's Eve: campaign partner",
+      "position": "Under the campaign introduction",
+      "format": "partner",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve"
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-LB",
+      "type": "rotating",
+      "house": null,
+      "name": "New Year's Eve: banner",
+      "position": "Between the campaign content blocks",
+      "format": "leaderboard",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve"
+    },
+    {
+      "id": "CAMP-NEW-YEARS-EVE-MREC",
+      "type": "rotating",
+      "house": "app",
+      "name": "New Year's Eve: sidebar rectangle",
+      "position": "Right-hand column on desktop",
+      "format": "mrec",
+      "page": "New Year's Eve",
+      "section": "campaigns",
+      "campaign": "new-years-eve"
     }
   ],
   "bookings": [
@@ -2369,7 +2973,8 @@
       "placements": [
         "HOME-RAIL-MREC-1",
         "WO-HUB-LB",
-        "VIL-WICKHAM-LB"
+        "VIL-WICKHAM-LB",
+        "CAMP-FESTIVE-EVENTS-LB"
       ]
     },
     {
@@ -2690,6 +3295,52 @@
         "tone": "slate"
       },
       "desc": "Builders restoring flint and brick homes across the valley."
+    },
+    {
+      "kind": "partner",
+      "label": "Supported by",
+      "active": true,
+      "priority": 1,
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "sample": true,
+      "desktopArt": null,
+      "mobileArt": null,
+      "url": "#",
+      "id": "PT-008",
+      "advertiser": "The Drovers Arms",
+      "placements": [
+        "CAMP-CHRISTMAS-DINING-PARTNER"
+      ],
+      "logo": {
+        "text": "The Drovers Arms",
+        "sub": "West Meon",
+        "tone": "olive"
+      },
+      "desc": "Village pub serving Christmas lunches through December."
+    },
+    {
+      "kind": "partner",
+      "label": "Supported by",
+      "active": true,
+      "priority": 1,
+      "start": "2026-12-01",
+      "end": "2027-11-30",
+      "sample": true,
+      "desktopArt": null,
+      "mobileArt": null,
+      "url": "#",
+      "id": "PT-009",
+      "advertiser": "Valley Vets",
+      "placements": [
+        "MOMENTS-PARTNER"
+      ],
+      "logo": {
+        "text": "Valley Vets",
+        "sub": "Swanmore",
+        "tone": "navy"
+      },
+      "desc": "Founding supporter of Meon Moments."
     }
   ],
   "reporting": {

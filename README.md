@@ -28,6 +28,57 @@ Following the editor's feedback that the first prototype felt too clinical, this
 - **Inventory:** `#inventory` lists formats, all placements with status, sample bookings and the site architecture. `?preview=ads` (or the footer switch) outlines every position on the site with its reference, and previews unlaunched sections. `node tools/export-placements.js` writes `assets/data/placements.json` for the partnership visualiser.
 - **Not built:** impression and click reporting, booking, scheduling, payment, artwork upload.
 
+## Reader contributions in place (9 Dec)
+
+Every invitation to contribute (homepage, Nostalgia, reader photographs, village pages, Local life themes, What's on, Support, About, Village in focus) now opens one shared form directly on the page instead of an email link. Readers choose news tip, community news, letter, event or photograph; event fields and a photo upload appear as needed. It posts to a Netlify form named `reader-contribution`, like the other prototype forms. Form detection and notifications must be switched on in Netlify for submissions to arrive.
+
+## Get the app, without a pop-up (9 Dec)
+
+A calm "Get the Meon Valley Times app" strip sits on the homepage (after Community contributions) and the Saved page, and readers can hide it. Unsold sidebar rectangles (every section, theme, guide, village and the article sidebar) fall back to an app house promotion. Every "Get the app" link uses the browser's own install prompt where it exists, otherwise it opens `#app`, which has steps for iPhone, Android and computers. None of it shows once the site is running as the installed app. The phone banner remains: phones only, third page view, dismissible.
+
+## Annual programme: photography, Village in focus, seasonal campaigns (9 Dec)
+
+All configured in `assets/js/data.js`; existing placement references are unchanged.
+
+- **Photography** (`#photography` in Local life) has two separate journeys. *Through your lens* (`#t-lens`, `MVT.lens`) is open all year: gallery with captions and credits, photograph of the month, in-page submission (Tally placeholder), optional partner. *Calendar photography competition* (`#t-calendar`, `MVT.competition`) is time-bound: dates, two age categories with six winners each, draft rules, judging, prizes, under-16 guardian permission, separate calendar reproduction permission, entry form placeholder, shortlist, winners and calendar sales sections. Unconfirmed values are `null` and are left out for readers. Lens photos are never entered into the competition.
+- **Village in focus** (`#village-in-focus`, `MVT.vifSchedule`): this month, next month with an invitation to contribute, list a business or partner, proposed schedule, and an archive that stays on each village page. Entries marked `proposed` are labelled in the development view; readers see this month and next only.
+- **Seasonal campaigns** (`MVT.campaigns`, `#c-<id>`): 18 time-bound campaigns hosted in existing sections. Only `launched` campaigns reach readers; active and starting-soon ones are highlighted on the homepage and their host page. After the end date, `archive` campaigns stay readable without a call to action. Each campaign with `ads` gets `CAMP-<ID>-PARTNER`, `-LB` and `-MREC` (Remembrance has none). The full programme is in `#inventory`.
+
+## About us and the coverage map (9 Dec)
+
+- `#about` uses Guy's final reader-facing copy (who we are, what matters to us, coverage area, more than local news, how we're funded, good for local business, get involved, editorial standards). Outstanding checks for Steve are in the handover document, not on the page.
+- `coverageMap(id)` + `initMaps()` + `buildMap()` in `app.js`: a label-led map on About us and Our villages, drawn with Leaflet (vendored in `assets/vendor/leaflet`, BSD-2) and no map tiles. Every village name and dot is a link straight to its village page; labels are re-placed at each zoom to avoid overlaps, with leader lines where needed. The A to Z list underneath is the accessible alternative.
+- Village locations: `MVT.villageGeo` in `data.js`, from Ordnance Survey grid references (Wikipedia, BritishPlaceNames.uk).
+- Base map: `assets/data/meon-map.json`. Coastline from OpenStreetMap land polygons (ODbL, attribution shown on the map), clipped and smoothed. River Meon is a simplified course through its source and mouth grid references (Wikipedia) and the villages it flows through; replace with OS Open Rivers geometry (free, OGL) before launch. Neighbouring towns from GeoNames (CC BY 4.0). Parish outlines: ONS Parishes and Non Civil Parished Areas (December 2024) Boundaries EW BGC (Open Government Licence v3.0, contains OS data); the 17 parishes containing our 21 communities are tinted, neighbours outlined. Newtown sits in Soberton parish; Shirrell Heath and Waltham Chase in Shedfield; Corhampton and Meonstoke share one parish.
+- The village list matches the live site: Southwick replaces Whiteley, so `VIL-WHITELEY-*` placements became `VIL-SOUTHWICK-*`.
+
+## Work with us, simplified (10 Dec)
+
+The main page (`#work-with-us`) keeps the headline and audience figures and offers four journeys: Advertise your business (first and most prominent), Get your business listed, Become a local partner and Support a community project. Below them is a full-width "See your business on our website" feature linking to `visualiser.html` (built on PR 6), then a short contact section with Andrea and a simple enquiry form (Netlify form `work-enquiry`, with a hidden `topic` field saying which page it came from).
+
+Secondary pages: `#advertise` (website advertising, newsletter promotions, featured listings and paid business features, with prices, how to book and a booking form; website display rates show "Rates on request" until agreed), `#partnerships` (the four paid packages with expandable inclusions, section and feature partnerships, FAQ), `#community-projects` (Meon Moments plus the existing proposed projects). All prices, packages, features and projects still come from `MVT.commercial`; no placements or data were removed. The partnership builder is no longer linked from these pages and is kept for internal planning. Preview images: `assets/img/wk-preview-{desktop,mobile}.jpg` are screenshots of the prototype homepage.
+
+## Discover local: directory search (10 Dec)
+
+Above the Local business directory listings: search (name, service, trade or keyword, accent-insensitive), business type (specific types from `MVT.bizTypes`, grouped by guide; only types with listings are offered), village or area (a village shows businesses based there plus those with `area: 'valley'`; "Serving the whole Meon Valley" shows only those), sort A to Z (default) or Z to A, Clear filters, and a live results count. All filters combine and run in the browser. The four guides above now filter the directory in place: `#g-<guide>` renders Discover local with that guide applied (and its DL-<GUIDE> placements), and tapping the active guide shows all again. Free listings and enhanced profiles are both searchable and keep their styling. Each listing has `type`, `tags` (search keywords) and optional `area`. Four fictional sample listings were added (plumber, electrician, café, hairdresser).
+
+The service worker now fetches `.json` data network first, and the map data URL is versioned, so map changes show without a second reload.
+
+## Meon Moments (10 Dec)
+
+"Celebrating valley life, one little moment at a time." A space for reader thank-yous, proud moments, milestones, tributes and everyday moments, in five categories: Meon Thanks, Proud moments, Life's milestones, Remembering and Just because. It is not a news category. Community heroes was removed (Guy, 10 Dec) to avoid confusion with the separate Meon Valley Heroes campaign, which has its own nomination process and partnerships.
+
+- Main navigation item between Local life and What's on, plus menu and footer links. Routes: `#moments` (landing page), `#m-<id>` (a single moment, the link people share), `#share-moment` (the landing page, scrolled to the form).
+- Data: `MVT.moments` in `data.js` holds six categories and the moments. The eight example moments are fictional (`example: true`) and labelled only in the development view. Four have photo-real AI images (`assets/img/photos/moment-*.jpg`, ElevenLabs flow YQUFzuInOJHi3BL4jHmO).
+- Cards show the category, title, message, who it is from, the village and the date, with or without a photo. Readers can filter by category and village, and share a moment by Facebook, WhatsApp, X or copied link.
+- Homepage: a permanent feature showing the latest four moments, with "Share your moment" and "See all moments".
+- Submission: the in-page form (`contribForm('moment')`) sends to the existing Netlify form `reader-contribution`, adding moment type, signature and headline fields. The dedicated Tally form goes where the development-view placeholder sits, feeding the Airtable MVT community content hub (`MVT.moments.tally`). Every moment is moderated, with no automatic publishing, comments or accounts.
+- Commercial: one founding supporter, `MOMENTS-PARTNER`, exclusive, labelled "Supported by". It shows under the introduction and as a credit line in the homepage feature and on single moments. The sample booking is PT-009, fictional. There is no display advertising on Meon Moments.
+
+## Development view
+
+Readers never see notes for the team. Add `?preview=dev` (or `?preview=ads`) to any URL to switch on the development view: it shows every advertising position with its reference, AI image captions, sample labels, unconfirmed schedules, unlaunched sections and the prototype notes in the footer. The footer button turns it off again.
+
 ## Run it
 
 ```
