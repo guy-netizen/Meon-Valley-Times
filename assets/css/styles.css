@@ -1331,3 +1331,7 @@ html.inv .dev-only:not(.proto-tools):not(.proto-note):not(.tag-prop){outline:1px
 .linkish{background:none;border:0;padding:0;font:inherit;color:var(--green);text-decoration:underline;cursor:pointer}
 @media (max-width:1100px){.dir-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.dir-tools .dt-q{grid-column:1/-1}}
 @media (max-width:560px){.dir-tools{grid-template-columns:1fr 1fr;padding:14px}.dir-tools .btn-line{grid-column:1/-1;height:auto}}
+
+/* Placement visualiser (?viz): development view without its markings; only the previewed position is drawn */
+html.viz .slot,html.viz .partner-box{outline:none}
+html.viz .inv-tag,html.viz .slot-empty,html.viz .pb-empty,html.viz .slot-off,html.viz .dev-only{display:none!important}

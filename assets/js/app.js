@@ -117,11 +117,16 @@ const pad = n => String(n).padStart(2, '0');
 const TODAY_S = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(TODAY.getDate())}`;
 let usedAdv = new Set();
 const preview = () => document.documentElement.classList.contains('inv');
+/* Placement visualiser (visualiser.html loads the site with ?viz): conditional positions are always drawn,
+   so a prospect can see where they sit, and prompts that would cover the page stay hidden. */
+const VIZ = /[?&]viz\b/.test(location.search);
+// Pages behave as in the development view (so planned sections and campaigns can be shown), without its markings.
+if (VIZ) document.documentElement.classList.add('viz', 'inv');
 const plOf = id => ADS.placements.find(p => p.id === id);
 /* Already running as the installed app? Then never promote the app. */
 const isApp = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
 /* "Get the app": a calm, dismissible strip for prominent pages (never a pop-up). */
-const appStrip = (src = '') => isApp() || store.get('appStripHidden', false) ? '' : `<aside class="app-strip" aria-label="Get the app"><img src="assets/img/icon-192.png" alt="" width="56" height="56"><div><b>Get the Meon Valley Times app</b><span>Free. Local news one tap from your home screen, with stories saved to read offline.</span></div><p class="app-btns"><a class="btn-dark sm" href="#app" data-install data-src="${src}">Get the app</a><a class="app-how" href="#app">How it works</a></p><button class="app-x" type="button" data-app-hide aria-label="Hide this">&times;</button></aside>`;
+const appStrip = (src = '') => VIZ || isApp() || store.get('appStripHidden', false) ? '' : `<aside class="app-strip" aria-label="Get the app"><img src="assets/img/icon-192.png" alt="" width="56" height="56"><div><b>Get the Meon Valley Times app</b><span>Free. Local news one tap from your home screen, with stories saved to read offline.</span></div><p class="app-btns"><a class="btn-dark sm" href="#app" data-install data-src="${src}">Get the app</a><a class="app-how" href="#app">How it works</a></p><button class="app-x" type="button" data-app-hide aria-label="Hide this">&times;</button></aside>`;
 const dims = f => [f.desktop && `${f.desktop[0]}×${f.desktop[1]}`, f.mobile && `mobile ${f.mobile[0]}×${f.mobile[1]}`].filter(Boolean).join(', ') || 'flexible';
 const eligible = (pl, ctx = {}) => ADS.bookings.filter(b => b.active && b.placements.includes(pl.id) && b.start <= TODAY_S && TODAY_S <= b.end
   && (!b.categories || !ctx.category || b.categories.includes(ctx.category))
@@ -490,7 +495,7 @@ function inventoryView(sec = 'home') {
   const live = b => b.active && b.start <= TODAY_S && TODAY_S <= b.end;
   const rows = ADS.placements.filter(p => p.section === sec);
   const status = p => { const bs = bookedOn(p.id).filter(live); return bs.length ? `<span class="st on">Booked</span> ${bs.map(b => esc(b.advertiser)).join(', ')}` : p.house ? `<span class="st house">House promotion</span> ${p.house}` : '<span class="st">Available</span>'; };
-  const view = p => p.section === 'moments' ? '#moments' : p.campaign ? '#c-' + p.campaign : p.section === 'home' ? '#home' : p.section === 'article' ? '#a-droxford-wildlife' : p.village ? vLink(p.village) : p.theme ? '#t-' + p.theme : p.guide ? '#g-' + p.guide : p.category ? '#s-' + p.category : p.section === 'whats-on' ? '#whats-on' : p.section === 'discover-local' ? '#discover-local' : '#villages';
+  const view = p => '#' + p.route; // set for every placement in ads.js
   const tree = [
     ['Home', '#home', 'live', ['Latest news', 'News in brief', 'Most read', 'In the Spotlight', 'Local life highlights', 'Village discovery', 'Meon Moments', 'Upcoming events', 'Discover local', 'Newsletter registration', 'Reader contribution invitations']],
     ['News', '#news', 'live', sections.filter(s => !s.hidden).map(s => s.name)],
@@ -501,12 +506,12 @@ function inventoryView(sec = 'home') {
     ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
   ];
   return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#work-with-us">Work with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
-    <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; a copy for the partnership visualiser is at <a href="assets/data/placements.json"><code>assets/data/placements.json</code></a>.</p>
+    <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; the <a href="visualiser.html">placement visualiser</a> shows each one on desktop and mobile side by side, and the <a href="assets/data/placements.csv" download="mvt-placements.csv">downloadable inventory (CSV)</a> and <a href="assets/data/placements.json"><code>placements.json</code></a> are written from the same file by <code>node tools/export-placements.js</code>.</p>
     <p class="pg-btns"><button class="btn-dark sm" data-preview-toggle>${preview() ? 'Hide' : 'Show'} positions on the site</button><a class="btn-line sm" href="#work-with-us">Work with us</a></p></header>
   <section class="w-sec">${wHead('Formats')}<div class="adm-table"><table><thead><tr><th>Format</th><th>Desktop</th><th>Mobile</th><th>Notes</th></tr></thead><tbody>${Object.entries(F).map(([k, f]) => `<tr><td><b>${esc(f.name)}</b><br><code>${k}</code></td><td>${f.desktop ? f.desktop.join(' × ') : '&ndash;'}</td><td>${f.mobile ? f.mobile.join(' × ') : '&ndash;'}</td><td>${f.note || (k === 'mrec' ? 'Same artwork on mobile.' : f.desktop ? 'Separate mobile artwork, not a shrunk desktop banner.' : 'Mobile only.')}</td></tr>`).join('')}</tbody></table></div>
     <p class="pg-note">No pop-ups, interstitials, autoplay video or adverts over text or navigation. Space is reserved at the right size so pages don&rsquo;t jump; unsold positions collapse or show a house promotion.</p></section>
   <section class="w-sec">${wHead('Placements')}<div class="ev-filters">${secs.map(([k, n]) => `<button class="chip" data-invsec="${k}" aria-pressed="${k === sec}">${n} <small>${ADS.placements.filter(p => p.section === k).length}</small></button>`).join('')}</div>
-    <div class="adm-table"><table><thead><tr><th>Reference</th><th>Placement</th><th>Position</th><th>Format</th><th>Type</th><th>Status today</th><th></th></tr></thead><tbody>${rows.map(p => `<tr><td><code>${p.id}</code></td><td>${esc(p.name)}${p.village ? `<br><small>Village: ${esc(p.village)}</small>` : ''}${p.category ? `<br><small>Category: ${esc(p.category)}</small>` : ''}</td><td>${esc(p.position)}</td><td>${esc(F[p.format].name)}<br><small>${dims(F[p.format])}</small></td><td>${p.type}</td><td>${status(p)}</td><td><a class="more" href="${view(p)}">View</a></td></tr>`).join('')}</tbody></table></div></section>
+    <div class="adm-table"><table><thead><tr><th>Reference</th><th>Placement</th><th>Position</th><th>Format</th><th>Type</th><th>Status today</th><th></th></tr></thead><tbody>${rows.map(p => `<tr><td><code>${p.id}</code></td><td>${esc(p.name)}${p.village ? `<br><small>Village: ${esc(p.village)}</small>` : ''}${p.category ? `<br><small>Category: ${esc(p.category)}</small>` : ''}</td><td>${esc(p.position)}</td><td>${esc(F[p.format].name)}<br><small>${dims(F[p.format])}</small></td><td>${p.type}</td><td>${status(p)}</td><td><a class="more" href="${view(p)}">View</a> <a class="more" href="visualiser.html#${p.id}">Desktop and mobile</a></td></tr>`).join('')}</tbody></table></div></section>
   <section class="w-sec">${wHead('Sample bookings')}<div class="adm-table"><table><thead><tr><th>Booking</th><th>Advertiser or partner</th><th>Label</th><th>Placements</th><th>Dates</th><th>Priority</th><th>Status</th></tr></thead><tbody>${ADS.bookings.map(b => `<tr><td><code>${b.id}</code></td><td>${esc(b.advertiser)}<br><small>Fictional sample</small></td><td>${esc(b.label)}</td><td>${b.placements.map(x => `<code>${x}</code>`).join(' ')}${b.categories ? `<br><small>Categories: ${b.categories.join(', ')}</small>` : ''}</td><td>${b.start} to ${b.end}</td><td>${b.priority}</td><td>${live(b) ? 'Running' : b.active ? 'Outside dates' : 'Inactive'}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="w-sec">${wHead('Site architecture')}<div class="arch">${tree.map(([n, h, st, kids]) => `<div class="arch-col"><h3><a href="${h}">${n}</a></h3><ul>${kids.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="pg-note">Sections marked &ldquo;in development&rdquo; exist in the structure and have their own placements, but readers don&rsquo;t see them until they have content. Turn on &ldquo;Show positions on the site&rdquo; to preview them.</p></section>
@@ -552,7 +557,7 @@ const typeOf = p => bizTypes.find(t => t.id === p.type);
 const fold = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '');
 const dirHay = p => { const t = typeOf(p), g = guideOf(p); return fold([p.name, p.line, p.tags, p.cat, p.village, p.offer, t && t.name, t && t.one, g && g.name, p.area === 'valley' ? 'meon valley' : ''].join(' ')); };
 const byName = (a, b) => a.name.localeCompare(b.name, 'en-GB', { sensitivity: 'base' });
-const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}${p.charity ? ' charity' : ''}" data-name="${esc(p.name)}" data-type="${esc(p.type || '')}" data-guide="${esc(guideOf(p)?.id || '')}" data-village="${esc(p.village)}" data-area="${p.area || ''}" data-q="${esc(dirHay(p))}"><span class="mono">${mono(p.name)}</span><div>${typeOf(p) ? `<p class="dir-type">${esc(typeOf(p).one.charAt(0).toUpperCase() + typeOf(p).one.slice(1))}</p>` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li>${p.area === 'valley' ? '<li>Serves the whole Meon Valley</li>' : ''}<li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note dev-only">Sample businesses for the prototype.</p>`;
+const dirCards = l => `<div class="dir">${l.map(p => `<article class="dir-card${p.featured ? ' enhanced' : ''}${p.charity ? ' charity' : ''}"${p.featured ? ' data-placement="DL-LISTING-ENHANCED"' : ''} data-name="${esc(p.name)}" data-type="${esc(p.type || '')}" data-guide="${esc(guideOf(p)?.id || '')}" data-village="${esc(p.village)}" data-area="${p.area || ''}" data-q="${esc(dirHay(p))}"><span class="mono">${mono(p.name)}</span><div>${typeOf(p) ? `<p class="dir-type">${esc(typeOf(p).one.charAt(0).toUpperCase() + typeOf(p).one.slice(1))}</p>` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><ul><li><a href="${vLink(p.village)}">${esc(p.village)}</a></li>${p.area === 'valley' ? '<li>Serves the whole Meon Valley</li>' : ''}<li>${esc(p.hours)}</li>${p.featured && p.offer ? `<li class="offer">${esc(p.offer)}</li>` : ''}</ul></div><span class="badge-local">${p.charity ? 'Charity' : p.featured ? 'Enhanced profile' : 'Free listing'}</span></article>`).join('')}</div><p class="pg-note dev-only">Sample businesses for the prototype.</p>`;
 /* Directory search and filters (Guy, 10 Dec). Everything runs in the browser over the listings on the page; filters combine. */
 let dirState = { q: '', type: '', vil: '', sort: 'az' };
 function dirTools(g) {
@@ -632,7 +637,7 @@ function sectionBody(l, ads, ctx = {}, side = '') {
     <div class="grid3 cards-soft">${l.slice(1, 4).map(a => card(a)).join('')}</div>
     ${ads.lb(ctx)}
     ${l.length > 4 ? `<div class="grid3 cards-soft">${l.slice(4).map(a => card(a)).join('')}</div>` : ''}
-    ${l.length > 6 ? ads.lb2(ctx) : ''}</div>
+    ${l.length > 6 || VIZ ? ads.lb2(ctx) : ''}</div>
     <aside class="rail">${side}${ads.mrec(ctx)}</aside></section>`;
 }
 function sectionView(id) {
@@ -655,12 +660,12 @@ function eventsView(filter = 'all') {
     <nav class="sub-links" aria-label="What's on"><a href="#" data-jump="wo-cal">Events calendar</a><a href="#" data-jump="wo-feat">Featured events</a><button data-evf="seasonal">Seasonal events</button><a href="#" data-jump="wo-submit">Submit an event</a></nav></div>
     ${photo('carols', 'Families singing carols on a village square at dusk')}</header>
   ${ads.partner()}
-  ${feat.length ? `<section class="w-sec" id="wo-feat">${wHead('Featured events')}<div class="feat-ev">${feat.map(e => `<div class="feat-ev-card"><span class="ad-label">Featured listing &middot; Advertisement</span>${eventCard(e, true)}<small>Promoted by ${esc(e.featured)}. <span class="cr-sample-inline">Illustrative sample</span></small></div>`).join('')}</div></section>` : ''}
+  ${feat.length ? `<section class="w-sec" id="wo-feat">${wHead('Featured events')}<div class="feat-ev">${feat.map(e => `<div class="feat-ev-card" data-placement="WO-FEATURED-EVENT"><span class="ad-label">Featured listing &middot; Advertisement</span>${eventCard(e, true)}<small>Promoted by ${esc(e.featured)}. <span class="cr-sample-inline">Illustrative sample</span></small></div>`).join('')}</div></section>` : ''}
   <section class="two-col w-sec" id="wo-cal"><div>
     ${wHead('Events calendar')}
     <div class="ev-filters" role="group" aria-label="Filter events">${[['all', 'Upcoming'], ['weekend', 'Weekends'], ['free', 'Free'], ['family', 'Family'], ['seasonal', 'Seasonal']].map(([k, n]) => `<button class="chip" data-evf="${k}" aria-pressed="${k === filter}">${n}</button>`).join('')}</div>
     <div class="ev-days">${Object.entries(byDay).map(([d, es], i) => `<h3 class="ev-day">${dayHead(d)}</h3><div class="ev-list">${es.map(e => eventCard(e, true)).join('')}</div>${i === 1 ? ads.lb() : ''}`).join('') || '<div class="empty">Nothing matches that filter yet.</div>'}</div>
-    ${l.length > 6 ? ads.lb2() : ''}
+    ${l.length > 6 || VIZ ? ads.lb2() : ''}
   </div><aside class="rail">${ads.mrec()}</aside></section>
   <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Tell us about your community event and we&rsquo;ll add it to the calendar. Businesses can also <a href="#work-with-us">pay for a featured listing</a>.</p><div class="cf-panel">${contribForm('event', { types: ['event'], topic: "What's on" })}</div></div></section></div>`;
 }
@@ -671,7 +676,7 @@ function articleView(id) {
   const rel = sorted(articles.filter(x => x.id !== a.id && (x.village === a.village || x.sec === a.sec) && !x.brief && !x.partner)).slice(0, 4);
   const actx = { category: a.sec, village: a.village, sensitive: a.sensitive || !!a.partner };
   const mins = Math.max(2, Math.round((a.partnerBody || a.body).join(' ').split(' ').length / 200) + 1);
-  return `<div class="progress" id="prog"></div><div class="wrap"><div class="art"><article class="art-main">
+  return `<div class="progress" id="prog"></div><div class="wrap"><div class="art"><article class="art-main"${a.partner ? ' data-placement="ART-AD-FEATURE"' : ''}>
     <p class="crumb"><a href="#news">News</a> &rsaquo; <a href="#s-${s.id}">${esc(s.name)}</a> &rsaquo; ${a.villages.length ? a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`).join(', ') : esc(a.village)}</p>
     ${a.live ? '<span class="pill">Live updates</span>' : ''}
     ${a.partner ? '' : ''}<h1>${esc(a.title)}</h1><p class="standfirst">${esc(a.excerpt)}</p>
@@ -681,7 +686,7 @@ function articleView(id) {
     ${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
     ${a.partner ? `${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}<div class="prose">${a.partnerBody.map(p => `<p${/^This is a sample/.test(p) ? ' class="dev-only"' : ''}>${esc(p)}</p>`).join('')}</div>`
     : `<div class="prose"><p>${esc(a.excerpt)}</p>${a.body === MVT.sampleBody ? '<div class="dev-only">' : '<div>'}<p>${esc(a.body[0])}</p><p>${esc(a.body[1])}</p></div>
-      ${a.body.length + 1 >= 4 ? slot('ART-INLINE-MREC', actx) : ''}
+      ${a.body.length + 1 >= 4 || VIZ ? slot('ART-INLINE-MREC', actx) : ''}
       <div${a.body === MVT.sampleBody ? ' class="dev-only"' : ''}><blockquote>Local news works best when readers can follow the places and topics they care about.</blockquote><p>${esc(a.body[2])}</p><p>${esc(a.body[3])}</p></div></div>`}
     <p class="also-in">Also in: ${[...a.cats.filter(c => c !== a.sec).map(c => `<a href="#s-${c}">${esc(secOf(c).name)}</a>`), ...a.themes.map(t => `<a href="#t-${t}">${esc(themeOf(t).name)}</a>`), ...a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`)].join('') || '<span>News</span>'}</p>
     <div class="tagrow"><button class="chip" data-follow="${esc(a.village)}">+ Follow ${esc(a.village)}</button><button class="chip" data-follow="${esc(s.name)}">+ Follow ${esc(s.name)}</button></div>
@@ -1418,7 +1423,7 @@ let deferred = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
 const standalone = window.matchMedia?.('(display-mode: standalone)').matches;
 // Install prompt: phones only, never on the first page view, never over the article being read on desktop.
-window.addEventListener('hashchange', () => { const n = Number(sessionStorage.getItem('mvtViews') || 0) + 1; sessionStorage.setItem('mvtViews', n); if (n === 3 && !standalone && !store.get('installDismissed', false) && window.innerWidth < 641) $('#install').hidden = false; });
+window.addEventListener('hashchange', () => { const n = Number(sessionStorage.getItem('mvtViews') || 0) + 1; sessionStorage.setItem('mvtViews', n); if (n === 3 && !VIZ && !standalone && !store.get('installDismissed', false) && window.innerWidth < 641) $('#install').hidden = false; });
 // Any "Get the app" link: use the browser's own install prompt where it exists, otherwise show the how-to page.
 const doInstall = () => { if (deferred) { deferred.prompt(); deferred.userChoice?.then(c => { if (c.outcome === 'accepted') toast('Installing the Meon Valley Times'); }); deferred = null; return true; } return false; };
 document.addEventListener('click', e => {
@@ -1440,4 +1445,6 @@ $('#previewBtn').onclick = () => setPreview(!preview());
 
 setVillageLabel();
 render();
+// The placement visualiser redraws the page after adding a preview booking.
+window.MVT_RENDER = render;
 }

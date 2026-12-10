@@ -22,12 +22,33 @@
    Not built yet: impression and click reporting, scheduling from a booking system, payment.
    ===================================================================== */
 window.MVT_ADS = (() => {
+  /* desktop / mobile: the size the creative is built to, [width, height] in pixels, or null where the
+     format has no fixed size. creative: what an advertiser or partner supplies. */
   const formats = {
-    'super-leaderboard': { name: 'Super leaderboard', desktop: [970, 90], mobile: [320, 100] },
-    leaderboard: { name: 'Leaderboard', desktop: [728, 90], mobile: [320, 100] },
-    mrec: { name: 'Medium rectangle', desktop: [300, 250], mobile: [300, 250] },
-    'mobile-banner': { name: 'Mobile banner', desktop: null, mobile: [320, 50] },
-    partner: { name: 'Section partner recognition', desktop: null, mobile: null, note: 'Logo, name, short description and link. No fixed pixel size.' },
+    'super-leaderboard': { name: 'Super leaderboard', desktop: [970, 90], mobile: [320, 100],
+      creative: 'Two artworks: 970×90 for desktop and 320×100 for mobile. JPG, PNG or GIF, up to 150 KB each, plus a link. Or send a photo, headline, short line and button text and we build it in our template.' },
+    leaderboard: { name: 'Leaderboard', desktop: [728, 90], mobile: [320, 100],
+      creative: 'Two artworks: 728×90 for desktop and 320×100 for mobile. JPG, PNG or GIF, up to 150 KB each, plus a link. Or send a photo, headline, short line and button text and we build it in our template.' },
+    mrec: { name: 'Medium rectangle', desktop: [300, 250], mobile: [300, 250],
+      creative: 'One 300×250 artwork, used on desktop and mobile. JPG, PNG or GIF, up to 150 KB, plus a link. Or send a photo, headline, short line and button text and we build it in our template.' },
+    'mobile-banner': { name: 'Mobile banner', desktop: null, mobile: [320, 50],
+      creative: 'One 320×50 artwork. JPG, PNG or GIF, up to 50 KB, plus a link.' },
+    partner: { name: 'Section partner recognition', desktop: null, mobile: null, note: 'Logo, name, short description and link. No fixed pixel size.',
+      creative: 'Logo (SVG, or PNG at least 400 pixels wide), business name, a description of up to 120 characters and a link. Shown as "Supported by". Partners have no say over editorial content.' },
+    profile: { name: 'Enhanced business profile', desktop: null, mobile: null, note: 'A directory card in the standard layout. No fixed pixel size.',
+      creative: 'Business name, a one-line description, opening hours, village, an offer for readers (optional) and a link. Labelled "Enhanced profile".' },
+    'featured-listing': { name: 'Featured listing', desktop: null, mobile: null, note: 'An event card in the standard layout. No fixed pixel size.',
+      creative: 'Event name, date, time, venue, price and a link. Labelled "Featured listing" and "Advertisement".' },
+    'ad-feature': { name: 'Advertisement feature', desktop: null, mobile: null, note: 'A full article page. No fixed pixel size.',
+      creative: 'A brief, facts and photographs (at least 1600 pixels wide). Written with the business and produced separately from the newsroom. Labelled "Advertisement feature" and "Paid for by".' },
+  };
+
+  /* The four kinds of opportunity, kept distinct everywhere the inventory is shown. */
+  const opportunities = {
+    advertising: { name: 'Advertising', desc: 'Display adverts, featured listings and advertisement features, labelled "Advertisement".' },
+    profile: { name: 'Enhanced business profiles', desc: 'A fuller listing in Discover local, the business directory.' },
+    section: { name: 'Section partnerships', desc: 'One partner recognised on a section, guide or village page, labelled "Supported by".' },
+    initiative: { name: 'Initiative sponsorship', desc: 'Supporting a community initiative, campaign or competition, labelled "Supported by".' },
   };
 
   const SITE = window.MVT;
@@ -89,6 +110,49 @@ window.MVT_ADS = (() => {
     add(`${k}-MREC`, { name: `${c.name}: sidebar rectangle`, position: 'Right-hand column on desktop', format: 'mrec', house: 'app', ...o });
   }
 
+  // Directory, What's on and article products that appear in the page's own layout rather than as a slot.
+  add('DL-LISTING-ENHANCED', { name: 'Enhanced business profile', page: 'Discover local', section: 'discover-local', position: 'In the Discover local directory and its guides, marked Enhanced profile, with an offer for readers', format: 'profile', type: 'rotating' });
+  add('WO-FEATURED-EVENT', { name: "What's on: featured event listing", page: "What's on", section: 'whats-on', position: 'In the Featured events row near the top of What\u2019s on', format: 'featured-listing' });
+  add('ART-AD-FEATURE', { name: 'Advertisement feature', page: 'Article', section: 'article', position: 'A full article page, listed with the news and clearly labelled as paid content', format: 'ad-feature' });
+
+  /* ---------- What each placement is, where it shows and when ----------
+     opportunity  one of the four kinds above
+     route        the page the visualiser and inventory open to show it (site address after #)
+     devices      where it appears: both, desktop or mobile
+     conditions   when it appears, where that is not always */
+  const initiativeThemes = ['greener', 'heroes', 'calendar', 'young', 'awards']; // community initiatives with their own partner
+  const sampleArticle = 'bw-lidl', sampleAdFeature = 'partner-chalk-stream';
+  for (const p of placements) {
+    const f = p.format, partnerish = f === 'partner';
+    p.opportunity = f === 'profile' ? 'profile'
+      : !partnerish ? 'advertising'
+      : (p.section === 'campaigns' || p.section === 'moments' || p.id === 'VIF-PARTNER' || initiativeThemes.includes(p.theme)) ? 'initiative' : 'section';
+    p.route = p.id === 'ART-AD-FEATURE' ? 'a-' + sampleAdFeature
+      : p.section === 'home' ? 'home'
+      : p.section === 'article' ? 'a-' + sampleArticle
+      : p.category ? 's-' + p.category
+      : p.theme ? 't-' + p.theme
+      : p.guide ? 'g-' + p.guide
+      : p.section === 'discover-local' ? 'discover-local'
+      : p.section === 'whats-on' ? 'whats-on'
+      : p.village ? 'v-' + slug(p.village)
+      : p.id === 'VIF-PARTNER' ? 'village-in-focus'
+      : p.section === 'villages' ? 'villages'
+      : p.section === 'moments' ? 'moments'
+      : p.campaign ? 'c-' + p.campaign : 'home';
+    const fm = formats[f];
+    p.devices = fm.desktop || !fm.mobile ? (fm.mobile || !fm.desktop ? 'both' : 'desktop') : 'mobile';
+    const c = [];
+    if (/-LB-2$/.test(p.id)) c.push('Only on longer pages (more than six stories or listings)');
+    if (p.id === 'ART-INLINE-MREC') c.push('Only in longer articles');
+    if (p.section === 'article' && p.id !== 'ART-AD-FEATURE') c.push('Never on sensitive stories (serious crime, abuse, bereavement, safeguarding)');
+    if (p.campaign) c.push('Only while the campaign is running');
+    if (p.category && f !== 'partner' && !SITE.articles.some(x => x.cats.includes(p.category))) c.push('Appears once this category has stories of its own');
+    if (p.id === 'MOMENTS-PARTNER') c.push('No display advertising on Meon Moments');
+    if (p.theme && (t => t.status !== 'live' && !t.group)(SITE.themes.find(t => t.id === p.theme))) c.push('Section in development: appears when it launches');
+    p.conditions = c;
+  }
+
   /* ---------- Bookings (fictional samples) ----------
      kind        display (labelled Advertisement) or partner (labelled Supported by)
      placements  placement ids this booking can fill
@@ -131,5 +195,5 @@ window.MVT_ADS = (() => {
 
   const reporting = { impressions: false, clicks: false, note: 'Not built. Placement and booking ids are written onto each slot (data-placement, data-booking) so an analytics or ad server can count them later.' };
 
-  return { formats, placements, bookings, house, reporting };
+  return { formats, opportunities, placements, bookings, house, reporting };
 })();
