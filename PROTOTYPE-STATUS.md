@@ -20,7 +20,6 @@ Decision (Guy, 10 December): the prototype is for reviewing and demonstrating th
 - **Forms** are front-end demonstrations. In the code they post to Netlify Forms, which is switched off. There are five:
   - contact Andrea (`work-enquiry`)
   - reader contributions and moments (`reader-contribution`)
-  - add your business (`business-listing`)
   - newsletter sign-up (`newsletter-signup`)
   - the partnership finder enquiry, on the separate work-with-us site
 - **Because form detection is off,** every form tells the person it couldn't send and offers an email address instead. None of them claims a submission was received when it wasn't.

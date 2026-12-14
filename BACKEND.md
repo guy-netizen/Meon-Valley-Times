@@ -6,19 +6,8 @@ The prototype builds the full front end for free directory submissions. The part
 
 ## What works in the prototype today
 
-- **Submission form:** at `#add-business` (or `/add-your-business.html`). It has client-side validation, including:
-  - required fields
-  - a 100-word description limit
-  - at least one public contact method
-  - JPG or PNG images of 5MB or less
-  - the four required confirmations
-- **Netlify Forms:** submissions go to Netlify Forms on the existing hosting, with:
-  - a honeypot spam field
-  - a reference number (for example `MVT-261207-K4QZ`)
-  - `status = Pending approval`
-  - `source`: the button that led there, one of `homepage`, `directory-top`, `directory-bottom`, `work-with-us` or `direct`
-  - marketing consent yes or no, with its wording and date
-- **Where submissions show up:** in the Netlify dashboard under Forms, once forms are enabled for the site. This only works on the hosted site.
+- **Submission form:** business registrations use the live Tally form (https://tally.so/r/xVdEeE), which writes to the Business and Partnerships Hub (Google Sheet). Every link adds `?source=` (homepage, menu, discover-local, work-with-us, partnerships, about-us, our-villages, packages, village-page, village-in-focus, old-link), and village links add `&village=` to pre-select the village. The old prototype form is retired: `#add-business` and `/add-your-business.html` redirect to the Tally form.
+- **Where submissions show up:** the Tally form writes each registration to the "Directory submissions (Tally)" tab of the Hub, which feeds the Directory applications tab for review. Nothing is published to the website automatically.
 - **Admin mock-up:** `#admin-listings` (or `/admin-listings.html`) is a visual mock-up of the review screen. It has no login, no real data and no working actions.
 
 ## Needed before launch
