@@ -570,7 +570,7 @@ function dirTools(g) {
     <button type="button" class="btn-line sm" id="dirClear">Clear filters</button>
   </form>
   <p class="dir-count" id="dirCount" aria-live="polite"></p>
-  <div class="dir-empty" id="dirEmpty" hidden><p><b>No businesses match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-dirclear>clear the filters</button>.</p><p>Know a local business that should be here? <a href="#add-business" data-src="directory-search">Listing is free</a>.</p></div>`;
+  <div class="dir-empty" id="dirEmpty" hidden><p><b>No businesses match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-dirclear>clear the filters</button>.</p><p>Know a local business that should be here? <a href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Listing is free</a>.</p></div>`;
 }
 function dirFilter(save = true) {
   const box = $('#dirList'); if (!box) return;
@@ -609,7 +609,7 @@ const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div cla
     <h2 id="dlBizH">Proud to be a local business?</h2>
     <p class="lede">Let us help more people discover what you do.</p>
     <p>Add your business to our directory for free or explore the many other ways you can grow your local presence and be part of something you can be proud of.</p>
-    <p class="pg-btns"><a class="btn-lime" href="#add-business" data-src="directory-bottom">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
+    <p class="pg-btns"><a class="btn-lime" href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
   </div></section>`;
 function directoryView(gid = '') {
   const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
@@ -859,7 +859,7 @@ function workView() {
   const C = commercial, enh = C.packages.find(k => k.id === 'enhanced'), sup = C.packages.find(k => k.id === 'supporter');
   const J = [
     ['advertise', 'Advertise your business', 'Promote your products, services, events, offers or vacancies to local people. See what&rsquo;s available, what it costs and book.', '#advertise', 'See adverts and prices', 'btn-lime'],
-    ['listed', 'Get your business listed', `A free listing in Discover local, so local people can find you. Want to stand out? Upgrade to an enhanced profile for ${gbp(enh.monthly)} a month.`, '#add-business', 'Add your business for free', 'btn-dark'],
+    ['listed', 'Get your business listed', `A free listing in Discover local, so local people can find you. Want to stand out? Upgrade to an enhanced profile for ${gbp(enh.monthly)} a month.`, 'https://tally.so/r/xVdEeE?source=work-with-us', 'Add your business for free', 'btn-dark'],
     ['partner', 'Become a local partner', `A regular presence across the Meon Valley Times and a longer-term relationship with us, from ${gbp(sup.monthly)} a month. Or partner a section or feature readers use every day.`, '#partnerships', 'Explore partnerships', 'btn-dark'],
     ['projects', 'Support a community project', 'Back local initiatives that reflect your interests and values, from Meon Moments to A greener Meon Valley.', '#community-projects', 'See community projects', 'btn-dark'],
   ];
