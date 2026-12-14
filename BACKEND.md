@@ -1,5 +1,7 @@
 # Backend needed before launch: free business listings
 
+> **Update, 10 December 2026:** Guy decided that submissions will be managed in **Tally and Airtable** wherever appropriate. Netlify form detection stays off: the prototype demonstrates the forms but does not collect live submissions. Read the Netlify Forms references below as the prototype's current wiring, not as the recommendation. See `PROTOTYPE-STATUS.md`.
+
 The prototype builds the full front end for free directory submissions. The parts below are **not** built yet. Nothing in the prototype pretends they work.
 
 ## What works in the prototype today

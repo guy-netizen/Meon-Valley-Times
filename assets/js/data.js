@@ -7,7 +7,8 @@ window.MVT = (() => {
   // News categories, as on the live site (Business, Crime, Education, Environment, Good News, Leisure,
   // Opinion, Spotlight, Sport, News in Brief). They live inside News, not in the main navigation.
   const sections = [
-    { id: 'news', name: 'Latest news', desc: 'Everything happening across the Meon Valley' },
+    // aggregate: Latest news has no stories of its own; it lists the newest stories from every news category.
+    { id: 'news', name: 'Latest news', desc: 'Everything happening across the Meon Valley', aggregate: true },
     { id: 'crime', name: 'Crime and courts', desc: 'Police, courts and community safety' },
     { id: 'council', name: 'Council and planning', desc: 'Decisions that shape where we live' },
     { id: 'environment', name: 'Environment', desc: 'Downs, rivers, wildlife and climate' },
@@ -29,7 +30,7 @@ window.MVT = (() => {
     { id: 'upper-meon', name: 'Upper Meon', villages: ['East Meon', 'West Meon', 'Warnford', 'Exton'] },
     { id: 'meon-centre', name: 'Droxford, Soberton and Hambledon', villages: ['Droxford', 'Meonstoke', 'Corhampton', 'Soberton', 'Newtown', 'Hambledon', 'Denmead'] },
     { id: 'bishops-waltham', name: "Bishop's Waltham and around", villages: ["Bishop's Waltham", 'Upham', 'Swanmore', 'Waltham Chase', 'Shirrell Heath', 'Shedfield', 'Curdridge'] },
-    { id: 'wickham', name: 'Wickham, Botley and Whiteley', villages: ['Wickham', 'Botley', 'Whiteley'] },
+    { id: 'wickham', name: 'Wickham, Botley and Southwick', villages: ['Wickham', 'Botley', 'Southwick'] },
   ];
   const villages = areas.flatMap(x => x.villages).sort((x, y) => x.localeCompare(y));
   const slug = v => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -64,17 +65,17 @@ window.MVT = (() => {
     a('ai-chatbot', 'Police AI chatbot handles more than 10,000 enquiries', 'crime', 'Hampshire', '2026-11-20', '09:00', '', 'The force says the tool has freed up call handlers for emergencies.', { brief: true }),
     a('solar-homes', 'Solar panels fitted to 100 council homes', 'environment', 'Winchester district', '2026-11-20', '08:00', '', 'Tenants are expected to save on energy bills this winter.', { brief: true }),
     a('fareham-school', "Plans to demolish Fareham school for secure children's home revealed", 'council', 'Fareham', '2026-11-17', '15:00', '', 'The proposal will go before planners in the new year.', { brief: true }),
-    a('nostalgia-droxford-station', 'Droxford station and the summer of 1944', 'nostalgia', 'Droxford', '2026-11-22', '10:00', '', 'Sample feature: how a quiet branch-line halt found itself at the centre of history.'),
-    a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Sample feature: readers share photographs from family albums.'),
-    a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Sample column: why spending a little locally goes a long way.'),
-    a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'Sample story: the cradle of cricket gets an all-weather training space.'),
-    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'Sample advertisement feature: the family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
+    a('nostalgia-droxford-station', 'Droxford station and the summer of 1944', 'nostalgia', 'Droxford', '2026-11-22', '10:00', '', 'How a quiet branch-line halt found itself at the centre of history.'),
+    a('nostalgia-wickham-square', 'Market day in Wickham Square, a century ago', 'nostalgia', 'Wickham', '2026-11-15', '10:00', '', 'Readers share photographs from family albums.'),
+    a('opinion-high-street', 'Our village high streets need us more than ever this Christmas', 'opinion', "Bishop's Waltham", '2026-12-04', '07:00', '', 'Why spending a little locally goes a long way.'),
+    a('sport-cricket-nets', 'Hambledon cricket club opens new winter nets', 'sport', 'Hambledon', '2026-12-01', '19:00', '', 'The cradle of cricket gets an all-weather training space.'),
+    a('partner-chalk-stream', 'Fifty years by the river: how Chalk Stream Kitchen keeps Sunday lunch local', 'business', 'Droxford', '2026-12-05', '10:00', '', 'The family behind the riverside kitchen on sourcing from farms within ten miles of the Meon.', { partner: 'Chalk Stream Kitchen', partnerBody: [
       'When the Hall family opened their kitchen beside the Meon in 1976, Sunday lunch was the only meal they served. Fifty years on it is still the busiest day of the week, and almost everything on the plate comes from within ten miles of the river.',
       'The beef is from a farm above Exton, the vegetables from growers in Hambledon and the bread from a bakehouse in Swanmore. "If we can see it from the Downs, we will buy it," says head chef Sam Hall.',
       'This winter the kitchen is marking its anniversary with a set Sunday menu and a donation from every table to the Meon Valley Foodbank.',
       'This is a sample advertisement feature for the prototype. In the live product it would be written with the partner, labelled clearly and kept separate from the newsroom’s own reporting.',
     ] }),
-    a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Sample story: three generations behind the counter.'),
+    a('business-bakery', 'Family bakery celebrates 50 years in Swanmore', 'business', 'Swanmore', '2026-11-29', '09:30', '', 'Three generations behind the counter.'),
   ];
 
   // The first three are from the live What's On calendar (12 Dec); the rest are sample listings.
@@ -86,21 +87,38 @@ window.MVT = (() => {
     { title: 'Christmas tree festival', when: '2026-12-13', time: '10am', where: "Bishop's Waltham", cat: 'Family', free: true, sample: true, seasonal: true },
     { title: 'Carols on the square', when: '2026-12-20', time: '6pm', where: 'Wickham', cat: 'Family', free: true, sample: true, seasonal: true },
     { title: 'Wreath-making evening', when: '2026-12-16', time: '7pm', where: 'Wickham', cat: 'Workshop', free: false, sample: true, seasonal: true, featured: 'Square Flowers' },
-    { title: 'New Year walk on the Meon Valley Trail', when: '2027-01-01', time: '10am', where: 'West Meon', cat: 'Outdoors', free: true, sample: true, seasonal: true },
+    { title: 'New Year walk on the Meon Valley Trail', when: '2027-01-01', time: '10am', where: 'West Meon', cat: 'Outdoors', free: true, sample: true, seasonal: true, tags: ['new-year'] },
   ];
 
   // All partners and adverts are sample placements for the prototype.
+  // Each listing has a specific business type (bizTypes below), optional search keywords, and area: 'valley' when it serves the wider Meon Valley.
   const partners = [
-    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink', village: 'Droxford', hours: 'Wed to Sun, 12 to 10pm', offer: 'Free dessert with Sunday lunch for supporters', featured: true },
-    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring', village: 'Droxford', hours: 'Mon to Sat, 8am to 5.30pm', offer: 'Winter car check £25' },
-    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts', village: 'Wickham', hours: 'Tue to Sat, 9am to 5pm', offer: 'Order wreaths by 18 Dec', featured: true },
-    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home', village: "Bishop's Waltham", hours: 'Mon to Fri, 8am to 6pm', offer: 'Free home survey' },
-    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
-    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', village: 'Wickham', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
-    { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
-    { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
-    { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
-    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', village: "Bishop's Waltham", hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
+    { name: 'Chalk Stream Kitchen', line: 'Sunday roasts by the river', cat: 'Food & drink', type: 'restaurant', tags: 'sunday lunch roast dinner riverside dining', village: 'Droxford', hours: 'Wed to Sun, 12 to 10pm', offer: 'Free dessert with Sunday lunch for supporters', featured: true },
+    { name: 'Downland Motors', line: 'MOTs and servicing, Droxford', cat: 'Motoring', type: 'garage', tags: 'mot service servicing repairs car mechanic tyres', village: 'Droxford', hours: 'Mon to Sat, 8am to 5.30pm', offer: 'Winter car check £25' },
+    { name: 'Square Flowers', line: 'Christmas wreaths, made locally', cat: 'Gifts', type: 'florist', tags: 'flowers bouquets wreaths weddings funerals', village: 'Wickham', hours: 'Tue to Sat, 9am to 5pm', offer: 'Order wreaths by 18 Dec', featured: true },
+    { name: 'Hillside Builders', line: 'Extensions and restorations', cat: 'Home', type: 'builder', tags: 'building extensions renovations restoration loft conversions', village: "Bishop's Waltham", area: 'valley', hours: 'Mon to Fri, 8am to 6pm', offer: 'Free home survey' },
+    { name: 'Valley Vets', line: 'Small animal and equine care', cat: 'Pets', type: 'vet', tags: 'veterinary pets dogs cats horses equine emergency', village: 'Swanmore', hours: 'Daily, 24-hour emergency line', offer: 'New puppy health check free', featured: true },
+    { name: 'Meon Accountancy', line: 'Self-assessment made simple', cat: 'Services', type: 'accountant', tags: 'tax returns self-assessment bookkeeping payroll vat', village: 'Wickham', area: 'valley', hours: 'Mon to Fri, 9am to 5pm', offer: 'Free 20-minute tax review' },
+    { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', type: 'bakery', tags: 'bread sourdough cakes pastries', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
+    { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', type: 'pub', tags: 'pub food rooms accommodation quiz', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
+    { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', type: 'garden-centre', tags: 'plants gardening logs firewood christmas trees', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
+    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', type: 'charity', tags: 'food parcels donations volunteering support', village: "Bishop's Waltham", area: 'valley', hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
+    { name: 'Kingfisher Plumbing and Heating', line: 'Boilers, bathrooms and emergency call-outs', cat: 'Home', type: 'plumber', tags: 'plumbing heating boiler servicing bathrooms leaks', village: 'Soberton', area: 'valley', hours: 'Mon to Sat, 8am to 6pm', offer: '' },
+    { name: 'Brightwire Electrical', line: 'Rewiring, EV chargers and safety checks', cat: 'Home', type: 'electrician', tags: 'electrics rewiring ev charger lighting fuse board', village: 'Denmead', area: 'valley', hours: 'Mon to Fri, 8am to 5pm', offer: '' },
+    { name: 'The Old Forge Café', line: 'Breakfasts, light lunches and homemade cakes', cat: 'Food & drink', type: 'cafe', tags: 'coffee tea breakfast lunch cakes', village: 'Hambledon', hours: 'Tue to Sun, 8.30am to 4pm', offer: '' },
+    { name: 'The Hair Loft', line: 'Cuts, colour and blow-dries', cat: 'Services', type: 'hairdresser', tags: 'hair salon haircut barber colour', village: 'Waltham Chase', hours: 'Tue to Sat, 9am to 5.30pm', offer: '' },
+  ];
+
+  // Specific business types for the directory filter, grouped by guide. Only types with listings are offered to readers.
+  const bizTypes = [
+    { id: 'restaurant', name: 'Restaurants', one: 'restaurant', guide: 'food' }, { id: 'pub', name: 'Pubs', one: 'pub', guide: 'food' }, { id: 'cafe', name: 'Cafés', one: 'café', guide: 'food' },
+    { id: 'bakery', name: 'Bakeries', one: 'bakery', guide: 'food' }, { id: 'farm-shop', name: 'Farm shops', one: 'farm shop', guide: 'food' },
+    { id: 'builder', name: 'Builders', one: 'builder', guide: 'homes' }, { id: 'plumber', name: 'Plumbers', one: 'plumber', guide: 'homes' }, { id: 'electrician', name: 'Electricians', one: 'electrician', guide: 'homes' },
+    { id: 'garden-centre', name: 'Garden centres', one: 'garden centre', guide: 'homes' }, { id: 'gardener', name: 'Gardeners', one: 'gardener', guide: 'homes' },
+    { id: 'florist', name: 'Florists', one: 'florist', guide: 'shopping' }, { id: 'accountant', name: 'Accountants', one: 'accountant', guide: 'shopping' }, { id: 'garage', name: 'Garages', one: 'garage', guide: 'shopping' },
+    { id: 'hairdresser', name: 'Hairdressers', one: 'hairdresser', guide: 'shopping' }, { id: 'shop', name: 'Shops', one: 'shop', guide: 'shopping' },
+    { id: 'vet', name: 'Veterinary practices', one: 'vet', guide: 'health' }, { id: 'fitness', name: 'Fitness', one: 'gym', guide: 'health' },
+    { id: 'charity', name: 'Charities and community groups', one: 'charity', guide: '' },
   ];
 
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
@@ -152,8 +170,8 @@ window.MVT = (() => {
     { id: 'heroes', name: 'Meon Valley Heroes', status: 'planned', img: 'support', alt: 'A neighbour sharing a cup of tea with an older resident at her kitchen table', intro: 'Celebrating the people who quietly make a difference.' },
     { id: 'our-stories', name: 'Our valley, our stories', status: 'planned', intro: 'Readers&rsquo; own stories, in their own words.' },
     { id: 'why-we-love', name: 'Why we love the Meon Valley', status: 'planned', intro: 'The places, people and moments that make it home.' },
-    { id: 'lens', name: 'Through your lens', status: 'planned', img: 'lens', intro: 'Readers&rsquo; photographs of the valley.' },
-    { id: 'calendar', name: 'Meon Valley photography calendar', status: 'planned', intro: 'A year of the valley, photographed by readers.' },
+    { id: 'lens', name: 'Through your lens', status: 'live', group: 'photography', img: 'lens', alt: 'A woman photographing misty downland at sunrise while her son points at the view', intro: 'Readers&rsquo; photographs of the valley, shared all year round. No competition, no deadlines.' },
+    { id: 'calendar', name: 'Meon Valley calendar photography competition', status: 'planned', group: 'photography', img: 'drone', alt: 'Aerial view of the Meon Valley in morning mist', intro: 'An annual competition to choose the photographs for next year&rsquo;s printed Meon Valley calendar.' },
     { id: 'young', name: 'Young Meon Valley', status: 'planned', intro: 'A voice for young people, and a route into local opportunities.' },
     { id: 'awards', name: 'Community awards', status: 'planned', intro: 'Recognising the people, businesses and groups making a positive local contribution.' },
     { id: 'groups', name: 'Community groups and volunteering', status: 'planned', intro: 'Clubs, societies and volunteering opportunities across the valley.' },
@@ -161,6 +179,105 @@ window.MVT = (() => {
   const initiatives = [
     { id: 'village-in-focus', name: 'Village in focus', status: 'planned', intro: 'A recurring feature spending time in one village: its people, places, history and businesses.' },
   ];
+
+
+  /* ---------- Village locations for the coverage map ----------
+     Village centres converted from Ordnance Survey grid references (OSGB36 to WGS84, accurate to a few metres;
+     a 4-figure reference marks the centre of its 1 km square). src: 'wp' = the village's Wikipedia article,
+     'bpn' = BritishPlaceNames.uk. Checked 9 Dec 2026. They mark villages, not a formal coverage boundary. */
+  const villageGeo = {
+    "Bishop's Waltham": { lat: 50.95382, lng: -1.21195, grid: 'SU554174', src: 'wp' },
+    "Botley": { lat: 50.91278, lng: -1.261, grid: 'SU520128', src: 'wp' },
+    "Corhampton": { lat: 50.98074, lng: -1.13955, grid: 'SU6020', src: 'wp' },
+    "Curdridge": { lat: 50.92118, lng: -1.25061, grid: 'SU5277113792', src: 'wp' },
+    "Denmead": { lat: 50.90508, lng: -1.06486, grid: 'SU658121', src: 'wp' },
+    "Droxford": { lat: 50.96419, lng: -1.13647, grid: 'SU6073818662', src: 'wp' },
+    "East Meon": { lat: 50.99473, lng: -1.03171, grid: 'SU680221', src: 'wp' },
+    "Exton": { lat: 50.98472, lng: -1.13022, grid: 'SU611209', src: 'wp' },
+    "Hambledon": { lat: 50.93129, lng: -1.08141, grid: 'SU646150', src: 'wp' },
+    "Meonstoke": { lat: 50.97931, lng: -1.12889, grid: 'SU612203', src: 'wp' },
+    "Newtown": { lat: 50.91345, lng: -1.13234, grid: 'E461094 N113023', src: 'bpn' },
+    "Shedfield": { lat: 50.915, lng: -1.20913, grid: 'SU5569413135', src: 'wp' },
+    "Shirrell Heath": { lat: 50.92538, lng: -1.18617, grid: 'SU5729514307', src: 'wp' },
+    "Soberton": { lat: 50.94573, lng: -1.13021, grid: 'SU6120216615', src: 'wp' },
+    "Southwick": { lat: 50.8757, lng: -1.11117, grid: 'E462633 N108843', src: 'bpn' },
+    "Swanmore": { lat: 50.94282, lng: -1.18082, grid: 'SU576162', src: 'wp' },
+    "Upham": { lat: 50.97921, lng: -1.24428, grid: 'SU531202', src: 'wp' },
+    "Waltham Chase": { lat: 50.93663, lng: -1.19658, grid: 'SU565155', src: 'wp' },
+    "Warnford": { lat: 51.00436, lng: -1.11132, grid: 'SU624231', src: 'wp' },
+    "West Meon": { lat: 51.01227, lng: -1.08836, grid: 'SU640240', src: 'wp' },
+    "Wickham": { lat: 50.9006, lng: -1.18725, grid: 'SU572115', src: 'wp' },
+  };
+  /* The coverage map needs no map tiles: its base map (coastline, River Meon, neighbouring towns) is in assets/data/meon-map.json. */
+
+  /* ---------- Village in focus: rolling monthly feature ----------
+     One entry per month. status: 'proposed' (not agreed, always labelled as such), 'confirmed', or 'published'.
+     articles: ids of the published feature's stories; they stay on the village page permanently as its archive. */
+  const vifSchedule = [
+    { month: '2026-12', village: 'Wickham', status: 'proposed', articles: [] },
+    { month: '2027-01', village: 'Droxford', status: 'proposed', articles: [] },
+    { month: '2027-02', village: 'Denmead', status: 'proposed', articles: [] },
+    { month: '2027-03', village: 'West Meon', status: 'proposed', articles: [] },
+  ];
+
+  /* ---------- Photography: two separate activities ----------
+     Through your lens is ongoing reader participation (online publication permission only).
+     The calendar competition is time-bound, has its own entry journey and separate reproduction permission.
+     Nothing sent to Through your lens is entered into the competition. */
+  const lens = {
+    tally: null, // Tally form id for photograph submissions, once built
+    // Sample gallery for the prototype: AI images standing in for approved reader photographs.
+    gallery: [
+      { img: 'drone', caption: 'Flying the drone above the frost', place: 'Old Winchester Hill', month: 'December 2026', approved: '2026-12-07' },
+      { img: 'chalk-stream', caption: 'Sunday lunch being plated by the river', place: 'Droxford', month: 'December 2026', approved: '2026-12-05' },
+      { img: 'carols', caption: 'Lights going up on the square', place: 'Wickham', month: 'December 2026', approved: '2026-12-03' },
+      { img: 'village', caption: 'Neighbours stopping for a chat in the lane', place: 'West Meon', month: 'November 2026', approved: '2026-11-28' },
+      { img: 'volunteers', caption: 'Planting day on the downs', place: 'Exton', month: 'November 2026', approved: '2026-11-24' },
+      { img: 'street', caption: 'Saturday morning on the high street', place: "Bishop's Waltham", month: 'November 2026', approved: '2026-11-20' },
+    ],
+    ofTheMonth: { img: 'drone', month: 'December 2026', caption: 'Flying the drone above the frost', place: 'Old Winchester Hill' },
+  };
+  const competition = {
+    id: 'calendar-2028', name: 'Meon Valley calendar photography competition', calendarYear: 2028, status: 'proposed',
+    // All dates are placeholders until agreed. null shows as "date to be confirmed".
+    dates: { opens: null, closes: null, shortlist: null, winners: null, calendarOnSale: null },
+    categories: [
+      { id: 'u16', name: 'Under 16', winners: 6, note: 'Entries need permission from a parent or guardian.' },
+      { id: '16plus', name: 'Age 16 and over', winners: 6, note: '' },
+    ],
+    prizes: null,        // to be confirmed
+    tally: null,         // dedicated entry form, once built
+    shortlist: [], winners: [],
+    calendar: { available: false, price: null, where: null },
+  };
+
+  /* ---------- Seasonal campaigns: the annual programme ----------
+     Time-bound and hosted inside existing sections (never new navigation).
+     launched: false keeps a campaign off the public site entirely. Dates are indicative until agreed;
+     moveable dates (Mothering Sunday, Easter, Father's Day) are set for 2027 and change each year.
+     ads: false means no advertising or partner positions (used for Remembrance).
+     After `end`, a launched campaign with archive: true stays readable but its call to action is removed. */
+  const campaigns = [
+    { id: 'new-year-wellbeing', name: 'New Year and wellbeing', host: 'g-health', start: '2027-01-01', end: '2027-01-31', intro: 'Fresh starts: walks, classes, local practitioners and ways to feel well this winter.', cta: ['Find local wellbeing', '#g-health'] },
+    { id: 'valentines', name: "Valentine's Day", host: 'g-food', start: '2027-02-01', end: '2027-02-14', intro: 'Somewhere local for a meal, and gifts from independent shops.', cta: ['Book somewhere local', '#g-food'] },
+    { id: 'mothers-day', name: "Mother's Day", host: 'g-shopping', start: '2027-02-21', end: '2027-03-07', intro: 'Mothering Sunday ideas from local florists, cafés and shops.', cta: ['Find a local gift', '#g-shopping'] },
+    { id: 'easter', name: 'Easter', host: 'whats-on', start: '2027-03-15', end: '2027-03-29', intro: 'Egg hunts, services and family days out across the valley.', cta: ['See Easter events', '#whats-on'] },
+    { id: 'spring-homes', name: 'Spring homes and gardens', host: 'g-homes', start: '2027-03-01', end: '2027-04-30', intro: 'Gardens, trades and home projects as the days get longer.', cta: ['Find local trades', '#g-homes'] },
+    { id: 'may-bank-holidays', name: 'May bank holidays', host: 'whats-on', start: '2027-04-26', end: '2027-05-31', intro: 'What&rsquo;s on over the two May bank holiday weekends.', cta: ['See what&rsquo;s on', '#whats-on'] },
+    { id: 'fathers-day', name: "Father's Day", host: 'g-shopping', start: '2027-06-06', end: '2027-06-20', intro: 'Gifts, pub lunches and days out for Father&rsquo;s Day.', cta: ['Find a local gift', '#g-shopping'] },
+    { id: 'fetes-festivals', name: 'Village fêtes and festivals', host: 'whats-on', start: '2027-06-01', end: '2027-09-15', intro: 'Every fête, show and festival we know about, village by village.', cta: ['List your fête', '#wo-submit'] },
+    { id: 'summer-holidays', name: 'Summer holidays', host: 'g-things-to-do', start: '2027-07-19', end: '2027-09-01', intro: 'Things to do with children over the long summer break.', cta: ['Plan a day out', '#g-things-to-do'] },
+    { id: 'back-to-school', name: 'Back to school', host: 's-education', start: '2027-08-16', end: '2027-09-15', intro: 'School news, uniforms, clubs and the new term across the valley.', cta: ['Read school news', '#s-education'] },
+    { id: 'harvest-autumn', name: 'Harvest and autumn', host: 'local-life', start: '2027-09-15', end: '2027-10-31', intro: 'Harvest festivals, farm shops and autumn walks.', cta: ['Share your harvest news', '#local-life'] },
+    { id: 'halloween', name: 'Halloween', host: 'whats-on', start: '2027-10-15', end: '2027-10-31', intro: 'Pumpkin picking, trails and family events.', cta: ['See Halloween events', '#whats-on'] },
+    { id: 'bonfire-night', name: 'Bonfire Night', host: 'whats-on', start: '2027-10-25', end: '2027-11-06', intro: 'Organised firework displays and bonfires near you.', cta: ['Find a display', '#whats-on'] },
+    { id: 'remembrance', name: 'Remembrance', host: 't-nostalgia', start: '2027-11-01', end: '2027-11-14', intro: 'Services, parades and the stories of those the valley remembers.', cta: ['Share a family story', '#t-nostalgia'], ads: false },
+    { id: 'christmas-shopping', name: 'Christmas shopping', host: 'g-shopping', start: '2026-11-15', end: '2026-12-24', intro: 'Shop local this Christmas: independent shops, makers and markets.', cta: ['Find local shops', '#g-shopping'] },
+    { id: 'christmas-dining', name: 'Christmas dining', host: 'g-food', start: '2026-11-01', end: '2026-12-31', intro: 'Christmas lunches, festive menus and places to book across the valley.', cta: ['Book Christmas dining', '#g-food'], launched: true, archive: true, guide: 'food' },
+    { id: 'festive-events', name: 'Festive events', host: 'whats-on', start: '2026-11-20', end: '2027-01-01', intro: 'Carols, lights, markets and pantomimes across the Meon Valley.', cta: ['List a festive event', '#wo-submit'], launched: true, archive: true, events: 'seasonal' },
+    { id: 'new-years-eve', name: "New Year's Eve", host: 'whats-on', start: '2026-12-20', end: '2027-01-01', intro: 'Parties, quiet pub nights and New Year&rsquo;s Day walks.', cta: ['List a New Year event', '#wo-submit'], launched: true, archive: true, events: 'new-year' },
+  ].map(c => ({ launched: false, archive: false, ads: true, indicative: true, ...c }));
+
 
   /* ---------- Discover local guides ---------- */
   const guides = [
@@ -239,5 +356,41 @@ window.MVT = (() => {
     ],
   };
 
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, guides, tools, contacts };
+
+  /* ---------- Meon Moments: "Celebrating valley life, one little moment at a time." ----------
+     Short reader messages: thanks, achievements, milestones, tributes. Not a news category.
+     Every moment is moderated by the newsroom before it appears; there is no automatic publishing,
+     commenting or reader account. Submissions will come from a Tally form feeding the Airtable
+     community content hub (tally: null until it exists).
+     The example moments below are FICTIONAL, written to demonstrate the layout (example: true). */
+  const moments = {
+    strap: 'Celebrating valley life, one little moment at a time.',
+    tally: null,
+    categories: [
+      { id: 'thanks', name: 'Meon Thanks', desc: 'Acts of kindness, thank-yous and good deeds.' },
+      { id: 'proud', name: 'Proud moments', desc: 'Achievements, sporting and school successes, and prize-winning pets.' },
+      { id: 'milestones', name: 'Life&rsquo;s milestones', desc: 'Births, birthdays, engagements, weddings and anniversaries.' },
+      { id: 'remembering', name: 'Remembering', desc: 'Personal tributes, remembrance messages and celebrating lives.' },
+      { id: 'just-because', name: 'Just because', desc: 'Everyday moments that made someone smile.' },
+    ],
+    items: [
+      { id: 'lost-keys', cat: 'thanks', village: "Bishop's Waltham", date: '2026-12-08', img: 'moment-keys', alt: 'An older man handing a bunch of keys back to a smiling young woman at a cottage door',
+        title: 'Thank you for bringing my keys home', text: 'To the kind gentleman who found my keys by the bus stop on Tuesday and walked them all the way round to my door: you saved my day, and probably my week. I didn&rsquo;t catch your name, but I hope you see this. Thank you.', from: 'Ellie, Bishop&rsquo;s Waltham', example: true },
+      { id: 'bramble', cat: 'proud', village: 'Droxford', date: '2026-12-06', img: 'moment-dog', alt: 'A woman kneeling beside her springer spaniel, which wears a red first-prize rosette',
+        title: 'Bramble takes first prize', text: 'Our rescue springer, Bramble, won Best in Show at the winter dog show. Two years ago she was too nervous to leave the house. We couldn&rsquo;t be prouder of her, and she&rsquo;s been very smug about her rosette ever since.', from: 'The Harris family, Droxford', example: true },
+      { id: 'diamond-anniversary', cat: 'milestones', village: 'Wickham', date: '2026-12-05', img: 'moment-anniversary', alt: 'A couple in their late seventies laughing together over tea and cake in a cottage garden',
+        title: 'Sixty years: happy diamond anniversary, Pat and Ken', text: 'Married at St Nicholas&rsquo; on a snowy December morning in 1966, and still making each other laugh every day. Happy anniversary to the best mum and dad, nan and grandad. All our love.', from: 'Your children and grandchildren', example: true },
+      { id: 'bulb-planter', cat: 'thanks', village: 'Soberton', date: '2026-12-03', img: 'moment-volunteer', alt: 'A smiling volunteer in a high-visibility vest planting bulbs on a village verge',
+        title: 'Thank you, Margaret, for two thousand bulbs', text: 'For the third autumn running, Margaret has planted bulbs along the verges on her own time and with her own trowel, over two thousand this year. Come spring, the whole village will see what she&rsquo;s been up to. Thank you, Margaret.', from: 'Your neighbours in Soberton', example: true },
+      { id: 'remembering-joan', cat: 'remembering', village: 'West Meon', date: '2026-12-01', img: null,
+        title: 'Remembering Joan', text: 'Joan loved her garden, the church choir and a proper cup of tea. For forty years she welcomed everyone to the Thursday coffee morning as if they were family. We miss her laugh and her lemon drizzle. Remembered with love.', from: 'Friends at the Thursday coffee morning', example: true },
+      { id: 'carol-singers', cat: 'just-because', village: 'Hambledon', date: '2026-12-07', img: null,
+        title: 'Carols at the window', text: 'To the children who sang carols outside our window on Sunday evening: my husband hasn&rsquo;t been well enough to get out this winter, and you brought Christmas to us. We&rsquo;re still humming.', from: 'Ann, Hambledon', example: true },
+      { id: 'welcome-isla', cat: 'milestones', village: 'Swanmore', date: '2026-11-28', img: null,
+        title: 'Welcome to the world, Isla', text: 'Isla arrived on 21 November weighing 7lb 2oz, and has already wrapped her big brother round her little finger. Thank you to the midwives and to everyone who has dropped round with meals.', from: 'Sophie and Tom, Swanmore', example: true },
+      { id: 'roadside-help', cat: 'thanks', village: 'Denmead', date: '2026-11-30', img: null,
+        title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
+    ],
+  };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes };
 })();
