@@ -305,7 +305,7 @@ window.MVT = (() => {
       { id: 'basic', name: 'Basic business listing', monthly: null, annual: null, priceLabel: 'Free', tag: 'Start here',
         who: 'Any local business, sole trader or home-based business',
         inc: ['Business name, category and short description', 'Contact details, website and social links', 'Opening hours and areas served', 'Your logo or photograph', 'Checked by our team before publication'],
-        cta: { label: 'Add your business for free', href: '#add-business' } },
+        cta: { label: 'Add your business for free', href: 'https://tally.so/r/xVdEeE?source=packages' } },
       { id: 'enhanced', name: 'Enhanced business profile', monthly: 12, annual: 120,
         who: 'Businesses that want to stand out in Discover local',
         inc: ['Everything in the basic listing', 'Longer description and photo gallery', 'Featured offers and news on your profile', 'Higher placement in your category'] },
