@@ -1,5 +1,5 @@
 {
-const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, bizTypes } = window.MVT;
+const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, bizTypes, groupCats, groups } = window.MVT;
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const TODAY = new Date(2026, 11, 9); // prototype "today", matches scraped content
@@ -113,6 +113,9 @@ const tallySlot = t => t.tally ? `<iframe class="tally" src="https://tally.so/em
    source tags where the registration came from; village pre-selects the village (the business can change it). */
 const BIZ_FORM = 'https://tally.so/r/xVdEeE';
 const bizForm = (src, v) => `${BIZ_FORM}?source=${encodeURIComponent(src)}${v ? '&village=' + encodeURIComponent(v) : ''}`;
+/* Community group listings (free) use their own Tally form, which feeds the Hub's community group tabs, never the business records. */
+const GROUP_FORM = 'https://tally.so/r/Eq1Mjr';
+const groupForm = (src, v) => `${GROUP_FORM}?source=${encodeURIComponent(src)}${v ? '&village=' + encodeURIComponent(v) : ''}`;
 
 /* ---------- Commercial placements ----------
    All advertising and partner recognition is drawn by slot() and partnerBox() from the central
@@ -346,6 +349,7 @@ function villageView(s) {
   ${vifSchedule.some(e => e.village === v && e.articles.length && e.month < TODAY_S.slice(0, 7)) ? `<section class="w-sec">${wHead('Village in focus archive')}${vifArchive(vifNow().past, v)}</section>` : ''}
   ${ev.length ? `<section class="w-sec">${wHead("What's on in " + esc(v), '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div></section>` : ''}
   ${biz.length ? `<section class="w-sec">${wHead('Local businesses', '#discover-local')}<div class="partners">${biz.map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div></a>`).join('')}</div></section>` : ''}
+  ${(gl => gl.length ? `<section class="w-sec">${wHead('Community groups', '#community-groups')}<div class="partners">${gl.map(x => `<a class="pcard" href="#community-groups"><span class="mono">${mono(x.name).toUpperCase()}</span><div><b>${esc(x.name)}</b><span>${esc(catOf(x)?.name || '')}</span></div></a>`).join('')}</div></section>` : '')(groups.filter(x => x.village === v))}
   <section class="w-sec"><div class="list-biz"><span><b>Run a business in ${esc(v)}?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="${bizForm('village-page', v)}" rel="noopener">Add your business for free</a></span></div></section>
   ${ads.lb2(ctx)}
   <p class="pg-note">Village pages show what we&rsquo;ve published about ${esc(v)}. Adverts here are chosen by page, not by tracking where readers are.</p></div>`;
@@ -507,7 +511,7 @@ function inventoryView(sec = 'home') {
     ['Local life', '#local-life', 'live', themes.map(t => t.name + (liveThemes().includes(t) ? '' : ' (in development)'))],
     ['Meon Moments', '#moments', 'live', [...MVT.moments.categories.map(c => plain(c.name)), 'Share your moment (moderated)', 'Founding supporter']],
     ["What's on", '#whats-on', 'live', ['Events calendar', 'Upcoming events', 'Seasonal events', 'Submit an event', 'Featured events']],
-    ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
+    ['Discover local', '#discover-local', 'live', ['Local business directory', 'Community groups directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'A guide to community groups', 'Free business registration', 'Free community group listings', 'Enhanced business profiles']],
   ];
   return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#work-with-us">Work with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
     <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; <a href="visualiser.html">See your business on our website</a> (the placement visualiser) shows each one on desktop and mobile side by side, and the <a href="assets/data/placements.csv" download="mvt-placements.csv">downloadable inventory (CSV)</a> and <a href="assets/data/placements.json"><code>placements.json</code></a> are written from the same file by <code>node tools/export-placements.js</code>.</p>
@@ -607,7 +611,7 @@ document.addEventListener('input', e => { if (e.target.id === 'dirQ') dirFilter(
 document.addEventListener('change', e => { if (['dirType', 'dirVil', 'dirSort'].includes(e.target.id)) dirFilter(); });
 document.addEventListener('click', e => {
   if (e.target.closest('#dirClear,[data-dirclear]')) { dirClear(); return; }
-  if (e.target.closest('#dl-guides .guide-chip')) dirJump = true;
+  if (e.target.closest('#dl-guides .guide-groups')) tabJump = true; else if (e.target.closest('#dl-guides .guide-chip')) dirJump = true;
 });
 /* Business-facing invitation, below the reader-led directory. */
 const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div class="dl-biz-in">
@@ -616,17 +620,75 @@ const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div cla
     <p>Add your business to our directory for free or explore the many other ways you can grow your local presence and be part of something you can be proud of.</p>
     <p class="pg-btns"><a class="btn-lime" href="${bizForm('discover-local')}" rel="noopener">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
   </div></section>`;
-function directoryView(gid = '') {
-  const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
-  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Discover more of what&rsquo;s on your doorstep.</p>
+/* ---------- Community groups directory (Guy, 18 Dec) ----------
+   A second tab in Discover local with its own search, categories and village filter, in the same visual style. */
+const catOf = x => groupCats.find(c => c.id === x.cat);
+const grpHay = x => fold([x.name, x.desc, x.who, x.meets, x.tags, x.village, catOf(x)?.name, x.area === 'valley' ? 'meon valley' : ''].join(' '));
+const extUrl = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+const grpLinks = x => [x.web && `<a href="${esc(extUrl(x.web))}" rel="noopener" target="_blank">Website</a>`, x.facebook && `<a href="${esc(extUrl(x.facebook))}" rel="noopener" target="_blank">Facebook</a>`, x.instagram && `<a href="${esc(extUrl(x.instagram))}" rel="noopener" target="_blank">Instagram</a>`, x.email && `<a href="mailto:${esc(x.email)}">Email</a>`, x.phone && `<a href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>`].filter(Boolean);
+const grpCards = l => `<div class="dir">${l.map(x => { const c = catOf(x), links = grpLinks(x); return `<article class="dir-card grp-card" data-name="${esc(x.name)}" data-cat="${esc(x.cat || '')}" data-village="${esc(x.village || '')}" data-area="${x.area || ''}" data-q="${esc(grpHay(x))}">${x.photo ? `<img class="mono grp-logo" src="${esc(x.photo)}" alt="" loading="lazy">` : `<span class="mono">${mono(x.name).toUpperCase()}</span>`}<div>${c ? `<p class="dir-type">${esc(c.name)}</p>` : ''}<h3>${esc(x.name)}</h3>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}<dl class="grp-facts">${x.who ? `<dt>Who it&rsquo;s for</dt><dd>${esc(x.who)}</dd>` : ''}${x.meets ? `<dt>When and where</dt><dd>${esc(x.meets)}</dd>` : ''}${x.cost ? `<dt>Cost</dt><dd>${esc(x.cost)}</dd>` : ''}</dl><ul>${x.village ? `<li><a href="${vLink(x.village)}">${esc(x.village)}</a></li>` : ''}${x.area === 'valley' ? '<li>Across the Meon Valley</li>' : ''}</ul>${links.length ? `<p class="grp-links">${links.join('')}</p>` : ''}</div><span class="badge-local">Community group</span></article>`; }).join('')}</div><p class="pg-note dev-only">Sample community groups for the prototype. Live listings come from approved rows on the Hub&rsquo;s Community groups tab.</p>`;
+let grpState = { q: '', cat: '', vil: '', sort: 'az' };
+function grpTools() {
+  const used = new Set(groups.map(x => x.cat));
+  return `<form class="dir-tools" role="search" aria-label="Search community groups" onsubmit="return false">
+    <label class="dt-q"><span>Search</span><input type="search" id="grpQ" placeholder="Group name, activity or keyword" autocomplete="off"></label>
+    <label><span>Type of group</span><select id="grpCat"><option value="">All types of group</option>${groupCats.filter(c => used.has(c.id)).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+    <label><span>Village or area</span><select id="grpVil"><option value="">All villages</option><option value="valley">Across the whole Meon Valley</option><optgroup label="Villages">${villages.map(v => `<option>${esc(v)}</option>`).join('')}</optgroup></select></label>
+    <label><span>Sort by</span><select id="grpSort"><option value="az">Name A to Z</option><option value="za">Name Z to A</option></select></label>
+    <button type="button" class="btn-line sm" id="grpClear">Clear filters</button>
+  </form>
+  <p class="dir-count" id="grpCount" aria-live="polite"></p>
+  <div class="dir-empty" id="grpEmpty" hidden><p><b>No community groups match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-grpclear>clear the filters</button>.</p><p>Run a group that should be here? <a href="${groupForm('discover-local-empty')}" rel="noopener">Listing is free</a>.</p></div>`;
+}
+function grpFilter(save = true) {
+  const box = $('#grpList'); if (!box) return;
+  const q = $('#grpQ').value, cat = $('#grpCat').value, vil = $('#grpVil').value, sort = $('#grpSort').value;
+  if (save) grpState = { q, cat, vil, sort };
+  const words = fold(q).split(/\s+/).filter(Boolean), cards = [...box.querySelectorAll('.dir-card')];
+  let n = 0;
+  cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'en-GB', { sensitivity: 'base' }) * (sort === 'za' ? -1 : 1)).forEach(c => {
+    const d = c.dataset, ok = (!cat || d.cat === cat) && (!vil || (vil === 'valley' ? d.area === 'valley' : d.village === vil || d.area === 'valley')) && words.every(w => d.q.includes(w));
+    c.hidden = !ok; if (ok) n++; c.parentNode.appendChild(c);
+  });
+  const cName = cat ? groupCats.find(c => c.id === cat)?.name.toLowerCase() : '', where = vil === 'valley' ? ' across the whole Meon Valley' : vil ? ` in or serving ${vil}` : '';
+  $('#grpCount').textContent = `${n} community ${n === 1 ? 'group' : 'groups'}${cName ? ': ' + cName : ''}${where}`;
+  $('#grpEmpty').hidden = n > 0;
+  $('#grpClear').disabled = !(q || cat || vil || sort !== 'az');
+}
+function grpInit() {
+  if (!$('#grpList')) return;
+  const ok = v => [...$('#grpCat').options].some(o => o.value === v);
+  $('#grpQ').value = grpState.q; $('#grpCat').value = ok(grpState.cat) ? grpState.cat : ''; $('#grpVil').value = grpState.vil; $('#grpSort').value = grpState.sort;
+  grpFilter();
+}
+document.addEventListener('input', e => { if (e.target.id === 'grpQ') grpFilter(); });
+document.addEventListener('change', e => { if (['grpCat', 'grpVil', 'grpSort'].includes(e.target.id)) grpFilter(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('#grpClear,[data-grpclear]')) { grpState = { q: '', cat: '', vil: '', sort: 'az' }; grpInit(); $('#grpQ').focus(); }
+  if (e.target.closest('.dl-tabs a')) tabJump = true;
+});
+let tabJump = false;
+const GROUP_GUIDE = { name: 'A guide to community groups', desc: 'Discover the clubs, societies, voluntary organisations and community groups bringing people together across the Meon Valley. Whether you\u2019re looking to try something new, meet people or get involved in your local community, there\u2019s plenty happening on your doorstep.' };
+const groupCta = `<section class="w-sec dl-biz" aria-labelledby="dlGrpH"><div class="dl-biz-in">
+    <h2 id="dlGrpH">Run a local club or community group?</h2>
+    <p class="lede">Help more people find you and get involved.</p>
+    <p>Listing your group in Discover local is free. Tell us about your club, society or voluntary organisation and we&rsquo;ll add it once we&rsquo;ve checked the details.</p>
+    <p class="pg-btns"><a class="btn-lime" href="${groupForm('discover-local')}" rel="noopener">Add your community group</a></p>
+  </div></section>`;
+function directoryView(gid = '', tab = 'business') {
+  const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {}, grp = tab === 'groups';
+  const tabs = `<div class="dl-tabs" role="tablist" aria-label="Discover local directories"><a role="tab" href="#discover-local" aria-selected="${!grp}"${grp ? ' tabindex="-1"' : ''}>Business directory</a><a role="tab" href="#community-groups" aria-selected="${grp}"${grp ? '' : ' tabindex="-1"'}>Community groups</a></div>`;
+  const body = grp
+    ? `<section class="two-col w-sec" id="dl-directory" role="tabpanel" aria-label="Community groups">${tabs}<div><div class="dl-dir-head">${wHead('Community groups')}<a class="btn-lime sm" href="${groupForm('directory-header')}" rel="noopener">Add your community group</a></div>${grpTools()}<div id="grpList">${grpCards([...groups].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>${groupCta}`
+    : `<section class="two-col w-sec" id="dl-directory" role="tabpanel" aria-label="Business directory">${tabs}<div>${wHead(g ? `Local business directory: ${esc(g.name)}` : 'Local business directory')}${dirTools(g)}<div id="dirList" data-guide="${g ? g.id : ''}">${dirCards([...partners].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>${growCta}`;
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : grp ? '<a href="#discover-local">Discover local</a> &rsaquo; Community groups' : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Discover more of what&rsquo;s on your doorstep.</p>
     <div class="dl-intro"><p>From independent shops and welcoming pubs to local trades, professional services and family days out, there&rsquo;s so much to discover across the Meon Valley.</p>
     <p>Every time we shop, eat, visit or use a local service, we&rsquo;re helping our communities thrive.</p>
     <p>Explore our local businesses, discover somewhere new and support the people who make the Meon Valley such a special place to live.</p></div></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
   ${ads.partner(ctx)}
-  <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
-  <section class="two-col w-sec" id="dl-directory"><div>${wHead(g ? `Local business directory: ${esc(g.name)}` : 'Local business directory')}${dirTools(g)}<div id="dirList" data-guide="${g ? g.id : ''}">${dirCards([...partners].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
-  ${growCta}${ads.lb2(ctx)}</div>`;
+  <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}<a class="guide-chip guide-groups" href="#community-groups" aria-pressed="${grp}"><b>${GROUP_GUIDE.name}</b><span>${esc(GROUP_GUIDE.desc)}</span><small>${grp ? 'Showing below' : `Browse ${groups.length} community groups`}</small></a></div></section>
+  ${body}${ads.lb2(ctx)}</div>`;
 }
 function guideView(id) {
   const g = guides.find(x => x.id === id); if (!g) return directoryView();
@@ -1159,7 +1221,7 @@ document.addEventListener('change', e => { if (e.target.id === 'mmVillage') mmFi
 
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['moments', 'Meon Moments'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => ['advertise', 'partnerships', 'community-projects'].includes(h) ? 'work-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
+const NAV_OF = h => ['advertise', 'partnerships', 'community-projects'].includes(h) ? 'work-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h === 'community-groups' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
@@ -1174,7 +1236,7 @@ $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
   ['Our villages', [...areas.map(x => [x.name, '#villages']), ['All 21 villages', '#villages']]],
   ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Meon Moments', '#moments'], ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
-  ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', bizForm('menu')], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
+  ['Discover local', [['Business directory', '#discover-local'], ['Community groups', '#community-groups'], ['Add your business free', bizForm('menu')], ['Add your community group', groupForm('menu')], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
   ['About', [['About us', '#about'], ['Editorial guidelines', contacts.guidelines], ['Support MVT', '#support'], ['Newsletter', '#newsletter'], ['Contact', '#contact']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
 
@@ -1219,6 +1281,7 @@ function render() {
   else if (h === 'partnerships') html = partnershipsView();
   else if (h === 'community-projects') html = projectsView();
   else if (h === 'discover-local' || h === 'support-local') html = directoryView();
+  else if (h === 'community-groups') html = directoryView('', 'groups');
   else if (h.startsWith('g-')) html = guideView(h.slice(2));
   else if (h === 'inventory') html = inventoryView();
   else if (h === 'briefing') html = briefingView();
@@ -1231,7 +1294,7 @@ function render() {
   if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
   main.innerHTML = html;
   initMaps();
-  dirInit();
+  dirInit(); grpInit();
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
   $('#support-band').hidden = h === 'support' || h === 'about';
   const nk = NAV_OF(h); document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === nk); if (k === nk) el.setAttribute('aria-current', 'page'); });
@@ -1243,7 +1306,8 @@ function render() {
   window.scrollTo(0, 0);
   if (h === 'share-moment') setTimeout(() => document.getElementById('mm-share')?.scrollIntoView(), 80);
   if ((h.startsWith('g-') || dirJump) && $('#dl-guides')) setTimeout(() => $('#dl-guides').scrollIntoView(), 80);
-  dirJump = false;
+  else if (tabJump && $('#dl-directory')) setTimeout(() => $('#dl-directory').scrollIntoView(), 80);
+  dirJump = false; tabJump = false;
   closeAll();
 }
 window.addEventListener('hashchange', render);

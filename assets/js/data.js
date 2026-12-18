@@ -121,6 +121,34 @@ window.MVT = (() => {
     { id: 'charity', name: 'Charities and community groups', one: 'charity', guide: '' },
   ];
 
+  /* ---------- Discover local: community groups (Guy, 18 Dec) ----------
+     Free listings for clubs, societies and voluntary groups, kept separate from the business directory.
+     Each listing mirrors a row of the Hub's "Community groups" tab: only approved, published groups appear.
+     Fields: id (GRP-####), name, cat (groupCats id), village (one of the 21 villages), area 'valley' when it serves
+     the wider valley, desc, who (who it's for), meets (where and when), cost, web, facebook, instagram, email, phone, photo.
+     Any field can be left out; the card only shows what has been provided. All entries below are samples. */
+  const groupCats = [
+    { id: 'sport', name: 'Sports and fitness' }, { id: 'arts', name: 'Arts, crafts and creativity' }, { id: 'music', name: 'Music and performing arts' },
+    { id: 'young', name: 'Children and young people' }, { id: 'social', name: 'Social and friendship groups' }, { id: 'charity', name: 'Charities and volunteering' },
+    { id: 'nature', name: 'Environment and nature' }, { id: 'health', name: 'Health and wellbeing' }, { id: 'faith', name: 'Faith and worship' },
+    { id: 'history', name: 'History and heritage' }, { id: 'hobbies', name: 'Hobbies and special interests' }, { id: 'residents', name: "Community and residents' groups" },
+    { id: 'other', name: 'Other' },
+  ];
+  const groups = [
+    { id: 'GRP-0001', name: 'Meon Valley Walkers', cat: 'sport', village: 'West Meon', area: 'valley', desc: 'Friendly guided walks of four to eight miles on the South Downs Way and the Meon Valley Trail.', who: 'Adults of all ages with a reasonable level of fitness', meets: 'Saturdays at 9.30am, starting points vary', cost: 'Free', tags: 'walking rambling hiking countryside', sample: true },
+    { id: 'GRP-0002', name: "Bishop's Waltham Community Choir", cat: 'music', village: "Bishop's Waltham", desc: 'A welcoming choir singing everything from folk to pop. No auditions and no need to read music.', who: 'Anyone who enjoys singing', meets: "Tuesdays, 7.30 to 9pm, St Peter's church hall", cost: '£5 a session', tags: 'singing choir songs', sample: true },
+    { id: 'GRP-0003', name: 'Wickham Youth Football Club', cat: 'young', village: 'Wickham', desc: 'Grassroots football with teams from under-7s to under-16s, run by volunteer coaches.', who: 'Boys and girls aged 6 to 16', meets: 'Saturday mornings, Wickham recreation ground', cost: 'Termly subscription', tags: 'football soccer kids juniors sport', sample: true },
+    { id: 'GRP-0004', name: 'Droxford Village Craft Circle', cat: 'arts', village: 'Droxford', desc: 'Knitting, sewing and crafting over tea and cake. Bring your own project or learn something new.', who: 'Adults, beginners welcome', meets: 'Second Wednesday of the month, 2 to 4pm, village hall', cost: '£2 towards refreshments', tags: 'knitting sewing quilting crafts', sample: true },
+    { id: 'GRP-0005', name: 'Hambledon Local History Society', cat: 'history', village: 'Hambledon', desc: 'Talks, research and walks exploring the history of Hambledon and the surrounding parishes.', who: 'Anyone interested in local history', meets: 'Monthly talks, September to May', cost: 'Annual membership, visitors welcome', tags: 'history heritage archive talks', sample: true },
+    { id: 'GRP-0006', name: 'Friends of the River Meon', cat: 'nature', village: 'Soberton', area: 'valley', desc: 'Volunteers caring for the chalk stream through litter picks, planting days and wildlife surveys.', who: 'Volunteers of all ages, under-16s with an adult', meets: 'Monthly work parties at different sites along the river', cost: 'Free', tags: 'river conservation wildlife volunteering chalk stream', sample: true },
+    { id: 'GRP-0007', name: 'Swanmore Lunch Club', cat: 'social', village: 'Swanmore', desc: 'A hot two-course lunch and good company for older residents, with transport available on request.', who: 'Older residents and anyone living alone', meets: 'Thursdays at 12.30pm, Swanmore village hall', cost: '£6 including lunch', tags: 'lunch older people companionship loneliness', sample: true },
+    { id: 'GRP-0008', name: 'Denmead Bowls Club', cat: 'sport', village: 'Denmead', desc: 'Outdoor flat green bowls in summer and short mat bowls through the winter. Free taster sessions.', who: 'All ages and abilities', meets: 'Daily in season, club nights Wednesday and Friday', cost: 'Annual membership', tags: 'bowls lawn bowls', sample: true },
+    { id: 'GRP-0009', name: 'Upper Meon Gardening Club', cat: 'hobbies', village: 'East Meon', desc: 'Talks, plant swaps, garden visits and an annual summer show.', who: 'Gardeners of every level', meets: 'Third Thursday of the month, 7.30pm, East Meon village hall', cost: 'Annual membership', tags: 'gardening plants horticulture flower show', sample: true },
+    { id: 'GRP-0010', name: 'Waltham Chase Residents Association', cat: 'residents', village: 'Waltham Chase', desc: 'Representing residents on local issues and organising community events through the year.', who: 'Residents of Waltham Chase', meets: 'Open meetings every quarter', cost: 'Free', tags: 'residents association neighbourhood planning', sample: true },
+    { id: 'GRP-0011', name: 'Meon Valley Carers Café', cat: 'health', village: 'Wickham', area: 'valley', desc: 'An informal drop-in where unpaid carers can relax, share experiences and find support.', who: 'Unpaid carers and the people they care for', meets: 'First Monday of the month, 10am to 12pm', cost: 'Free', tags: 'carers support wellbeing dementia', sample: true },
+    { id: 'GRP-0012', name: 'Botley Players', cat: 'music', village: 'Botley', desc: 'Amateur dramatics group staging a spring play and a family pantomime each year.', who: 'Actors, backstage crew and helpers aged 14 and over', meets: 'Rehearsals on Monday and Thursday evenings', cost: 'Annual membership', tags: 'drama theatre panto pantomime acting', sample: true },
+  ];
+
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
   const photos = {
     police: ['bw-robbery-charge', 'bw-knife-arrest', 'bw-arrest-video', 'mobile-police', 'wickham-burglary'],
@@ -392,5 +420,5 @@ window.MVT = (() => {
         title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
     ],
   };
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes, groupCats, groups };
 })();

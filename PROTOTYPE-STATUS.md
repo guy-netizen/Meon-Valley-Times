@@ -6,6 +6,7 @@ On the site itself, sample content is marked "Illustrative sample" where it coul
 ## Works now, in the browser
 - **Navigation and pages:** every section, village, Local life theme, guide, campaign, Meon Moments, About us and the four Work with us pages (`#work-with-us`, `#advertise`, `#partnerships`, `#community-projects`).
 - **Discover local directory:** search, business type, village, sort and clear. The filtering runs in the browser over the sample listings.
+- **Community groups directory (18 Dec):** second tab in Discover local (#community-groups) with its own search, type of group, village and sort, plus "A guide to community groups" in the guides row and a Community groups section on village pages. Listings are 12 samples in MVT.groups (data.js), shaped like the Hub's Community groups tab. "Add your community group" links go to the live Tally form https://tally.so/r/Eq1Mjr (source tags: directory-header, discover-local, discover-local-empty, menu), which feeds the Hub tab "Community group submissions (Tally)". Free listings only: never businesses, opportunities or marketing lists.
 - **Latest news (`#s-news`):** lists the newest stories from every news category, so it needs no separate tagging. Its placements (`NEWS-NEWS-*`) now appear like those on any other section.
 - **Coverage map (About us, Our villages):** draws ONS parish boundaries and village labels from `assets/data/meon-map.json`.
 - **"See your business on our website" (`visualiser.html`):**
