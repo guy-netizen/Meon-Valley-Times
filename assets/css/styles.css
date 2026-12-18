@@ -1411,3 +1411,7 @@ img.grp-logo{object-fit:cover;background:#eee}
 @media (max-width:640px){.dl-tabs a{flex:1;text-align:center;padding:12px 10px;font-size:15px}.grp-facts{grid-template-columns:1fr}.grp-facts dd{margin-bottom:4px}}
 #dl-directory{row-gap:0}
 @media (max-width:1080px){.guide-row.big .guide-groups{grid-column:span 2}}
+.grp-welcome{display:inline-block;margin:0 0 8px!important;font-size:13px!important;font-weight:600;color:var(--green)!important}
+.grp-welcome::before{content:"\2713\00a0"}
+.grp-welcome.no{color:var(--muted)!important}
+.grp-welcome.no::before{content:""}
