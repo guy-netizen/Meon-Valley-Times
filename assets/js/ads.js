@@ -188,7 +188,7 @@ window.MVT_ADS = (() => {
 
   const house = {
     newsletter: { head: 'Local news, straight to your inbox', sub: 'Our free weekly newsletter arrives every Friday.', cta: 'Subscribe free', href: '#newsletter' },
-    listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: '#add-business' },
+    listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: 'https://tally.so/r/xVdEeE?source=our-villages' },
     app: { head: 'Get the Meon Valley Times app', sub: 'Free. Local news one tap from your home screen, with stories saved to read offline.', cta: 'Get the app', href: '#app', install: true },
     contribute: { head: 'Got a story?', sub: 'Tell us what’s happening in your village. We read everything.', cta: 'Contact the newsdesk', href: 'mailto:newsdesk@meonvalleytimes.co.uk' },
   };

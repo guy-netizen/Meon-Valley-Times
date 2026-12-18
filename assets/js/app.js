@@ -1,5 +1,5 @@
 {
-const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, bizTypes } = window.MVT;
+const { sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, bizTypes, groupCats, groups, findPeople } = window.MVT;
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const TODAY = new Date(2026, 11, 9); // prototype "today", matches scraped content
@@ -109,6 +109,13 @@ const cfOpen = (label, type, opts = {}, cls = 'btn-dark sm') => { const id = 'cf
 const contributeBox = (title, text, topic, cta = 'Send it to us', type = 'news') => `<div class="give"><h3>${title}</h3><p>${text}</p>${cfOpen(cta, type, { topic })}</div>`;
 const tallySlot = t => t.tally ? `<iframe class="tally" src="https://tally.so/embed/${esc(t.tally)}?hideTitle=1&transparentBackground=1" title="${esc(t.name)} contribution form" loading="lazy"></iframe>`
   : `<div class="cf-panel">${contribForm(t.id === 'nostalgia' || t.id === 'lens' ? 'photo' : 'news', { topic: t.name })}</div>`;
+/* Business registrations go to the live Tally form, which feeds the Business and Partnerships Hub.
+   source tags where the registration came from; village pre-selects the village (the business can change it). */
+const BIZ_FORM = 'https://tally.so/r/xVdEeE';
+const bizForm = (src, v) => `${BIZ_FORM}?source=${encodeURIComponent(src)}${v ? '&village=' + encodeURIComponent(v) : ''}`;
+/* Community group listings (free) use their own Tally form, which feeds the Hub's community group tabs, never the business records. */
+const GROUP_FORM = 'https://tally.so/r/Eq1Mjr';
+const groupForm = (src, v) => `${GROUP_FORM}?source=${encodeURIComponent(src)}${v ? '&village=' + encodeURIComponent(v) : ''}`;
 
 /* ---------- Commercial placements ----------
    All advertising and partner recognition is drawn by slot() and partnerBox() from the central
@@ -280,7 +287,7 @@ function home() {
       <div class="two-col local-cols"><div>
       <div class="guide-row">${guides.filter(guideLive).map(g => `<a class="guide-chip" href="#g-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>
       <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.village)}</span></a>`).join('')}</div>
-      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Explore more ways to grow your local presence</a></span></div>
+      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="${bizForm('homepage')}" rel="noopener">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Explore more ways to grow your local presence</a></span></div>
       </div><div class="rail">${slot('HOME-RAIL-MREC-2')}</div></div>
     </section>
 
@@ -342,6 +349,8 @@ function villageView(s) {
   ${vifSchedule.some(e => e.village === v && e.articles.length && e.month < TODAY_S.slice(0, 7)) ? `<section class="w-sec">${wHead('Village in focus archive')}${vifArchive(vifNow().past, v)}</section>` : ''}
   ${ev.length ? `<section class="w-sec">${wHead("What's on in " + esc(v), '#whats-on')}<div class="ev-list">${ev.map(e => eventCard(e, true)).join('')}</div></section>` : ''}
   ${biz.length ? `<section class="w-sec">${wHead('Local businesses', '#discover-local')}<div class="partners">${biz.map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div></a>`).join('')}</div></section>` : ''}
+  ${(gl => gl.length ? `<section class="w-sec">${wHead('Community groups', '#community-groups')}<div class="partners">${gl.map(x => `<a class="pcard" href="#community-groups"><span class="mono">${mono(x.name).toUpperCase()}</span><div><b>${esc(x.name)}</b><span>${esc(catOf(x)?.name || '')}</span></div></a>`).join('')}</div></section>` : '')(groups.filter(x => x.village === v))}
+  <section class="w-sec"><div class="list-biz"><span><b>Run a business in ${esc(v)}?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="${bizForm('village-page', v)}" rel="noopener">Add your business for free</a></span></div></section>
   ${ads.lb2(ctx)}
   <p class="pg-note">Village pages show what we&rsquo;ve published about ${esc(v)}. Adverts here are chosen by page, not by tracking where readers are.</p></div>`;
 }
@@ -391,7 +400,7 @@ const vifState = e => e.status === 'proposed' ? propTag() : '';
 const vifInvite = (e, full = true) => `<div class="vif-card next"><p class="vif-when">Next month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
   <p>Live, work or volunteer in ${esc(e.village)}? Help shape the feature: tell us about the people, groups, places and stories we shouldn&rsquo;t miss.</p>
   <p class="pg-btns">${cfOpen('Contribute to the feature', 'news', { types: ['news', 'photo', 'tip', 'event'], topic: `Village in focus: ${e.village}, ${monthName(e.month)}` }, 'btn-dark sm')}</p>
-  ${full ? `<ul class="vif-more"><li><a href="#add-business" data-src="vif-${slug(e.village)}">Run a business in ${esc(e.village)}? List it free</a></li><li><a href="#work-with-us">Support the ${esc(e.village)} feature as a partner</a></li></ul>` : ''}</div>`;
+  ${full ? `<ul class="vif-more"><li><a href="${bizForm('village-in-focus', e.village)}" rel="noopener">Run a business in ${esc(e.village)}? List it free</a></li><li><a href="#work-with-us">Support the ${esc(e.village)} feature as a partner</a></li></ul>` : ''}</div>`;
 const vifCur = e => `<div class="vif-card"><p class="vif-when">This month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
   <p>${e.articles.length ? `${e.articles.length} stories from ${esc(e.village)} this month.` : `Stories, people and places from ${esc(e.village)} will appear here and on the village page as the feature is published.`}</p><a class="btn-line sm" href="${vLink(e.village)}">Go to ${esc(e.village)}</a></div>`;
 const vifArchive = (list, v) => { const l = list.filter(e => e.articles.length && (!v || e.village === v)); return l.length ? `<ul class="vif-arch">${l.map(e => `<li><b>${esc(e.village)}, ${monthName(e.month)}</b>${e.articles.map(id => articles.find(a => a.id === id)).filter(Boolean).map(a => `<a href="${link(a)}">${esc(a.title)}</a>`).join('')}</li>`).join('')}</ul>` : `<p class="muted">Past features will be kept here and on each village&rsquo;s own page, so they stay part of the village archive.</p>`; };
@@ -502,7 +511,7 @@ function inventoryView(sec = 'home') {
     ['Local life', '#local-life', 'live', themes.map(t => t.name + (liveThemes().includes(t) ? '' : ' (in development)'))],
     ['Meon Moments', '#moments', 'live', [...MVT.moments.categories.map(c => plain(c.name)), 'Share your moment (moderated)', 'Founding supporter']],
     ["What's on", '#whats-on', 'live', ['Events calendar', 'Upcoming events', 'Seasonal events', 'Submit an event', 'Featured events']],
-    ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
+    ['Discover local', '#discover-local', 'live', ['Local business directory', 'Community groups directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'A guide to community groups', 'Free business registration', 'Free community group listings', 'Enhanced business profiles']],
   ];
   return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#work-with-us">Work with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
     <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; <a href="visualiser.html">See your business on our website</a> (the placement visualiser) shows each one on desktop and mobile side by side, and the <a href="assets/data/placements.csv" download="mvt-placements.csv">downloadable inventory (CSV)</a> and <a href="assets/data/placements.json"><code>placements.json</code></a> are written from the same file by <code>node tools/export-placements.js</code>.</p>
@@ -570,7 +579,7 @@ function dirTools(g) {
     <button type="button" class="btn-line sm" id="dirClear">Clear filters</button>
   </form>
   <p class="dir-count" id="dirCount" aria-live="polite"></p>
-  <div class="dir-empty" id="dirEmpty" hidden><p><b>No businesses match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-dirclear>clear the filters</button>.</p><p>Know a local business that should be here? <a href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Listing is free</a>.</p></div>`;
+  <div class="dir-empty" id="dirEmpty" hidden><p><b>No businesses match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-dirclear>clear the filters</button>.</p><p>Know a local business that should be here? <a href="${bizForm('discover-local')}" rel="noopener">Listing is free</a>.</p></div>`;
 }
 function dirFilter(save = true) {
   const box = $('#dirList'); if (!box) return;
@@ -602,26 +611,111 @@ document.addEventListener('input', e => { if (e.target.id === 'dirQ') dirFilter(
 document.addEventListener('change', e => { if (['dirType', 'dirVil', 'dirSort'].includes(e.target.id)) dirFilter(); });
 document.addEventListener('click', e => {
   if (e.target.closest('#dirClear,[data-dirclear]')) { dirClear(); return; }
-  if (e.target.closest('#dl-guides .guide-chip')) dirJump = true;
+  if (e.target.closest('#dl-guides .guide-chip:not(.guide-groups)')) dirJump = true;
 });
 /* Business-facing invitation, below the reader-led directory. */
 const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div class="dl-biz-in">
     <h2 id="dlBizH">Proud to be a local business?</h2>
     <p class="lede">Let us help more people discover what you do.</p>
     <p>Add your business to our directory for free or explore the many other ways you can grow your local presence and be part of something you can be proud of.</p>
-    <p class="pg-btns"><a class="btn-lime" href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
+    <p class="pg-btns"><a class="btn-lime" href="${bizForm('discover-local')}" rel="noopener">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
   </div></section>`;
-function directoryView(gid = '') {
-  const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
-  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Discover more of what&rsquo;s on your doorstep.</p>
-    <div class="dl-intro"><p>From independent shops and welcoming pubs to local trades, professional services and family days out, there&rsquo;s so much to discover across the Meon Valley.</p>
-    <p>Every time we shop, eat, visit or use a local service, we&rsquo;re helping our communities thrive.</p>
-    <p>Explore our local businesses, discover somewhere new and support the people who make the Meon Valley such a special place to live.</p></div></div>
+/* ---------- Community groups directory (Guy, 18 Dec) ----------
+   A second tab in Discover local with its own search, categories and village filter, in the same visual style. */
+const catOf = x => groupCats.find(c => c.id === x.cat);
+const cat2Of = x => groupCats.find(c => c.id === x.cat2);
+const WELCOME = { yes: 'New members welcome', contact: 'New members welcome: please get in touch first', no: 'Not taking new members at the moment' };
+const grpHay = x => fold([x.name, x.desc, x.who, x.meets, x.tags, x.village, catOf(x)?.name, cat2Of(x)?.name, x.area === 'valley' ? 'meon valley' : ''].join(' '));
+const extUrl = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+const grpLinks = x => [x.web && `<a href="${esc(extUrl(x.web))}" rel="noopener" target="_blank">Website</a>`, x.facebook && `<a href="${esc(extUrl(x.facebook))}" rel="noopener" target="_blank">Facebook</a>`, x.instagram && `<a href="${esc(extUrl(x.instagram))}" rel="noopener" target="_blank">Instagram</a>`, x.email && `<a href="mailto:${esc(x.email)}">Email</a>`, x.phone && `<a href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>`].filter(Boolean);
+const grpCards = l => `<div class="dir">${l.map(x => { const c = catOf(x), links = grpLinks(x); return `<article class="dir-card grp-card" data-name="${esc(x.name)}" data-cat="${esc([x.cat, x.cat2].filter(Boolean).join(' '))}" data-village="${esc(x.village || '')}" data-area="${x.area || ''}" data-q="${esc(grpHay(x))}">${x.photo ? `<img class="mono grp-logo" src="${esc(x.photo)}" alt="" loading="lazy">` : `<span class="mono">${mono(x.name).toUpperCase()}</span>`}<div>${c ? `<p class="dir-type">${esc(c.name)}${cat2Of(x) ? ' &middot; ' + esc(cat2Of(x).name) : ''}</p>` : ''}<h3>${esc(x.name)}</h3>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}<dl class="grp-facts">${x.who ? `<dt>Who it&rsquo;s for</dt><dd>${esc(x.who)}</dd>` : ''}${x.meets ? `<dt>When and where</dt><dd>${esc(x.meets)}</dd>` : ''}${x.cost ? `<dt>Cost</dt><dd>${esc(x.cost)}</dd>` : ''}</dl>${WELCOME[x.welcome] ? `<p class="grp-welcome${x.welcome === 'no' ? ' no' : ''}">${WELCOME[x.welcome]}</p>` : ''}<ul>${x.village ? `<li><a href="${vLink(x.village)}">${esc(x.village)}</a></li>` : ''}${x.area === 'valley' ? '<li>Across the Meon Valley</li>' : ''}</ul>${links.length ? `<p class="grp-links">${links.join('')}</p>` : ''}</div><span class="badge-local">Community group</span></article>`; }).join('')}</div><p class="pg-note dev-only">Sample community groups for the prototype. Live listings come from approved rows on the Hub&rsquo;s Community groups tab.</p>`;
+let grpState = { q: '', cat: '', vil: '', sort: 'az' };
+function grpTools() {
+  const used = new Set(groups.flatMap(x => [x.cat, x.cat2]));
+  return `<form class="dir-tools" role="search" aria-label="Search community groups" onsubmit="return false">
+    <label class="dt-q"><span>Search</span><input type="search" id="grpQ" placeholder="Group name, activity or keyword" autocomplete="off"></label>
+    <label><span>Type of group</span><select id="grpCat"><option value="">All types of group</option>${groupCats.filter(c => used.has(c.id)).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+    <label><span>Village or area</span><select id="grpVil"><option value="">All villages</option><option value="valley">Across the whole Meon Valley</option><optgroup label="Villages">${villages.map(v => `<option>${esc(v)}</option>`).join('')}</optgroup></select></label>
+    <label><span>Sort by</span><select id="grpSort"><option value="az">Name A to Z</option><option value="za">Name Z to A</option></select></label>
+    <button type="button" class="btn-line sm" id="grpClear">Clear filters</button>
+  </form>
+  <p class="dir-count" id="grpCount" aria-live="polite"></p>
+  <div class="dir-empty" id="grpEmpty" hidden><p><b>No community groups match your search.</b> Try a different word, choose another village or <button type="button" class="linkish" data-grpclear>clear the filters</button>.</p><p>Run a group that should be here? <a href="${groupForm('discover-local-empty')}" rel="noopener">Listing is free</a>.</p></div>`;
+}
+function grpFilter(save = true) {
+  const box = $('#grpList'); if (!box) return;
+  const q = $('#grpQ').value, cat = $('#grpCat').value, vil = $('#grpVil').value, sort = $('#grpSort').value;
+  if (save) grpState = { q, cat, vil, sort };
+  const words = fold(q).split(/\s+/).filter(Boolean), cards = [...box.querySelectorAll('.dir-card')];
+  let n = 0;
+  cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'en-GB', { sensitivity: 'base' }) * (sort === 'za' ? -1 : 1)).forEach(c => {
+    const d = c.dataset, ok = (!cat || d.cat.split(' ').includes(cat)) && (!vil || (vil === 'valley' ? d.area === 'valley' : d.village === vil || d.area === 'valley')) && words.every(w => d.q.includes(w));
+    c.hidden = !ok; if (ok) n++; c.parentNode.appendChild(c);
+  });
+  const cName = cat ? groupCats.find(c => c.id === cat)?.name.toLowerCase() : '', where = vil === 'valley' ? ' across the whole Meon Valley' : vil ? ` in or serving ${vil}` : '';
+  $('#grpCount').textContent = `${n} community ${n === 1 ? 'group' : 'groups'}${cName ? ': ' + cName : ''}${where}`;
+  $('#grpEmpty').hidden = n > 0;
+  $('#grpClear').disabled = !(q || cat || vil || sort !== 'az');
+}
+function grpInit() {
+  if (!$('#grpList')) return;
+  const ok = v => [...$('#grpCat').options].some(o => o.value === v);
+  $('#grpQ').value = grpState.q; $('#grpCat').value = ok(grpState.cat) ? grpState.cat : ''; $('#grpVil').value = grpState.vil; $('#grpSort').value = grpState.sort;
+  grpFilter();
+}
+document.addEventListener('input', e => { if (e.target.id === 'grpQ') grpFilter(); });
+document.addEventListener('change', e => { if (['grpCat', 'grpVil', 'grpSort'].includes(e.target.id)) grpFilter(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('#grpClear,[data-grpclear]')) { grpState = { q: '', cat: '', vil: '', sort: 'az' }; grpInit(); $('#grpQ').focus(); }
+  if (e.target.closest('.dl-tabs a')) tabJump = true;
+});
+let tabJump = false;
+const groupCta = `<section class="w-sec dl-biz" aria-labelledby="dlGrpH"><div class="dl-biz-in">
+    <h2 id="dlGrpH">Run a local club or community group?</h2>
+    <p class="lede">Help more people find you and get involved.</p>
+    <p>Listing your group in Discover local is free. Tell us about your club, society or voluntary organisation and we&rsquo;ll add it once we&rsquo;ve checked the details.</p>
+    <p class="pg-btns"><a class="btn-lime" href="${groupForm('discover-local')}" rel="noopener">Add your community group</a></p>
+  </div></section>`;
+/* ---------- Find your people: editorial guide to getting involved (data: MVT.findPeople) ----------
+   Separate from the directory: it inspires and points to filtered directory results, stories, events and forms.
+   Sections, featured stories and extra entries all come from data, so new content needs no page changes. */
+function fypView() {
+  const F = findPeople, live = x => !x.sample || preview();
+  const item = x => `<a class="fyp-item${x.sample ? ' dev-only' : ''}" href="${esc(x.href)}">${x.sample ? '<span class="tag-dev">Prototype content</span>' : ''}<b>${esc(x.title)}</b><span>${esc(x.summary)}</span></a>`;
+  const sec = s => {
+    const st = (s.stories || []).map(id => articles.find(a => a.id === id)).filter(Boolean), it = F.items.filter(x => x.section === s.id && live(x));
+    const btns = s.links.map(([t, h]) => `<a class="btn-line sm" href="${h}">${esc(t)}</a>`).join('')
+      + (s.share ? `<a class="btn-line sm" href="${groupForm('find-your-people')}" rel="noopener">Tell us about your community group</a>${cfOpen('Share your community story', 'news', { types: ['news', 'tip', 'event'], topic: 'Community story' }, 'btn-line sm')}` : '');
+    return `<section class="w-sec fyp-sec${st.length || it.length ? '' : ' solo'}" id="fyp-${s.id}"><div class="fyp-txt">${wHead(esc(s.title))}<p>${esc(s.intro)}</p><p class="pg-btns">${btns}</p></div>
+      ${st.length || it.length ? `<div class="fyp-more">${st.length ? `<div class="grid2 cards-soft">${st.map(a => card(a)).join('')}</div>` : ''}${it.map(item).join('')}</div>` : ''}</section>`;
+  };
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#discover-local">Discover local</a> &rsaquo; ${esc(F.name)}</p><h1>${esc(F.name)}</h1><p class="lede">${esc(F.desc)}</p><p>${esc(F.intro)}</p>
+    <p class="pg-btns"><a class="btn-lime" href="#community-groups">Explore community groups</a><a class="btn-line" href="#community-groups/charity">Find a volunteering opportunity</a></p></div>
+    ${photo(F.img, F.alt)}</header>
+  <nav class="fyp-nav" aria-label="In this guide"><b>In this guide</b>${F.sections.map(s => `<button type="button" data-fyp="${s.id}">${esc(s.title)}</button>`).join('')}</nav>
+  ${F.sections.map(sec).join('')}
+  <section class="w-sec dl-biz" aria-labelledby="fypH"><div class="dl-biz-in"><h2 id="fypH">Part of a local group?</h2>
+    <p class="lede">Tell us about it, and share your news.</p>
+    <p>Listing your group in our community groups directory is free. We&rsquo;re also always looking for stories about the people and projects bringing the valley together.</p>
+    <p class="pg-btns"><a class="btn-lime" href="${groupForm('find-your-people')}" rel="noopener">Tell us about your community group</a>${cfOpen('Share your community story', 'news', { types: ['news', 'tip', 'event'], topic: 'Community story' }, 'btn-line')}</p></div></section>
+  <section class="w-sec dev-only"><div class="planned"><p><b>How this page is updated.</b> Each section, its links, its featured stories and any extra entries come from one list (MVT.findPeople in data.js), so Marie can add stories, opportunities and profiles without changing the page. Links can open the directory already filtered by type of group. Entries marked as prototype content are shown in development view only. On the rebuilt site this becomes a page and a content collection in the CMS.</p></div></section>
+  <section class="w-sec">${nlInline('fyp')}</section></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-fyp]'); if (b) $('#fyp-' + b.dataset.fyp)?.scrollIntoView({ behavior: 'smooth' }); });
+function directoryView(gid = '', tab = 'business') {
+  const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {}, grp = tab === 'groups';
+  const tabs = `<div class="dl-tabs" role="tablist" aria-label="Discover local directories"><a role="tab" href="#discover-local" aria-selected="${!grp}"${grp ? ' tabindex="-1"' : ''}>Business directory</a><a role="tab" href="#community-groups" aria-selected="${grp}"${grp ? '' : ' tabindex="-1"'}>Community groups</a></div>`;
+  const body = grp
+    ? `<section class="two-col w-sec" id="dl-directory" role="tabpanel" aria-label="Community groups">${tabs}<div><div class="dl-dir-head">${wHead('Community groups')}<a class="btn-lime sm" href="${groupForm('directory-header')}" rel="noopener">Add your community group</a></div>${grpTools()}<div id="grpList">${grpCards([...groups].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>${groupCta}`
+    : `<section class="two-col w-sec" id="dl-directory" role="tabpanel" aria-label="Business directory">${tabs}<div><div class="dl-dir-head">${wHead(g ? `Local business directory: ${esc(g.name)}` : 'Local business directory')}<a class="btn-lime sm" href="${bizForm('directory-header')}" rel="noopener">Add your business</a></div>${dirTools(g)}<div id="dirList" data-guide="${g ? g.id : ''}">${dirCards([...partners].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>${growCta}`;
+  return `<div class="wrap"><header class="page-head soft hero-head"><div><p class="crumb"><a href="#home">Home</a> &rsaquo; ${g ? `<a href="#discover-local">Discover local</a> &rsaquo; ${esc(g.name)}` : grp ? '<a href="#discover-local">Discover local</a> &rsaquo; Community groups' : 'Discover local'}</p><h1>Discover local</h1><p class="lede">Discover more of what&rsquo;s on your doorstep.</p>
+    <div class="dl-intro"><p>From independent shops, welcoming pubs and local trades to clubs, societies and volunteer groups, there&rsquo;s so much to discover across the Meon Valley.</p>
+    <p>Every time we shop locally, join a club or lend a hand, we&rsquo;re helping our communities thrive.</p>
+    <p>Explore our local businesses and community groups, discover something new and meet the people who make the Meon Valley such a special place to live.</p></div></div>
     ${photo('chalk-stream', 'Staff serving Sunday lunch at a riverside village restaurant')}</header>
   ${ads.partner(ctx)}
-  <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}</div></section>
-  <section class="two-col w-sec" id="dl-directory"><div>${wHead(g ? `Local business directory: ${esc(g.name)}` : 'Local business directory')}${dirTools(g)}<div id="dirList" data-guide="${g ? g.id : ''}">${dirCards([...partners].sort(byName))}</div>${ads.lb(ctx)}</div><aside class="rail">${ads.mrec(ctx)}</aside></section>
-  ${growCta}${ads.lb2(ctx)}</div>`;
+  <section class="w-sec" id="dl-guides">${wHead('Guides')}<div class="guide-row big">${guides.map(x => { const n = partners.filter(p => guideOf(p) === x).length, on = x === g; return n ? `<a class="guide-chip" href="${on ? '#discover-local' : '#g-' + x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small>${on ? 'Showing below. Tap to see all' : `${n} listing${n === 1 ? '' : 's'}`}</small></a>` : preview() ? `<div class="guide-chip off dev-only"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span><small class="tag-dev">In development</small></div>` : ''; }).join('')}<a class="guide-chip guide-groups" href="#find-your-people"><b>${esc(findPeople.name)}</b><span>${esc(findPeople.desc)}</span><small>Read the guide</small></a></div></section>
+  ${body}${ads.lb2(ctx)}</div>`;
 }
 function guideView(id) {
   const g = guides.find(x => x.id === id); if (!g) return directoryView();
@@ -740,73 +834,6 @@ function adminView() {
   </section></div>`;
 }
 
-/* Free business listing submission (Guy's brief, 7 Dec). Netlify Forms, front-end only. */
-const BIZ_CATS = ['Arts & crafts', 'Beauty & wellbeing', 'Building & trades', 'Childcare & education', 'Food & drink', 'Gardens & outdoors', 'Gifts & retail', 'Health & care', 'Home & interiors', 'Hospitality & accommodation', 'Leisure & attractions', 'Motoring', 'Pets & animals', 'Professional services', 'Sport & fitness', 'Other'];
-function addBusinessView() {
-  const opt = l => l.map(c => `<option>${esc(c)}</option>`).join('');
-  const f = (id, label, type = 'text', extra = '') => `<label for="ab-${id}">${label}</label><input id="ab-${id}" name="${id}" type="${type}" ${extra}>`;
-  return `<div class="wrap"><header class="page-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#discover-local">Discover local</a> &rsaquo; Add your business</p><h1>Add your business for free</h1><p>Tell us about your business and we&rsquo;ll add it to Discover local, our guide to businesses, services and experiences across the Meon Valley. Fields marked <span class="req">required</span> must be filled in.</p></header>
-  <form class="biz-form" id="bizForm" name="business-listing" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-    <input type="hidden" name="form-name" value="business-listing"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
-
-    <fieldset><legend>Public business information</legend><p class="fs-note">This is what readers will see in the directory.</p>
-      ${f('business-name', 'Business name <span class="req">required</span>', 'text', 'required autocomplete="organization"')}
-      <label for="ab-category">Business category <span class="req">required</span></label><select id="ab-category" name="category" required><option value="">Choose a category</option>${opt(BIZ_CATS)}</select>
-      <label for="ab-category2">Secondary business category <span class="opt">(optional)</span></label><select id="ab-category2" name="category-secondary"><option value="">None</option>${opt(BIZ_CATS)}</select>
-      <label for="ab-village">Village or town <span class="req">required</span></label><select id="ab-village" name="village" required><option value="">Choose a village or town</option>${opt([...villages, 'Other'])}</select>
-      <label for="ab-desc">Business description <span class="req">required</span></label><p class="hint" id="ab-desc-hint">Up to 100 words about what you do.</p><textarea id="ab-desc" name="description" rows="5" required aria-describedby="ab-desc-hint ab-desc-count"></textarea><p class="hint" id="ab-desc-count" aria-live="polite">0 of 100 words</p>
-      ${f('address', 'Business address <span class="opt">(optional)</span>', 'text', 'autocomplete="street-address"')}
-      <label class="check"><input type="checkbox" name="hide-address" value="yes"> Don&rsquo;t show my street address publicly (for example, if you work from home)</label>
-      ${f('areas-served', 'Areas served', 'text', 'placeholder="For example, Wickham, Droxford and Soberton"')}
-      ${f('opening-hours', 'Opening hours', 'text', 'placeholder="For example, Mon to Fri 9am to 5pm"')}
-      <h3 class="fs-sub">Public contact details</h3><p class="hint" id="ab-contact-hint">Please give at least one way for customers to contact you.</p>
-      <div class="contact-grid" role="group" aria-describedby="ab-contact-hint">
-        <div>${f('phone', 'Business telephone number', 'tel', 'autocomplete="tel"')}</div>
-        <div>${f('business-email', 'Business email address', 'email')}</div>
-        <div>${f('website', 'Website URL', 'url', 'placeholder="https://"')}</div>
-        <div>${f('facebook', 'Facebook page URL', 'url', 'placeholder="https://facebook.com/"')}</div>
-        <div>${f('instagram', 'Instagram profile URL', 'url', 'placeholder="https://instagram.com/"')}</div>
-        <div>${f('linkedin', 'LinkedIn page URL', 'url', 'placeholder="https://linkedin.com/company/"')}</div>
-      </div>
-      <p class="form-err" id="ab-contact-err" role="alert"></p>
-      <label for="ab-logo">Business logo or photograph</label><p class="hint">JPG or PNG, up to 5MB.</p><input id="ab-logo" name="logo" type="file" accept="image/jpeg,image/png" aria-describedby="ab-logo-err"><p class="form-err" id="ab-logo-err" role="alert"></p>
-    </fieldset>
-
-    <fieldset><legend>Private verification information</legend><p class="fs-note private">This information is for verification and administration purposes only. It will not be published.</p>
-      ${f('submitter-name', 'Your name <span class="req">required</span>', 'text', 'required autocomplete="name"')}
-      ${f('submitter-role', 'Your position or relationship to the business <span class="req">required</span>', 'text', 'required placeholder="For example, owner, manager or marketing lead"')}
-      ${f('submitter-email', 'Your contact email address <span class="req">required</span>', 'email', 'required autocomplete="email"')}
-      ${f('submitter-phone', 'Your contact telephone number <span class="opt">(optional)</span>', 'tel', 'autocomplete="tel"')}
-    </fieldset>
-
-    <fieldset><legend>Optional: other ways we could work together</legend><p class="fs-note">Tick any you&rsquo;d like to hear more about. This is entirely optional and doesn&rsquo;t affect your free listing.</p>
-      <label class="check"><input type="checkbox" name="interest" value="Enhanced business profiles"> Enhanced business profiles</label>
-      <label class="check"><input type="checkbox" name="interest" value="Promoting their business locally"> Promoting my business locally</label>
-      <label class="check"><input type="checkbox" name="interest" value="Community partnerships"> Community partnerships</label>
-      <label class="check"><input type="checkbox" name="interest" value="Supporting local projects and initiatives"> Supporting local projects and initiatives</label>
-    </fieldset>
-
-    <fieldset><legend>Keeping in touch</legend>
-      <label class="check"><input type="checkbox" name="marketing-consent" value="yes" id="ab-consent"> <span id="ab-consent-text">I&rsquo;d like to receive occasional Meon Valley Times business updates and marketing emails. I can unsubscribe at any time.</span></label>
-      <p class="hint">Optional. Your free listing does not depend on this.</p>
-      <input type="hidden" name="consent-wording"><input type="hidden" name="consent-date">
-    </fieldset>
-
-    <fieldset><legend>Confirm and submit</legend>
-      <p class="fs-note private">Every listing is reviewed by our team before it is published. We may contact you if we need more information.</p>
-      <label class="check"><input type="checkbox" name="confirm-authorised" value="yes" required> I am authorised to submit information on behalf of this business. <span class="req">required</span></label>
-      <label class="check"><input type="checkbox" name="confirm-accurate" value="yes" required> The information provided for publication is accurate. <span class="req">required</span></label>
-      <label class="check"><input type="checkbox" name="confirm-terms" value="yes" required> I accept the <a href="https://meonvalleytimes.co.uk/terms-conditions/" target="_blank" rel="noopener">directory listing terms</a> and acknowledge the <a href="https://meonvalleytimes.co.uk/privacy-policy/" target="_blank" rel="noopener">privacy notice</a>. <span class="req">required</span></label>
-      <label class="check"><input type="checkbox" name="confirm-images" value="yes" required> I have permission to provide any photographs or logos submitted for publication. <span class="req">required</span></label>
-    </fieldset>
-    <input type="hidden" name="reference"><input type="hidden" name="source"><input type="hidden" name="status" value="Pending approval">
-
-    <p class="form-err" id="ab-err" role="alert"></p>
-    <button class="btn-dark" type="submit">Submit my free listing</button>
-    <p class="form-msg" id="ab-msg" role="status"></p>
-  </form></div>`;
-}
-
 /* ---------- About us and Work with us ----------
    Built from the site's own article and section patterns: page header, a 700px reading column,
    section rules like the homepage, and a slim sidebar. Copy from Guy's briefs (7 Dec).
@@ -859,7 +886,7 @@ function workView() {
   const C = commercial, enh = C.packages.find(k => k.id === 'enhanced'), sup = C.packages.find(k => k.id === 'supporter');
   const J = [
     ['advertise', 'Advertise your business', 'Promote your products, services, events, offers or vacancies to local people. See what&rsquo;s available, what it costs and book.', '#advertise', 'See adverts and prices', 'btn-lime'],
-    ['listed', 'Get your business listed', `A free listing in Discover local, so local people can find you. Want to stand out? Upgrade to an enhanced profile for ${gbp(enh.monthly)} a month.`, 'https://tally.so/r/xVdEeE?source=work-with-us', 'Add your business for free', 'btn-dark'],
+    ['listed', 'Get your business listed', `A free listing in Discover local, so local people can find you. Want to stand out? Upgrade to an enhanced profile for ${gbp(enh.monthly)} a month.`, bizForm('work-with-us'), 'Add your business for free', 'btn-dark'],
     ['partner', 'Become a local partner', `A regular presence across the Meon Valley Times and a longer-term relationship with us, from ${gbp(sup.monthly)} a month. Or partner a section or feature readers use every day.`, '#partnerships', 'Explore partnerships', 'btn-dark'],
     ['projects', 'Support a community project', 'Back local initiatives that reflect your interests and values, from Meon Moments to A greener Meon Valley.', '#community-projects', 'See community projects', 'btn-dark'],
   ];
@@ -925,7 +952,7 @@ function partnershipsView() {
   return wkSub('Become a local partner', 'Become a local partner', 'A consistent local presence and a longer-term relationship with the Meon Valley Times. Start small and grow at your own pace.', `
   <section class="wk2-sec" id="wk-packages"><h2 class="pg-h">Business partnerships</h2>
     <div class="wk3-pkgs wk4-pkgs">${pk.map(k => `<article class="wk3-pkg wk3-${k.id}">${k.tag ? `<p class="wk2-tag">${k.tag}</p>` : ''}<h3>${k.name}</h3>${price(k)}<p class="wk2-who"><b>Best for:</b> ${k.who}</p><details class="wk4-inc"><summary>What&rsquo;s included</summary><ul class="wk3-inc">${k.inc.map(i => `<li>${i}</li>`).join('')}</ul></details></article>`).join('')}</div>
-    <p class="wk3-notes"><span>Every partnership starts with a <a href="#add-business" data-src="partnerships">free business listing</a>.</span> <span>${C.vatNote}</span> <span class="dev-only">${C.status}</span></p>
+    <p class="wk3-notes"><span>Every partnership starts with a <a href="${bizForm('partnerships')}" rel="noopener">free business listing</a>.</span> <span>${C.vatNote}</span> <span class="dev-only">${C.status}</span></p>
   </section>
   <section class="wk2-sec" id="wk-features"><h2 class="pg-h">Section and feature partnerships</h2>
     <p class="wk2-intro">Be the named partner of something local people use every day. One partner per feature.</p>
@@ -1075,7 +1102,7 @@ function aboutView() {
     ['Share your stories and photographs', 'Tell us what&rsquo;s happening in your village, share your memories or send us a photograph that captures life in the Meon Valley.', btn(mail(contacts.news, 'My story for the Meon Valley Times'), 'Share your story') + btn(mail(contacts.news, 'My photographs for the Meon Valley Times'), 'Share your photographs')],
     ['Contribute to the newspaper', 'If you&rsquo;re interested in writing, reporting on your community, sharing your expertise or volunteering your time, we&rsquo;d love to hear from you.', btn(mail(contacts.editor, 'Contributing to the Meon Valley Times'), 'Get in touch')],
     ['What&rsquo;s happening locally?', 'Tell us about your community group, upcoming event or local activity.', btn(mail(contacts.news, 'Event for the Meon Valley Times'), 'Submit an event')],
-    ['Run a local business?', 'Help more people discover your business by adding a free listing to our local business directory.', btn('#add-business', 'Add your business for free')],
+    ['Run a local business?', 'Help more people discover your business by adding a free listing to our local business directory.', btn(bizForm('about-us'), 'Add your business for free')],
     ['Stay connected', 'Sign up for our free weekly newsletter and keep up to date with what&rsquo;s happening across the Meon Valley.', `<a class="btn-line" href="#" data-jump="newsletter">Subscribe to our newsletter</a>`],
   ];
   const main = `
@@ -1221,7 +1248,7 @@ document.addEventListener('change', e => { if (e.target.id === 'mmVillage') mmFi
 
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['moments', 'Meon Moments'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => ['advertise', 'partnerships', 'community-projects'].includes(h) ? 'work-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
+const NAV_OF = h => ['advertise', 'partnerships', 'community-projects'].includes(h) ? 'work-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('community-groups') || h === 'find-your-people' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
@@ -1236,7 +1263,7 @@ $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
   ['Our villages', [...areas.map(x => [x.name, '#villages']), ['All 21 villages', '#villages']]],
   ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Meon Moments', '#moments'], ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
-  ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', '#add-business'], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
+  ['Discover local', [['Business directory', '#discover-local'], ['Community groups', '#community-groups'], ['Find your people', '#find-your-people'], ['Add your business free', bizForm('menu')], ['Add your community group', groupForm('menu')], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
   ['About', [['About us', '#about'], ['Editorial guidelines', contacts.guidelines], ['Support MVT', '#support'], ['Newsletter', '#newsletter'], ['Contact', '#contact']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
 
@@ -1256,6 +1283,8 @@ function render() {
   if (ANCHORS.includes(h)) { if (!main.innerHTML) main.innerHTML = home(); $('#newsletter').hidden = false; document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); return; }
   // A link to a section on the page being read scrolls to it rather than changing page.
   const onPage = h && main.innerHTML && document.getElementById(h); if (onPage && main.contains(onPage) && onPage.matches('section[id]')) { onPage.scrollIntoView({ behavior: 'smooth' }); return; }
+  // The old prototype form is retired: old links go straight to the live form.
+  if (h === 'add-business') { location.replace(bizForm('old-link')); return; }
   let html; usedAdv = new Set();
   if (h === 'home') html = home();
   else if (h === 'news') html = newsView();
@@ -1279,11 +1308,13 @@ function render() {
   else if (h === 'partnerships') html = partnershipsView();
   else if (h === 'community-projects') html = projectsView();
   else if (h === 'discover-local' || h === 'support-local') html = directoryView();
+  else if (h === 'community-groups') html = directoryView('', 'groups');
+  else if (h.startsWith('community-groups/')) { const c = h.slice(17); grpState = { q: '', cat: groupCats.some(x => x.id === c) ? c : '', vil: '', sort: 'az' }; html = directoryView('', 'groups'); }
+  else if (h === 'find-your-people') html = fypView();
   else if (h.startsWith('g-')) html = guideView(h.slice(2));
   else if (h === 'inventory') html = inventoryView();
   else if (h === 'briefing') html = briefingView();
   else if (h === 'about') html = aboutView();
-  else if (h === 'add-business') html = addBusinessView();
   else if (h === 'admin-listings') html = adminView();
   else if (h.startsWith('s-')) html = sectionView(h.slice(2));
   else if (h.startsWith('a-')) html = articleView(h.slice(2));
@@ -1292,7 +1323,7 @@ function render() {
   if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
   main.innerHTML = html;
   initMaps();
-  dirInit();
+  dirInit(); grpInit();
   $('#newsletter').hidden = !!main.querySelector('.nl-inline');
   $('#support-band').hidden = h === 'support' || h === 'about';
   const nk = NAV_OF(h); document.querySelectorAll('[data-nav],[data-tab]').forEach(el => { const k = el.dataset.nav || el.dataset.tab; el.toggleAttribute('aria-current', k === nk); if (k === nk) el.setAttribute('aria-current', 'page'); });
@@ -1304,7 +1335,8 @@ function render() {
   window.scrollTo(0, 0);
   if (h === 'share-moment') setTimeout(() => document.getElementById('mm-share')?.scrollIntoView(), 80);
   if ((h.startsWith('g-') || dirJump) && $('#dl-guides')) setTimeout(() => $('#dl-guides').scrollIntoView(), 80);
-  dirJump = false;
+  else if ((tabJump || h.startsWith('community-groups/')) && $('#dl-directory')) setTimeout(() => $('#dl-directory').scrollIntoView(), 80);
+  dirJump = false; tabJump = false;
   closeAll();
 }
 window.addEventListener('hashchange', render);
@@ -1353,41 +1385,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('#evCar'); if (c && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) c.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 260, behavior: 'smooth' }); });
 
-document.addEventListener('input', e => {
-  if (e.target.id !== 'ab-desc') return;
-  const n = e.target.value.trim().split(/\s+/).filter(Boolean).length, c = $('#ab-desc-count');
-  c.textContent = `${n} of 100 words`; c.classList.toggle('over', n > 100);
-});
-document.addEventListener('click', e => { const t = e.target.closest('[data-src]'); if (t) sessionStorage.setItem('mvtSrc', t.dataset.src); });
-document.addEventListener('submit', e => {
-  if (e.target.id !== 'bizForm') return;
-  e.preventDefault();
-  const f = e.target, err = $('#ab-err'), cerr = $('#ab-contact-err'), lerr = $('#ab-logo-err');
-  err.textContent = cerr.textContent = lerr.textContent = '';
-  const words = f.description.value.trim().split(/\s+/).filter(Boolean).length;
-  const contact = ['phone', 'business-email', 'website', 'facebook', 'instagram', 'linkedin'].some(n => f.elements[n].value.trim());
-  const file = f.logo.files[0];
-  const fileOk = !file || (['image/jpeg', 'image/png'].includes(file.type) && file.size <= 5 * 1024 * 1024);
-  if (!contact) cerr.textContent = 'Please add at least one public contact method.';
-  if (!fileOk) lerr.textContent = 'Please choose a JPG or PNG image of 5MB or less.';
-  const msgs = [];
-  if (!f.checkValidity()) msgs.push('Please complete the required fields and confirmations.');
-  if (words > 100) msgs.push('Please keep the business description to 100 words or fewer.');
-  if (!contact) msgs.push('Add at least one public contact method.');
-  if (msgs.length || !fileOk) {
-    err.textContent = msgs.join(' ');
-    (f.querySelector(':invalid') || (!contact && f.elements.phone) || (!fileOk && f.logo) || f.description).focus(); return;
-  }
-  const d = new Date(), ref = `MVT-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  f.reference.value = ref;
-  f.source.value = sessionStorage.getItem('mvtSrc') || 'direct';
-  f['consent-wording'].value = f['marketing-consent'].checked ? $('#ab-consent-text').textContent : '';
-  f['consent-date'].value = f['marketing-consent'].checked ? d.toISOString() : '';
-  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-  fetch('/', { method: 'POST', body: new FormData(f) })
-    .then(r => { if (!r.ok) throw 0; sessionStorage.removeItem('mvtSrc'); f.outerHTML = `<div class="biz-done" role="status" tabindex="-1" id="bizDone"><h2>Thank you, we&rsquo;ve received your listing</h2><p>Your reference is <b>${ref}</b>.</p><p>Our team reviews every listing before it is published. We may contact you if we need any further information.</p><p class="hint dev-only">Prototype note: the submission is stored in Netlify Forms. Confirmation and approval emails are not set up yet.</p><p><a class="btn-dark" href="#discover-local">Back to Discover local</a></p></div>`; $('#bizDone').focus(); })
-    .catch(() => { btn.disabled = false; err.textContent = 'Sorry, your listing could not be sent. Please try again, or email andrea.wilcox@meonvalleytimes.co.uk.'; });
-});
 /* Reader contribution form: open in place, switch type, send via Netlify Forms (same as the other prototype forms). */
 const cfSync = f => {
   const k = f.querySelector('input[name=kind]:checked')?.value || f.elements.kind.value, c = CT[k];
