@@ -170,7 +170,7 @@ function partnerBox(id, ctx = {}) {
   const n = esc(b.advertiser);
   return `<aside class="partner-box" data-placement="${id}" data-booking="${b.id}" aria-label="Section partner">
     <div class="pb-logo tone-${b.logo.tone}" role="img" aria-label="${n} logo"><b>${esc(b.logo.text)}</b><small>${esc(b.logo.sub)}</small></div>
-    <div class="pb-txt"><p class="pb-label">${esc(b.label)} <b>${n}</b></p>${b.desc ? `<p class="pb-desc">${esc(b.desc)}</p>` : ''}<p class="pb-note">Partners support this section. Our journalism is independent and partners have no say over it. <a href="#work-with-us">About partnerships</a></p></div>
+    <div class="pb-txt"><p class="pb-label">${esc(b.label)} <b>${n}</b></p>${b.desc ? `<p class="pb-desc">${esc(b.desc)}</p>` : ''}<p class="pb-note">Partners support this section. Our journalism is independent and partners have no say over it. <a href="#advertise-with-us">About partnerships</a></p></div>
     <a class="btn-line sm" href="${esc(b.url)}" rel="sponsored noopener">Visit ${n}</a>${b.sample ? '<span class="cr-sample">Illustrative sample</span>' : ''}${invTag(pl, 'booked: ' + n)}</aside>`;
 }
 const S = key => ({ partner: (c) => partnerBox(`${key}-PARTNER`, c), lb: (c) => slot(`${key}-LB`, c), mrec: (c) => slot(`${key}-MREC`, c), lb2: (c) => slot(`${key}-LB-2`, c) });
@@ -282,7 +282,7 @@ function home() {
       <div class="two-col local-cols"><div>
       <div class="guide-row">${guides.filter(guideLive).map(g => `<a class="guide-chip" href="#g-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>
       <div class="partners">${partners.slice(0, 6).map(p => `<a class="pcard" href="#discover-local"><span class="mono">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div><span class="cat">${esc(p.village)}</span></a>`).join('')}</div>
-      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#work-with-us">Explore more ways to grow your local presence</a></span></div>
+      <div class="list-biz"><span><b>Run a local business?</b> Make sure local people can find you. Adding your business to Discover local is free.</span><span class="list-biz-btns"><a class="btn-lime" href="#add-business" data-src="homepage">Add your business for free</a><a class="list-biz-more" href="#advertise-with-us">Explore more ways to grow your local presence</a></span></div>
       </div><div class="rail">${slot('HOME-RAIL-MREC-2')}</div></div>
     </section>
 
@@ -393,7 +393,7 @@ const vifState = e => e.status === 'proposed' ? propTag() : '';
 const vifInvite = (e, full = true) => `<div class="vif-card next"><p class="vif-when">Next month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
   <p>Live, work or volunteer in ${esc(e.village)}? Help shape the feature: tell us about the people, groups, places and stories we shouldn&rsquo;t miss.</p>
   <p class="pg-btns">${cfOpen('Contribute to the feature', 'news', { types: ['news', 'photo', 'tip', 'event'], topic: `Village in focus: ${e.village}, ${monthName(e.month)}` }, 'btn-dark sm')}</p>
-  ${full ? `<ul class="vif-more"><li><a href="#add-business" data-src="vif-${slug(e.village)}">Run a business in ${esc(e.village)}? List it free</a></li><li><a href="#work-with-us">Support the ${esc(e.village)} feature as a partner</a></li></ul>` : ''}</div>`;
+  ${full ? `<ul class="vif-more"><li><a href="#add-business" data-src="vif-${slug(e.village)}">Run a business in ${esc(e.village)}? List it free</a></li><li><a href="#advertise-with-us">Support the ${esc(e.village)} feature as a partner</a></li></ul>` : ''}</div>`;
 const vifCur = e => `<div class="vif-card"><p class="vif-when">This month &middot; ${monthName(e.month)} ${vifState(e)}</p><h3><a href="${vLink(e.village)}">${esc(e.village)} in focus</a></h3>
   <p>${e.articles.length ? `${e.articles.length} stories from ${esc(e.village)} this month.` : `Stories, people and places from ${esc(e.village)} will appear here and on the village page as the feature is published.`}</p><a class="btn-line sm" href="${vLink(e.village)}">Go to ${esc(e.village)}</a></div>`;
 const vifArchive = (list, v) => { const l = list.filter(e => e.articles.length && (!v || e.village === v)); return l.length ? `<ul class="vif-arch">${l.map(e => `<li><b>${esc(e.village)}, ${monthName(e.month)}</b>${e.articles.map(id => articles.find(a => a.id === id)).filter(Boolean).map(a => `<a href="${link(a)}">${esc(a.title)}</a>`).join('')}</li>`).join('')}</ul>` : `<p class="muted">Past features will be kept here and on each village&rsquo;s own page, so they stay part of the village archive.</p>`; };
@@ -506,9 +506,9 @@ function inventoryView(sec = 'home') {
     ["What's on", '#whats-on', 'live', ['Events calendar', 'Upcoming events', 'Seasonal events', 'Submit an event', 'Featured events']],
     ['Discover local', '#discover-local', 'live', ['Local business directory', ...guides.map(g => g.name + (guideLive(g) ? '' : ' (in development)')), 'Free business registration', 'Enhanced business profiles']],
   ];
-  return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#work-with-us">Work with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
-    <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; <a href="visualiser.html">See your business on our website</a> (the placement visualiser) shows each one on desktop and mobile side by side, and the <a href="assets/data/placements.csv" download="mvt-placements.csv">downloadable inventory (CSV)</a> and <a href="assets/data/placements.json"><code>placements.json</code></a> are written from the same file by <code>node tools/export-placements.js</code>.</p>
-    <p class="pg-btns"><button class="btn-dark sm" data-preview-toggle>${preview() ? 'Hide' : 'Show'} positions on the site</button><a class="btn-line sm" href="#work-with-us">Work with us</a></p></header>
+  return `<div class="wrap inv-page"><header class="page-head soft"><p class="crumb"><a href="#home">Home</a> &rsaquo; <a href="#advertise-with-us">Advertise with us</a> &rsaquo; Advertising inventory</p><h1>Advertising and partnership inventory</h1>
+    <p>Every commercial position on the website, with its unique reference. Prototype only: advertisers shown are fictional samples. Configure everything in <code>assets/js/ads.js</code>; the <a href="placements.html">placement visualiser</a> (internal) shows each one on desktop and mobile side by side, and <a href="visualiser.html">See your business on our website</a> is the simple version for prospective advertisers, and the <a href="assets/data/placements.csv" download="mvt-placements.csv">downloadable inventory (CSV)</a> and <a href="assets/data/placements.json"><code>placements.json</code></a> are written from the same file by <code>node tools/export-placements.js</code>.</p>
+    <p class="pg-btns"><button class="btn-dark sm" data-preview-toggle>${preview() ? 'Hide' : 'Show'} positions on the site</button><a class="btn-line sm" href="placements.html">Placement visualiser (internal)</a><a class="btn-line sm" href="#advertise-with-us">Advertise with us</a></p></header>
   <section class="w-sec">${wHead('Formats')}<div class="adm-table"><table><thead><tr><th>Format</th><th>Desktop</th><th>Mobile</th><th>Notes</th></tr></thead><tbody>${Object.entries(F).map(([k, f]) => `<tr><td><b>${esc(f.name)}</b><br><code>${k}</code></td><td>${f.desktop ? f.desktop.join(' × ') : '&ndash;'}</td><td>${f.mobile ? f.mobile.join(' × ') : '&ndash;'}</td><td>${f.note || (k === 'mrec' ? 'Same artwork on mobile.' : f.desktop ? 'Separate mobile artwork, not a shrunk desktop banner.' : 'Mobile only.')}</td></tr>`).join('')}</tbody></table></div>
     <p class="pg-note">No pop-ups, interstitials, autoplay video or adverts over text or navigation. Space is reserved at the right size so pages don&rsquo;t jump; unsold positions collapse or show a house promotion.</p></section>
   <section class="w-sec">${wHead('Placements')}<div class="ev-filters">${secs.map(([k, n]) => `<button class="chip" data-invsec="${k}" aria-pressed="${k === sec}">${n} <small>${ADS.placements.filter(p => p.section === k).length}</small></button>`).join('')}</div>
@@ -536,7 +536,7 @@ function supportView() {
     <div class="sup-card"><h2>Recommend us</h2><p>Tell a neighbour, share a story you enjoyed, or forward the newsletter to a friend.</p><button class="btn-line sm" data-share>Copy a link to share</button></div>
     <div class="sup-card"><h2>Volunteer</h2><p>Help with events, distribution, photography or community reporting. Tell us what you&rsquo;d like to do.</p>${cfOpen('Offer to help', 'news', { types: ['news'], topic: 'Volunteering' }, 'btn-line sm')}</div>
   </section>
-  <p class="pg-note">Businesses interested in advertising or partnerships: please see <a href="#work-with-us">Work with us</a>.</p></div>`;
+  <p class="pg-note">Businesses interested in advertising or partnerships: please see <a href="#advertise-with-us">Advertise with us</a>.</p></div>`;
 }
 
 function contactView() {
@@ -544,7 +544,7 @@ function contactView() {
   <section class="w-sec contact-grid">
     <div class="sup-card"><h2>News and stories</h2><p>Tips, community news, photographs and events.</p><a href="mailto:${contacts.news}">${contacts.news}</a></div>
     <div class="sup-card"><h2>The editor</h2><p>Letters, corrections and editorial matters.</p><a href="mailto:${contacts.editor}">${contacts.editor}</a></div>
-    <div class="sup-card"><h2>Advertising and partnerships</h2><p>Andrea Wilcox, commercial partnerships.</p><a href="mailto:${contacts.commercial}">${contacts.commercial}</a><a class="more" href="#work-with-us">Work with us &rsaquo;</a></div>
+    <div class="sup-card"><h2>Advertising and partnerships</h2><p>Andrea Wilcox, commercial partnerships.</p><a href="mailto:${contacts.commercial}">${contacts.commercial}</a><a class="more" href="#advertise-with-us">Advertise with us &rsaquo;</a></div>
     <div class="sup-card"><h2>Search the site</h2><p>Stories, villages and events.</p><button class="btn-line sm" data-open-search>Search</button></div>
   </section>
   <p class="pg-note"><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a> &middot; <a href="#about">About us</a></p></div>`;
@@ -611,7 +611,7 @@ const growCta = `<section class="w-sec dl-biz" aria-labelledby="dlBizH"><div cla
     <h2 id="dlBizH">Proud to be a local business?</h2>
     <p class="lede">Let us help more people discover what you do.</p>
     <p>Add your business to our directory for free or explore the many other ways you can grow your local presence and be part of something you can be proud of.</p>
-    <p class="pg-btns"><a class="btn-lime" href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Add your business for free</a><a class="btn-line" href="#work-with-us">Explore ways to work with us</a></p>
+    <p class="pg-btns"><a class="btn-lime" href="https://tally.so/r/xVdEeE?source=discover-local" rel="noopener">Add your business for free</a><a class="btn-line" href="#advertise-with-us">Explore ways to advertise with us</a></p>
   </div></section>`;
 function directoryView(gid = '') {
   const g = guides.find(x => x.id === gid), ads = S(g ? 'DL-' + g.id.toUpperCase() : 'DL-HUB'), ctx = g ? { guide: g.id } : {};
@@ -673,7 +673,7 @@ function eventsView(filter = 'all') {
     <div class="ev-days">${Object.entries(byDay).map(([d, es], i) => `<h3 class="ev-day">${dayHead(d)}</h3><div class="ev-list">${es.map(e => eventCard(e, true)).join('')}</div>${i === 1 ? ads.lb() : ''}`).join('') || '<div class="empty">Nothing matches that filter yet.</div>'}</div>
     ${l.length > 6 || VIZ ? ads.lb2() : ''}
   </div><aside class="rail">${ads.mrec()}</aside></section>
-  <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Tell us about your community event and we&rsquo;ll add it to the calendar. Businesses can also <a href="#work-with-us">pay for a featured listing</a>.</p><div class="cf-panel">${contribForm('event', { types: ['event'], topic: "What's on" })}</div></div></section></div>`;
+  <section class="w-sec" id="wo-submit"><div class="give wide"><h3>Submit an event</h3><p>Tell us about your community event and we&rsquo;ll add it to the calendar. Businesses can also <a href="#advertise-with-us">pay for a featured listing</a>.</p><div class="cf-panel">${contribForm('event', { types: ['event'], topic: "What's on" })}</div></div></section></div>`;
 }
 
 function articleView(id) {
@@ -686,7 +686,7 @@ function articleView(id) {
     <p class="crumb"><a href="#news">News</a> &rsaquo; <a href="#s-${s.id}">${esc(s.name)}</a> &rsaquo; ${a.villages.length ? a.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`).join(', ') : esc(a.village)}</p>
     ${a.live ? '<span class="pill">Live updates</span>' : ''}
     ${a.partner ? '' : ''}<h1>${esc(a.title)}</h1><p class="standfirst">${esc(a.excerpt)}</p>
-    ${a.partner ? `<div class="pc-banner"><span class="tag-pc">Advertisement feature</span><p><b>Paid for by ${esc(a.partner)}.</b> This is advertising. It was written with the business and produced separately from the Meon Valley Times newsroom. <a href="#work-with-us">How we label paid content</a></p></div>` : ''}
+    ${a.partner ? `<div class="pc-banner"><span class="tag-pc">Advertisement feature</span><p><b>Paid for by ${esc(a.partner)}.</b> This is advertising. It was written with the business and produced separately from the Meon Valley Times newsroom. <a href="#advertise-with-us">How we label paid content</a></p></div>` : ''}
     <div class="byline"><span class="av">${a.partner ? esc(a.partner.split(' ').map(w => w[0]).join('').slice(0, 2)) : 'MV'}</span><div><b>${a.partner ? 'Advertisement feature for ' + esc(a.partner) : 'Meon Valley Times reporter'}</b><br><span class="muted">${parseD(a.date).getDate()} ${MONTHS[parseD(a.date).getMonth()]} 2026, ${a.time} &middot; ${mins} min read</span></div>
       <div class="tools"><button data-share>Share</button><button data-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? 'Saved' : 'Save'}</button></div></div>
     ${a.photo ? `<figure>${pic(a)}<figcaption class="dev-only">Illustrative image, generated with AI for this prototype.</figcaption></figure>` : ''}
@@ -809,7 +809,7 @@ function addBusinessView() {
   </form></div>`;
 }
 
-/* ---------- About us and Work with us ----------
+/* ---------- About us and Advertise with us ----------
    Built from the site's own article and section patterns: page header, a 700px reading column,
    section rules like the homepage, and a slim sidebar. Copy from Guy's briefs (7 Dec).
    References: Manchester Mill (About, Partner with us), The Guardian and FT about/advertise pages. */
@@ -825,8 +825,10 @@ const pg = {
   page: (crumb, title, stand, main, side) => `<div class="wrap"><header class="pg-head"><p class="crumb"><a href="#home">Home</a> &rsaquo; ${crumb}</p><h1>${title}</h1><p class="standfirst">${stand}</p></header><div class="art pg">${'<div class="art-main prose pg-main">' + main + '</div>'}${side}</div></div>`,
 };
 
-/* Work with us, simplified (Guy, 10 Dec): four customer journeys on the main page, with detail on secondary pages.
-   #work-with-us   main page: hero, audience, four journeys, "See your business on our website", contact
+/* Advertise with us (named "Work with us" until 18 Dec; #work-with-us still opens it, and the source tags
+   "work-with-us" on Tally and form links are kept so existing reports and workflows carry on working).
+   Four customer journeys on the main page, with detail on secondary pages.
+   #advertise-with-us   main page: hero, audience, four journeys, "See your business on our website", contact
    #advertise      formats, prices and how to book an advert
    #partnerships   business partnership packages and section or feature partnerships
    #community-projects  community projects, including Meon Moments
@@ -834,28 +836,39 @@ const pg = {
    (tools.builder) is kept for internal planning and sales conversations, and is no longer linked from these pages. */
 const gbp = n => '£' + n.toLocaleString('en-GB');
 const VIZ_URL = 'visualiser.html';
-const wkCrumb = t => `<p class="crumb"><a href="#home">Home</a> &rsaquo; ${t ? `<a href="#work-with-us">Work with us</a> &rsaquo; ${t}` : 'Work with us'}</p>`;
+const wkCrumb = t => `<p class="crumb"><a href="#home">Home</a> &rsaquo; ${t ? `<a href="#advertise-with-us">Advertise with us</a> &rsaquo; ${t}` : 'Advertise with us'}</p>`;
 const wkVizBand = (compact = false) => `<section class="wk4-viz${compact ? ' compact' : ''}" aria-labelledby="wkVizH">
     <div class="wk4-viz-txt"><h2 id="wkVizH">See your business on our website</h2>
-    <p>Ever wondered how your business could look in the Meon Valley Times? Explore our advertising opportunities and preview your own branding on desktop and mobile.</p>
-    <p><a class="btn-lime" href="${VIZ_URL}" data-src="work-with-us">Try it with your business</a></p></div>
-    ${compact ? '' : `<div class="wk4-viz-shots" aria-hidden="true"><img class="d" src="assets/img/wk-preview-desktop.jpg" alt="" loading="lazy"><img class="m" src="assets/img/wk-preview-mobile.jpg" alt="" loading="lazy"></div>`}
+    <p>Ever wondered how your business could look in the Meon Valley Times? Choose an opportunity and see an example on a computer and on a phone, then try it with your own business.</p>
+    <p><a class="btn-lime" href="${VIZ_URL}" data-src="work-with-us">See how it could look</a></p></div>
+    ${compact ? '' : `<div class="wk4-viz-shots" aria-hidden="true"><img class="d" src="assets/img/wk-preview-desktop.jpg" alt="" loading="lazy"><img class="m" src="assets/img/wk-preview-mobile.png" alt="" loading="lazy"></div>`}
   </section>`;
-const wkContact = (title = 'Talk to Andrea', intro = 'Not sure where to start, or have something else in mind? Andrea will be happy to help.') => `<section class="wk2-sec wk2-split wk4-contact" id="wk-contact"><div><h2 class="pg-h">${title}</h2>
+const wkContact = (title = 'Talk to Andrea', intro = 'Not sure where to start, or have something else in mind? Andrea will be happy to help.', pre = {}) => `<section class="wk2-sec wk2-split wk4-contact" id="wk-contact"><div><h2 class="pg-h">${title}</h2>
     <p>${intro}</p>
     <div class="wk2-person"><b>Andrea Wilcox</b><span>Commercial partnerships, Meon Valley Times</span><a href="mailto:${contacts.commercial}">${contacts.commercial}</a></div>
     <p class="wk2-ind">Advertisers and partners never influence our journalism, and paid content is always clearly labelled. <a href="#about">Our independence</a></p></div>
     <form class="pg-form" id="wkForm" name="work-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="work-enquiry"><input type="hidden" name="topic" value="${title}"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+      <input type="hidden" name="form-name" value="work-enquiry"><input type="hidden" name="topic" value="${title}"><input type="hidden" name="interest" value="${esc(pre.interest || '')}"><input type="hidden" name="source" value="${esc(pre.source || 'advertise-with-us')}"><p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
       <label for="wkName">Name</label><input id="wkName" name="name" required autocomplete="name">
-      <label for="wkOrg">Business</label><input id="wkOrg" name="organisation" required autocomplete="organization">
+      <label for="wkOrg">Business</label><input id="wkOrg" name="organisation" required autocomplete="organization" value="${esc(pre.business || '')}">
       <label for="wkEmail">Email address</label><input id="wkEmail" name="email" type="email" required autocomplete="email">
       <label for="wkTel">Phone <span>(optional)</span></label><input id="wkTel" name="telephone" type="tel" autocomplete="tel">
-      <label for="wkAim">How can we help?</label><textarea id="wkAim" name="aims" rows="4" required></textarea>
+      <label for="wkAim">How can we help?</label>${pre.interest ? `<p class="wk-interest"><span>You&rsquo;re asking about</span> <b>${esc(pre.interest)}</b></p>` : ''}<textarea id="wkAim" name="aims" rows="4" required${pre.interest ? ' placeholder="Anything you&rsquo;d like us to know: your business, your plans and any timings"' : ''}></textarea>
       <p class="pg-btns"><button class="btn-dark" type="submit">Send</button></p><p class="form-msg" id="wkMsg" role="status"></p>
     </form>
   </section>`;
 const wkSub = (crumb, title, stand, body) => `<div class="wrap wk2 wk3 wk4"><header class="wk4-subhead">${wkCrumb(crumb)}<h1>${title}</h1><p class="standfirst">${stand}</p></header>${body}</div>`;
+
+/* #enquire: the enquiry form on its own, reached from "Enquire about this opportunity" in visualiser.html.
+   The opportunity the visitor was looking at arrives in the address (?interest=...&source=visualiser) and is sent
+   with the enquiry as the "interest" field, so the team knows what the business is interested in. */
+function enquireView() {
+  const q = new URLSearchParams(location.search), clip = (v, n) => (v || '').slice(0, n);
+  const pre = { interest: clip(q.get('interest'), 160), business: clip(q.get('business'), 60), source: clip(q.get('source'), 40) || 'enquire' };
+  return wkSub('Enquire', 'Enquire about advertising', 'Tell us a little about your business and what you&rsquo;re interested in. Andrea will get back to you with the options and prices. There&rsquo;s no obligation.', `
+  ${wkContact('Enquire about this opportunity', 'Andrea Wilcox looks after advertising and partnerships at the Meon Valley Times.', pre)}
+  <p class="pg-btns wk-enq-more"><a class="btn-line" href="${VIZ_URL}">Explore another opportunity</a><a class="btn-line" href="#advertise-with-us">More about advertising with us</a></p>`);
+}
 
 function workView() {
   const C = commercial, enh = C.packages.find(k => k.id === 'enhanced'), sup = C.packages.find(k => k.id === 'supporter');
@@ -880,7 +893,7 @@ function workView() {
   </header>
 
 
-  <section class="wk4-ways" aria-labelledby="wkWaysH"><h2 class="pg-h" id="wkWaysH">How would you like to work with us?</h2>
+  <section class="wk4-ways" aria-labelledby="wkWaysH"><h2 class="pg-h" id="wkWaysH">How would you like to get involved?</h2>
     <div class="wk4-grid">${J.map(([id, t, d, h, c, cls], i) => `<article class="wk4-way wk4-${id}"><span class="wk4-n">${i + 1}</span><h3><a href="${h}">${t}</a></h3><p>${d}</p><p class="wk4-cta"><a class="${cls}" href="${h}"${h === '#add-business' ? ' data-src="work-with-us"' : ''}>${c}</a></p></article>`).join('')}</div>
   </section>
 
@@ -1111,7 +1124,7 @@ function aboutView() {
   ${sec('ab-business', 'Good for local business. Good for our community.', `${P('Local businesses are an important part of community life. They provide jobs, bring people together, offer valuable services and contribute to the character of the places we live.')}
     ${P('We want to help more people discover and support them.')}
     ${P('Through advertising, partnerships and sponsorship, we offer businesses opportunities to connect with local people, build their presence and get involved in the communities they serve.')}
-    <p class="pg-btns">${btn('#work-with-us', 'Work with us', 'btn-dark')}</p>
+    <p class="pg-btns">${btn('#advertise-with-us', 'Advertise with us', 'btn-dark')}</p>
     ${P('Readers who value independent local journalism can also help support the Meon Valley Times through voluntary contributions.')}
     <p class="pg-btns">${btn('#support', 'Support MVT')}</p>`)}
 
@@ -1171,7 +1184,7 @@ function momentsPartner(compact = false) {
   return `<aside class="mm-partner" data-placement="MOMENTS-PARTNER" data-booking="${b.id}" aria-label="Founding supporter">
     <div class="pb-logo tone-${b.logo.tone}" role="img" aria-label="${n} logo"><b>${esc(b.logo.text)}</b><small>${esc(b.logo.sub)}</small></div>
     <div class="mm-p-txt"><p class="pb-label">Supported by <b>${n}</b></p><p>Meon Moments is proudly supported by ${n}, helping us celebrate the people and communities that make the Meon Valley special.</p>
-    <p class="pb-note">Our supporters have no say over which moments we publish. <a href="#work-with-us">About partnerships</a></p></div>
+    <p class="pb-note">Our supporters have no say over which moments we publish. <a href="#advertise-with-us">About partnerships</a></p></div>
     <a class="btn-line sm" href="${esc(b.url)}" rel="sponsored noopener">Visit ${n}</a>${b.sample ? '<span class="cr-sample">Illustrative sample</span>' : ''}${invTag(pl, 'booked: ' + n)}</aside>`;
 }
 function momentsView() {
@@ -1223,7 +1236,7 @@ document.addEventListener('change', e => { if (e.target.id === 'mmVillage') mmFi
 
 /* ---------- Chrome: nav, menu, footer ---------- */
 const NAV = [['home', 'Home'], ['news', 'News'], ['villages', 'Our villages'], ['local-life', 'Local life'], ['moments', 'Meon Moments'], ['whats-on', "What's on"], ['discover-local', 'Discover local']];
-const NAV_OF = h => ['advertise', 'partnerships', 'community-projects'].includes(h) ? 'work-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
+const NAV_OF = h => ['advertise', 'partnerships', 'community-projects', 'enquire', 'work-with-us'].includes(h) ? 'advertise-with-us' : h.startsWith('m-') || h === 'share-moment' ? 'moments' : h.startsWith('c-') ? NAV_OF(campaigns.find(c => c.id === h.slice(2))?.host || 'home') : h === 'photography' ? 'local-life' : h === 'village-in-focus' ? 'villages' : h.startsWith('s-') || h.startsWith('a-') ? 'news' : h.startsWith('v-') ? 'villages' : h.startsWith('t-') ? 'local-life' : h === 'add-business' || h.startsWith('g-') ? 'discover-local' : h;
 $('#secLinks').innerHTML = NAV.map(([h, n]) => `<a href="#${h}" data-nav="${h}">${n}</a>`).join('');
 
 $('#drawerBody').innerHTML = `
@@ -1232,13 +1245,13 @@ $('#drawerBody').innerHTML = `
   <h3>Our villages</h3><ul class="vgrid">${villages.map(v => `<li><a href="${vLink(v)}">${esc(v)}</a></li>`).join('')}</ul>
   <h3>Local life</h3><ul>${liveThemes().map(t => `<li><a href="#t-${t.id}">${esc(t.name)}</a></li>`).join('')}<li><a href="#photography">Photography</a></li><li><a href="#village-in-focus">Village in focus</a></li></ul>
   <h3>Meon Moments</h3><ul><li><a href="#moments">All moments</a></li><li><a href="#share-moment">Share your moment</a></li></ul>
-  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#app" data-install>Get the app</a></li></ul>`;
+  <h3>More</h3><ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About us</a></li><li><a href="#advertise-with-us">Advertise with us</a></li><li><a href="#support">Support MVT</a></li><li><a href="#contact">Contact</a></li><li><a href="${contacts.guidelines}" rel="noopener">Editorial guidelines</a></li><li><a href="#app" data-install>Get the app</a></li></ul>`;
 
 $('#footGrid').innerHTML = [
   ['News', [['All news', '#news'], ...sections.filter(s => !s.hidden && s.id !== 'news').slice(0, 7).map(s => [s.name, '#s-' + s.id])]],
   ['Our villages', [...areas.map(x => [x.name, '#villages']), ['All 21 villages', '#villages']]],
   ['Local life', [...liveThemes().map(t => [t.name, '#t-' + t.id]), ['Meon Moments', '#moments'], ['Photography', '#photography'], ['Village in focus', '#village-in-focus'], ["What's on", '#whats-on']]],
-  ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', '#add-business'], ['Work with us', '#work-with-us'], ['Advertising', '#work-with-us']]],
+  ['Discover local', [['Business directory', '#discover-local'], ['Add your business free', '#add-business'], ['Advertise with us', '#advertise-with-us'], ['See your business on our website', 'visualiser.html']]],
   ['About', [['About us', '#about'], ['Editorial guidelines', contacts.guidelines], ['Support MVT', '#support'], ['Newsletter', '#newsletter'], ['Contact', '#contact']]],
 ].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
 
@@ -1276,7 +1289,9 @@ function render() {
   else if (h === 'app') html = appView();
   else if (h === 'support') html = supportView();
   else if (h === 'contact') html = contactView();
-  else if (h === 'work-with-us') html = workView();
+  // "Work with us" was renamed "Advertise with us" (Dec 2026); the old address still opens the page.
+  else if (h === 'advertise-with-us' || h === 'work-with-us') html = workView();
+  else if (h === 'enquire') html = enquireView();
   else if (h === 'advertise') html = advertiseView();
   else if (h === 'partnerships') html = partnershipsView();
   else if (h === 'community-projects') html = projectsView();

@@ -2,7 +2,7 @@
 //   assets/data/placements.json  for the partnership visualiser and any other tool
 //   assets/data/placements.csv   the downloadable inventory (opens in Excel or Google Sheets)
 // Run after editing assets/js/ads.js or adding pages:  node tools/export-placements.js [site address]
-// The placement visualiser (visualiser.html) reads ads.js directly, so it never needs this step.
+// Both visualisers (visualiser.html and the internal placements.html) read ads.js directly, so it never needs this step.
 const path = require('path'), fs = require('fs');
 global.window = {};
 require(path.join(__dirname, '../assets/js/data.js'));

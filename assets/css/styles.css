@@ -1422,3 +1422,9 @@ html.viz .inv-tag,html.viz .slot-empty,html.viz .pb-empty,html.viz .slot-off,htm
   .mast-bar .village-pick{min-height:44px}
 }
 .top-ad:has(.viz-hit){padding-top:30px} /* room for the visualiser's "Your placement" tag */
+
+/* Enquiry from "See your business on our website": the chosen opportunity, carried into the form (18 Dec) */
+.wk-interest{margin:0 0 8px;padding:10px 14px;border-left:4px solid var(--lime, #b0d235);background:var(--tint, #f6f5f0);font-size:15px}
+.wk-interest span{display:block;font-size:13px;color:var(--muted, #6b6e70)}
+.wk-enq-more{margin-top:24px}
+.wk4-viz-shots .m{border:0;border-radius:0;box-shadow:none;background:none;width:27%;bottom:-24px}

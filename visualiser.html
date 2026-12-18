@@ -5,74 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>See your business on our website | Meon Valley Times</title>
+<script>
+  // The detailed placement view used to live at this address with ?embed; send those links to it.
+  if (/[?&]embed\b/.test(location.search)) location.replace('placements.html' + location.search + location.hash);
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/visualiser.css?v=2">
+<link rel="stylesheet" href="assets/css/showcase.css?v=1">
 </head>
 <body>
-<header class="vz-top">
-  <a class="vz-logo" href="index.html"><img src="assets/img/logo.png" alt="Meon Valley Times" height="34"></a>
-  <div class="vz-title"><b>See your business on our website</b><span>Explore our advertising opportunities and preview your own branding on desktop and mobile.</span></div>
-  <span class="vz-illus">Illustrative preview</span>
-  <a class="vz-btn" id="dlCsv" href="assets/data/placements.csv" download="mvt-placements.csv">Download inventory (CSV)</a>
+<header class="sv-top">
+  <div class="sv-wrap sv-top-in">
+    <a class="sv-logo" href="index.html"><img src="assets/img/logo.png" alt="Meon Valley Times" width="1475" height="200"></a>
+    <a class="sv-back" href="index.html#advertise-with-us">Advertise with us</a>
+  </div>
 </header>
 
-<div class="vz">
-  <aside class="vz-side" aria-label="Choose a placement">
-    <div class="vz-filters">
-      <div class="vz-opps" id="opps" role="tablist" aria-label="Type of opportunity"></div>
-      <label class="vz-lbl" for="page">Page or section</label>
-      <select id="page"></select>
-      <label class="vz-lbl" for="q">Search placements</label>
-      <input id="q" type="search" placeholder="Name, reference or village" autocomplete="off">
+<main id="main">
+  <section class="sv-wrap sv-hero">
+    <h1>See your business on our website</h1>
+    <p>Choose an opportunity to see where your business could appear and how it could look, on a computer and on a phone. We&rsquo;ve started you off with an example.</p>
+  </section>
+
+  <section class="sv-wrap sv-opps" id="opps" aria-labelledby="oppsH">
+    <h2 class="sv-h" id="oppsH">Choose an opportunity</h2>
+    <ul class="sv-cards" id="cards"></ul>
+  </section>
+
+  <section class="sv-wrap sv-detail" id="detail" aria-live="polite">
+    <div class="sv-about">
+      <div class="sv-about-txt">
+        <h2 id="oppName"></h2>
+        <p id="oppDesc"></p>
+        <ul class="sv-facts" id="facts"></ul>
+      </div>
+      <div class="sv-about-ctl">
+        <div id="pickBox"></div>
+        <fieldset class="sv-ex" id="exBox"><legend>Example position</legend><div id="exList"></div></fieldset>
+        <div class="sv-ctas">
+          <button type="button" class="sv-btn lime" id="tryBtn" aria-expanded="false" aria-controls="brand">Try it with your business</button>
+          <a class="sv-btn dark" id="enqBtn" href="index.html#enquire">Enquire about this opportunity</a>
+          <button type="button" class="sv-btn line" id="anotherBtn">Explore another opportunity</button>
+        </div>
+      </div>
     </div>
-    <p class="vz-count" id="count" aria-live="polite"></p>
-    <ul class="vz-list" id="list"></ul>
 
-    <details class="vz-brand" id="brandBox">
-      <summary>Try it with your business</summary>
-      <p class="vz-note">Your details and images stay in this browser. Nothing is uploaded or published.</p>
-      <label class="vz-lbl" for="b-name">Business name</label><input id="b-name" maxlength="40" placeholder="Your business">
-      <label class="vz-lbl" for="b-village">Village</label><select id="b-village"></select>
-      <div class="vz-two">
-        <div><label class="vz-lbl" for="b-logo">Logo</label><input id="b-logo" type="file" accept="image/*"></div>
-        <div><label class="vz-lbl" for="b-image">Photo</label><input id="b-image" type="file" accept="image/*"></div>
-      </div>
-      <div class="vz-two">
-        <div><label class="vz-lbl" for="b-c1">Main colour</label><input id="b-c1" type="color" value="#24401b"></div>
-        <div><label class="vz-lbl" for="b-c2">Button colour</label><input id="b-c2" type="color" value="#b0d236"></div>
-      </div>
-      <label class="vz-lbl" for="b-head">Headline</label><input id="b-head" maxlength="60" placeholder="Your message to the valley">
-      <label class="vz-lbl" for="b-sub">Short line</label><input id="b-sub" maxlength="90" placeholder="A short line about your offer">
-      <label class="vz-lbl" for="b-cta">Button text</label><input id="b-cta" maxlength="24" placeholder="Find out more">
-      <label class="vz-lbl" for="b-desc">Partner description</label><textarea id="b-desc" maxlength="120" rows="2" placeholder="A short description of your business, up to 120 characters"></textarea>
-      <button type="button" class="vz-link" id="b-reset">Clear my branding</button>
-    </details>
-  </aside>
+    <div class="sv-stage" id="stage">
+      <aside class="sv-brand" id="brand" hidden aria-labelledby="brandH">
+        <div class="sv-brand-head"><h3 id="brandH">Try it with your business</h3><button type="button" class="sv-x" id="brandClose" aria-label="Close">&times;</button></div>
+        <p class="sv-note">Everything stays in this browser. Nothing is uploaded, saved by us or published.</p>
+        <label for="b-name">Business name</label><input id="b-name" maxlength="40" autocomplete="organization">
+        <label for="b-logo">Logo <span>(optional)</span></label><input id="b-logo" type="file" accept="image/*">
+        <label for="b-image">Photograph <span>(optional)</span></label><input id="b-image" type="file" accept="image/*">
+        <label for="b-head">Headline or message</label><input id="b-head" maxlength="60">
+        <label for="b-c1">Brand colour <span>(optional)</span></label><input id="b-c1" type="color" value="#35401a">
+        <details class="sv-more"><summary>More options</summary>
+          <label for="b-sub">Short line</label><input id="b-sub" maxlength="90">
+          <label for="b-cta">Button text</label><input id="b-cta" maxlength="24">
+          <label for="b-c2">Button colour</label><input id="b-c2" type="color" value="#b0d236">
+          <label for="b-village">Village</label><select id="b-village"></select>
+          <label for="b-desc">Short description, for partner recognition</label><textarea id="b-desc" maxlength="120" rows="2"></textarea>
+        </details>
+        <p class="sv-brand-foot"><button type="button" class="sv-link" id="b-reset">Go back to the example</button></p>
+      </aside>
 
-  <main class="vz-main" id="main">
-    <section class="vz-info" id="info" aria-live="polite"></section>
-    <section class="vz-stage" id="stage">
-      <div class="vz-pane" id="pane-desktop" data-dev="desktop">
-        <div class="vz-pane-head"><b>Desktop</b><span class="vz-meas" id="meas-desktop"></span><span class="vz-flag" id="flag-desktop"></span>
-          <a class="vz-open" id="open-desktop" target="_blank" rel="noopener">Open page in new tab</a><button type="button" class="vz-exp" data-exp="desktop" aria-pressed="false">Expand</button></div>
-        <div class="vz-screen vz-desk" id="box-desktop"><div class="vz-chrome"><i></i><i></i><i></i><span>meonvalleytimes.co.uk</span></div><div class="vz-fwrap"><iframe id="fr-desktop" title="Desktop preview" tabindex="0"></iframe></div><div class="vz-miss" id="miss-desktop" hidden></div></div>
+      <div class="sv-devs" id="devs" role="group" aria-label="Preview on">
+        <button type="button" data-dev="desktop" aria-pressed="true">Desktop</button><button type="button" data-dev="mobile" aria-pressed="false">Mobile</button>
       </div>
-      <div class="vz-pane" id="pane-mobile" data-dev="mobile">
-        <div class="vz-pane-head"><b>Mobile</b><span class="vz-meas" id="meas-mobile"></span><span class="vz-flag" id="flag-mobile"></span>
-          <a class="vz-open" id="open-mobile" target="_blank" rel="noopener">Open</a><button type="button" class="vz-exp" data-exp="mobile" aria-pressed="false">Expand</button></div>
-        <div class="vz-screen vz-mob" id="box-mobile"><div class="vz-chrome"><span>meonvalleytimes.co.uk</span></div><div class="vz-fwrap"><iframe id="fr-mobile" title="Mobile preview" tabindex="0"></iframe></div><div class="vz-miss" id="miss-mobile" hidden></div></div>
-      </div>
-    </section>
-    <p class="vz-foot">Illustrative previews of the website prototype. Positions, sizes and labels are taken from the live page layout; your branding is shown only to you. Prices are agreed separately.</p>
-  </main>
-</div>
 
-<script src="assets/js/data.js?v=27"></script>
-<script src="assets/js/ads.js?v=27"></script>
-<script src="assets/js/inventory.js?v=1"></script>
-<script src="assets/js/visualiser.js?v=4"></script>
+      <figure class="sv-desk" id="pv-desktop">
+        <div class="sv-browser">
+          <div class="sv-chrome"><i></i><i></i><i></i><span>meonvalleytimes.co.uk</span></div>
+          <div class="sv-fwrap"><iframe id="fr-desktop" title="Desktop preview"></iframe><p class="sv-miss" id="miss-desktop" hidden></p></div>
+        </div>
+        <figcaption>Desktop</figcaption>
+      </figure>
+
+      <figure class="sv-mob" id="pv-mobile">
+        <div class="sv-phone">
+          <div class="sv-frame">
+            <i class="pb pb-act"></i><i class="pb pb-vu"></i><i class="pb pb-vd"></i><i class="pb pb-pwr"></i>
+            <div class="sv-screen">
+              <div class="sv-status"><span class="clock">9:41</span><i class="island"></i>
+                <svg viewBox="0 0 68 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6.5" width="3" height="7.5" rx="1"/><rect x="10" y="4" width="3" height="10" rx="1"/><rect x="15" y="1.5" width="3" height="12.5" rx="1"/><path d="M28 4.6a9 9 0 0 1 12 0l-1.5 1.6a7 7 0 0 0-9 0zM30.6 7.4a5.2 5.2 0 0 1 6.8 0L34 11z"/><rect x="44.5" y="1.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="46.5" y="3.5" width="14" height="7" rx="1.5"/><rect x="65.8" y="5" width="1.6" height="4" rx=".8"/></svg>
+              </div>
+              <div class="sv-url">meonvalleytimes.co.uk</div>
+              <div class="sv-fwrap"><iframe id="fr-mobile" title="Mobile preview"></iframe><p class="sv-miss" id="miss-mobile" hidden></p></div>
+              <i class="home-ind"></i>
+            </div>
+          </div>
+        </div>
+        <figcaption>Mobile</figcaption>
+      </figure>
+    </div>
+
+    <p class="sv-showing" id="showing"></p>
+  </section>
+
+  <section class="sv-wrap sv-next" aria-labelledby="nextH">
+    <h2 class="sv-h" id="nextH">Like what you see?</h2>
+    <p>Tell us what you&rsquo;re interested in and Andrea, who looks after advertising and partnerships, will get back to you with the options and prices. There&rsquo;s no obligation.</p>
+    <p class="sv-ctas"><a class="sv-btn dark" id="enqBtn2" href="index.html#enquire">Enquire about this opportunity</a><a class="sv-btn line" href="index.html#advertise-with-us">More about advertising with us</a></p>
+    <p class="sv-small">Previews are illustrations of how your business could appear on our website. Advertising is always clearly labelled, and advertisers and partners never influence our journalism.</p>
+  </section>
+</main>
+
+<script src="assets/js/data.js?v=28"></script>
+<script src="assets/js/ads.js?v=28"></script>
+<script src="assets/js/viz-core.js?v=1"></script>
+<script src="assets/js/showcase.js?v=1"></script>
 </body>
 </html>

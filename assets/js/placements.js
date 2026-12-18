@@ -1,4 +1,5 @@
-/* Placement visualiser.
+/* Detailed placement visualiser (internal: placements.html), for the commercial team.
+   The simple customer-facing page is visualiser.html (assets/js/showcase.js); both share assets/js/viz-core.js.
    Reads every placement from the central configuration (assets/js/ads.js), opens the real website pages
    side by side at desktop (1280px) and mobile (390px) width, adds a preview booking for the chosen
    placement and highlights it. Sizes and visibility are measured from the rendered pages, so the
@@ -10,7 +11,6 @@
   const W = { desktop: 1280, mobile: 390 }, H = { desktop: 900, mobile: 844 };
   const SECTION = { home: 'Home', article: 'Articles', news: 'News', 'local-life': 'Local life', 'discover-local': 'Discover local', 'whats-on': "What's on", villages: 'Our villages', moments: 'Meon Moments', campaigns: 'Seasonal campaigns' };
   const DEVICES = { both: 'Desktop and mobile', desktop: 'Desktop only', mobile: 'Mobile only' };
-  const DISPLAY = ['super-leaderboard', 'leaderboard', 'mrec', 'mobile-banner'];
   const DEF = { name: 'Your business', village: "Bishop's Waltham", head: 'Your message to the valley', sub: 'A short line about your offer for local readers.', cta: 'Find out more', desc: 'A short description of your business, up to 120 characters.', c1: '#24401b', c2: '#b0d236', logo: '', image: '' };
 
   const load = (k, d) => { try { return JSON.parse(sessionStorage.getItem('mvtViz:' + k)) ?? d; } catch { return d; } };
@@ -82,50 +82,15 @@
     }
   }
 
+  const C = window.MVT_VIZCORE, reveal = C.reveal, ink = C.ink;
   function prepare(dev, p, g) {
-    const fr = frames[dev], w = fr.contentWindow, d = fr.contentDocument;
-    if (!w || !w.MVT_ADS || !w.MVT_RENDER) { if (g === gen) setTimeout(() => prepare(dev, p, g), 120); return; }
-    const b = B(), AA = w.MVT_ADS, MM = w.MVT;
-    const booking = { id: 'VIZ-PREVIEW', advertiser: b.name, active: true, priority: 99, start: '2000-01-01', end: '2099-12-31', sample: false, url: '#', desktopArt: null, mobileArt: null };
-    for (const x of AA.bookings) x.placements = x.placements.filter(i => i !== p.id); // only the preview fills this placement
-    if (DISPLAY.includes(p.format)) AA.bookings.unshift({ ...booking, kind: 'display', label: 'Advertisement', placements: [p.id], creative: { img: b.image || 'assets/img/photos/village.jpg', head: b.head, sub: b.sub, cta: b.cta, tone: 'green' } });
-    else if (p.format === 'partner') AA.bookings.unshift({ ...booking, kind: 'partner', label: 'Supported by', placements: [p.id], logo: { text: b.name, sub: b.village, tone: 'green' }, desc: b.desc });
-    else if (p.format === 'profile') MM.partners.unshift({ name: b.name, line: b.head, cat: MM.partners[0]?.cat || '', type: MM.partners[0]?.type || '', tags: '', village: b.village, hours: 'Mon to Sat, 9am to 5pm', offer: b.sub, featured: true });
-    else if (p.format === 'featured-listing') { for (const e of MM.events) delete e.featured; MM.events.unshift({ title: b.head, when: '2026-12-19', time: '10am', where: b.village, cat: 'Community', free: false, featured: b.name }); }
-    else if (p.format === 'ad-feature') { const a = MM.articles.find(x => p.route === 'a-' + x.id); if (a) { a.partner = b.name; a.title = b.head; a.excerpt = b.sub; if (b.image) a.photo = b.image; } }
-    try { w.MVT_RENDER(); } catch (e) { console.warn(e); }
-    const css = d.createElement('style');
-    css.textContent = `.viz-hit{outline:3px solid #e8590c!important;outline-offset:5px;border-radius:6px;position:relative;scroll-margin:90px}
-      .viz-tag{position:absolute;z-index:20;top:-27px;left:-3px;background:#e8590c;color:#fff;font:700 12px/1 'Open Sans',sans-serif;padding:6px 9px;border-radius:4px 4px 0 0;white-space:nowrap;pointer-events:none}
-      .viz-logo{background:#fff!important;padding:6px!important}.viz-logo img{display:block;max-width:150px;max-height:64px;object-fit:contain}`;
-    d.head.append(css);
-    const el = p.format === 'profile' ? [...d.querySelectorAll('[data-placement="DL-LISTING-ENHANCED"]')].find(x => x.dataset.name === b.name)
-      : d.querySelector(`[data-placement="${p.id}"]`);
-    if (el) brandIt(el, b, d);
+    const fr = frames[dev];
+    if (!C.ready(fr)) { if (g === gen) setTimeout(() => prepare(dev, p, g), 120); return; }
+    const el = C.inject(fr, p, B(), { tag: 'Your placement' });
     finish(dev, p, g, el);
     // Photos and fonts load after the first paint; re-centre once the layout settles.
     setTimeout(() => { if (g === gen && el) { reveal(el); measure(dev, el); } }, 700);
   }
-
-  // Scroll only the preview's own page (scrollIntoView would also scroll this page).
-  function reveal(el) {
-    const w = el.ownerDocument.defaultView, r = el.getBoundingClientRect(), vh = w.innerHeight;
-    const y = r.height > vh * 0.6 ? r.top + w.scrollY - 90 : r.top + w.scrollY - (vh - r.height) / 2;
-    w.scrollTo(0, Math.max(0, y));
-  }
-  function brandIt(el, b, d) {
-    el.classList.add('viz-hit');
-    const cr = el.querySelector('.cr');
-    if (cr) { cr.style.setProperty('--ad', b.c1); const c = cr.querySelector('.cr-cta'); if (c) { c.style.background = b.c2; c.style.color = ink(b.c2); } }
-    const lg = el.querySelector('.pb-logo');
-    if (lg && b.logo) { lg.classList.add('viz-logo'); lg.innerHTML = `<img src="${b.logo}" alt="${esc(b.name)} logo">`; }
-    else if (lg) lg.style.background = b.c1, lg.style.color = ink(b.c1);
-    if (el.matches('.partner-box')) el.style.borderLeftColor = b.c1;
-    const tag = d.createElement('span'); tag.className = 'viz-tag'; tag.textContent = 'Your placement';
-    el.append(tag);
-  }
-  // Dark or light text, whichever reads better on the colour.
-  const ink = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, bl = n & 255; return (r * 299 + g * 587 + bl * 114) / 1000 > 150 ? '#141827' : '#fff'; };
 
   function measure(dev, el) {
     const box = el.querySelector('.slot-box') || el, r = box.getBoundingClientRect(), cs = getComputedStyle(el, null);
@@ -206,12 +171,7 @@
   let t;
   const changed = () => { save('brand', brand); clearTimeout(t); t = setTimeout(loadFrames, 450); };
   for (const k of fields) $('#b-' + k).addEventListener('input', e => { brand[k] = e.target.value; changed(); });
-  // Images are scaled down in the browser and kept only for this session.
-  const readImg = (file, max, type) => new Promise((res, rej) => {
-    const r = new FileReader(); r.onerror = rej;
-    r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL(type, 0.85)); }; im.src = r.result; };
-    r.readAsDataURL(file);
-  });
+  const readImg = window.MVT_VIZCORE.readImg;
   $('#b-logo').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { brand.logo = await readImg(f, 500, 'image/png'); changed(); } catch { toast('That file could not be read as an image.'); } });
   $('#b-image').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { brand.image = await readImg(f, 1400, 'image/jpeg'); changed(); } catch { toast('That file could not be read as an image.'); } });
   $('#b-reset').addEventListener('click', () => { brand = { ...DEF }; try { sessionStorage.removeItem('mvtViz:brand'); } catch {} fillForm(); $('#b-logo').value = ''; $('#b-image').value = ''; loadFrames(); });

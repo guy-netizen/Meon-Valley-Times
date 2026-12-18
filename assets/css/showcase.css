@@ -1,0 +1,146 @@
+/* "See your business on our website": simple customer-facing visualiser. Follows the MVT brand guide:
+   Oswald headings in sentence case, Open Sans body, dark olive, lime as an accent, white backgrounds. */
+:root{--olive:#35401a;--lime:#b0d235;--char:#58595b;--ink:#2b2c2e;--muted:#6b6e70;--rule:#e2e0d8;--soft:#f6f5f0;
+  --sans:'Open Sans',system-ui,sans-serif;--head:'Oswald','Roboto Condensed',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 var(--sans);color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit}
+img{max-width:100%}
+.sv-wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+/* Header */
+.sv-top{border-bottom:1px solid var(--rule)}
+.sv-top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.sv-logo img{display:block;height:44px;width:auto}
+.sv-back{color:var(--olive);font-weight:600;text-decoration:none;white-space:nowrap}
+.sv-back::before{content:"\2039";margin-right:6px}
+.sv-back:hover{text-decoration:underline}
+
+/* Intro */
+.sv-hero{padding-top:34px;padding-bottom:10px}
+.sv-hero h1{font:700 40px/1.12 var(--head);color:var(--olive);margin:0 0 10px}
+.sv-hero p{margin:0;max-width:760px;font-size:18px;color:var(--char)}
+.sv-h{font:700 22px/1.2 var(--head);color:var(--olive);margin:0 0 14px}
+
+/* Opportunity cards */
+.sv-opps{padding-top:26px;padding-bottom:8px}
+.sv-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.sv-card{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;color:inherit;transition:border-color .15s}
+.sv-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.sv-card-txt{display:flex;flex-direction:column;gap:4px;padding:11px 12px 14px}
+.sv-card b{font:600 16px/1.2 var(--head);color:var(--olive)}
+.sv-card-txt span{font-size:13px;line-height:1.4;color:var(--muted)}
+.sv-card:hover{border-color:#b9b6aa}
+.sv-card[aria-pressed=true]{border:2px solid var(--olive);box-shadow:inset 0 -4px 0 var(--lime)}
+.sv-card[aria-pressed=true] .sv-card-txt{padding:10px 11px 13px}
+.sv-card:focus-visible,.sv-btn:focus-visible,.sv-devs button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* Chosen opportunity */
+.sv-detail{padding-top:26px;padding-bottom:10px;scroll-margin-top:10px}
+.sv-about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;padding:24px 26px;background:var(--soft);border-radius:12px}
+.sv-about h2{font:700 28px/1.15 var(--head);color:var(--olive);margin:0 0 8px}
+.sv-about p{margin:0}
+.sv-facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sv-facts li{font-size:13.5px;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.sv-lbl{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+.sv-about select{width:100%;max-width:420px;padding:10px 12px;border:1px solid #c9c6bb;border-radius:8px;background:#fff;margin-bottom:14px}
+.sv-ex{border:0;margin:0 0 6px;padding:0}.sv-ex[hidden]{display:none}
+.sv-ex legend{font-weight:600;font-size:14px;padding:0;margin:0 0 6px}
+#exList{display:flex;flex-wrap:wrap;gap:8px}
+.sv-chip{position:relative;cursor:pointer}
+.sv-chip input{position:absolute;opacity:0;pointer-events:none}
+.sv-chip span{display:inline-block;border:1px solid #c9c6bb;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+.sv-chip input:checked+span{background:var(--olive);border-color:var(--olive);color:#fff}
+.sv-chip input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+.sv-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.sv-btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid transparent;line-height:1.2}
+.sv-btn.lime{background:var(--lime);color:#1f2410}.sv-btn.lime:hover{background:#c2df55}
+.sv-btn.dark{background:var(--olive);color:#fff}.sv-btn.dark:hover{background:#262f12}
+.sv-btn.line{background:#fff;border-color:var(--olive);color:var(--olive)}.sv-btn.line:hover{background:var(--soft)}
+.sv-link{background:none;border:0;padding:0;color:var(--olive);text-decoration:underline;cursor:pointer;font-weight:600}
+
+/* Previews: desktop in a browser window, mobile in a phone */
+.sv-stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"devs devs" "desk mob";gap:14px 34px;align-items:start;margin-top:22px}
+.sv-stage.branding{grid-template-columns:300px minmax(0,1fr) 300px;grid-template-areas:"devs devs devs" "brand desk mob"}
+.sv-devs{grid-area:devs;display:none;justify-self:center;background:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:4px}
+.sv-devs button{border:0;background:none;border-radius:999px;padding:8px 22px;font-weight:600;cursor:pointer;color:var(--char)}
+.sv-devs button[aria-pressed=true]{background:var(--olive);color:#fff}
+.sv-stage figure{margin:0;min-width:0}
+.sv-stage figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+.sv-desk{grid-area:desk}.sv-mob{grid-area:mob}
+.sv-browser{border:1px solid #cfccc2;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -24px rgba(20,24,39,.35)}
+.sv-chrome{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#ecebe6;border-bottom:1px solid #d9d6cd}
+.sv-chrome i{width:10px;height:10px;border-radius:50%;background:#cfcbc0}
+.sv-chrome span{margin:0 auto;font-size:12px;color:var(--muted);background:#fff;border-radius:6px;padding:2px 40px}
+.sv-desk .sv-fwrap{height:620px}
+.sv-fwrap{position:relative;overflow:hidden;background:#fff}
+.sv-fwrap iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff;transition:opacity .2s}
+.sv-fwrap.loading iframe{opacity:.35}
+.sv-miss{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;margin:0;background:rgba(43,44,46,.92);color:#fff;border-radius:10px;padding:12px 14px;font-size:14px}
+.sv-miss[hidden]{display:none}
+
+/* Phone: a modern handset, screen 402 x 874 points */
+.sv-phone{container-type:inline-size;width:300px;margin:0 auto}
+.sv-frame{position:relative;padding:3.3cqw;border-radius:15cqw;background:#1a1c20;box-shadow:inset 0 0 0 1.5px #5b5f66,inset 0 0 0 3px #2a2d33,0 24px 50px -22px rgba(20,24,39,.5)}
+.sv-screen{position:relative;border-radius:12cqw;overflow:hidden;background:#fff;aspect-ratio:402/874;display:flex;flex-direction:column}
+.sv-status{flex:none;height:12.5cqw;display:flex;align-items:center;justify-content:space-between;padding:1cqw 7cqw 0 10cqw;color:#111;position:relative}
+.sv-status .clock{font:600 4.3cqw/1 var(--sans)}
+.sv-status svg{width:19cqw;height:auto;fill:currentColor}
+.sv-status .island{position:absolute;left:50%;top:3cqw;transform:translateX(-50%);width:30cqw;height:9cqw;border-radius:5cqw;background:#000}
+.sv-url{flex:none;margin:0 4cqw 2cqw;background:#eff0ec;border-radius:3cqw;font-size:3.6cqw;text-align:center;padding:1.6cqw;color:#333}
+.sv-screen .sv-fwrap{flex:1}
+.sv-screen .home-ind{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);width:34cqw;height:1.3cqw;border-radius:1cqw;background:rgba(0,0,0,.75);z-index:4}
+.sv-phone .pb{position:absolute;width:1.6cqw;background:#3a3d43;border-radius:1cqw}
+.pb-act{left:-1.1cqw;top:19%;height:6%}.pb-vu{left:-1.1cqw;top:28%;height:10%}.pb-vd{left:-1.1cqw;top:40%;height:10%}.pb-pwr{right:-1.1cqw;top:30%;height:15%}
+
+/* Try it with your business */
+.sv-brand{grid-area:brand;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 18px 18px;box-shadow:0 12px 30px -24px rgba(20,24,39,.4)}
+.sv-brand[hidden]{display:none}
+.sv-brand-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sv-brand h3{font:700 19px/1.2 var(--head);color:var(--olive);margin:0}
+.sv-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--char);padding:0 4px}
+.sv-note{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.sv-brand label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.sv-brand label span{font-weight:400;color:var(--muted)}
+.sv-brand input:not([type=file]):not([type=color]),.sv-brand select,.sv-brand textarea{width:100%;padding:9px 11px;border:1px solid #c9c6bb;border-radius:8px;background:#fff}
+.sv-brand input[type=file]{width:100%;font-size:13px}
+.sv-brand input[type=color]{width:64px;height:38px;padding:2px;border:1px solid #c9c6bb;border-radius:8px;background:#fff}
+.sv-more{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+.sv-more summary{cursor:pointer;font-weight:600;color:var(--olive);font-size:14px}
+.sv-brand-foot{margin:14px 0 0;font-size:14px}
+.sv-showing{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+
+/* Next steps */
+.sv-next{padding-top:34px;padding-bottom:50px;margin-top:20px}
+.sv-next>p{max-width:760px;margin:0}
+.sv-small{font-size:13px;color:var(--muted);margin-top:18px!important}
+.sv-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;margin:0;z-index:50}
+.sv-toast[hidden]{display:none}
+
+/* Smaller screens: one preview at a time, with a Desktop / Mobile switch */
+@media (max-width:1240px){
+  .sv-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sv-stage,.sv-stage.branding{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "devs" "view"}
+  .sv-devs{display:flex}
+  .sv-desk,.sv-mob{grid-area:view}
+  .sv-stage[data-dev=desktop] .sv-mob,.sv-stage[data-dev=mobile] .sv-desk{display:none}
+  .sv-brand{max-width:560px;width:100%;justify-self:center}
+}
+@media (max-width:900px){
+  .sv-about{grid-template-columns:1fr;padding:20px}
+  .sv-desk .sv-fwrap{height:min(520px,62vh)}
+}
+@media (max-width:640px){
+  .sv-wrap{padding:0 16px}
+  .sv-logo img{height:30px}
+  .sv-hero{padding-top:22px}.sv-hero h1{font-size:30px}.sv-hero p{font-size:16px}
+  .sv-cards{grid-template-columns:1fr;gap:8px}
+  .sv-card{flex-direction:row;align-items:stretch}
+  .sv-card img{width:96px;aspect-ratio:auto;height:auto;min-height:84px;flex:none}
+  .sv-card-txt{padding:10px 12px}
+  .sv-about h2{font-size:24px}
+  .sv-ctas .sv-btn{width:100%;text-align:center}
+  .sv-phone{width:min(290px,78vw)}
+  .sv-desk .sv-fwrap{height:300px}
+}
