@@ -53,3 +53,29 @@
   from = "/see-your-business"
   to = "/visualiser.html"
   status = 301
+
+# Advertise with us (renamed from "Work with us", 18 Dec). Old links keep working.
+[[redirects]]
+  from = "/advertise"
+  to = "/advertise-with-us.html"
+  status = 301
+[[redirects]]
+  from = "/advertise-with-us"
+  to = "/advertise-with-us.html"
+  status = 301
+[[redirects]]
+  from = "/work-with-us"
+  to = "/advertise-with-us.html"
+  status = 301
+
+# Detailed placement visualiser and inventory, for the commercial team only. Not linked from public pages.
+# On the production site this needs real access control (for example Netlify password or team login on
+# /placements*, or a logged-in area of the CMS). The prototype site as a whole is already password protected.
+[[redirects]]
+  from = "/internal/placements"
+  to = "/placements.html"
+  status = 301
+[[headers]]
+  for = "/placements.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -47,7 +47,7 @@ window.MVT_INVENTORY = (() => {
     ['Position on page', p => p.position],
     ['Creative requirements', p => formats[p.format].creative],
     ['Preview page URL', p => `${BASE}?preview=ads#${p.route}`],
-    ['Visualiser URL', p => `${BASE}visualiser.html#${p.id}`],
+    ['Visualiser URL', p => `${BASE}placements.html#${p.id}`],
   ];
   const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const csv = base => '\ufeff' + [cols(base).map(c => q(c[0])).join(','), ...placements.map(p => cols(base).map(c => q(c[1](p) ?? '')).join(','))].join('\r\n') + '\r\n';

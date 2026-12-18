@@ -16,10 +16,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=26">
+<link rel="stylesheet" href="assets/css/styles.css?v=29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Header advertising banner (HOME-TOP-SLB): drawn here by app.js on the homepage, above the masthead -->
+<div class="top-ad" id="topAd"></div>
 
 <div class="util">
   <div class="wrap util-in">
@@ -28,7 +31,7 @@
     <nav class="util-links" aria-label="Secondary">
       <a href="#newsletter">Newsletter</a>
       <a href="#about">About us</a>
-      <a href="#work-with-us">Work with us</a>
+      <a href="#advertise-with-us">Advertise with us</a>
       <a href="#contact">Contact</a>
       <button class="util-search" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></button>
       <a href="#support" class="btn-lime sm">Support MVT</a>
@@ -37,17 +40,19 @@
 </div>
 
 <header class="mast" id="top">
-  <div class="wrap mast-in">
-    <div class="mast-l">
-      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
-      <button class="icon-btn mob-only" id="searchBtn2" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-    </div>
+  <div class="wrap">
     <a href="#home" class="logo" aria-label="Meon Valley Times home"><img src="assets/img/logo.png" alt="Meon Valley Times" width="1475" height="200"></a>
-    <div class="mast-r">
-      <button class="village-pick" id="villageBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="villageLabel">Choose your village</span></button>
+    <div class="mast-bar">
+      <div class="mast-l">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+        <button class="icon-btn mob-only" id="searchBtn2" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      </div>
+      <p class="tagline">In the heart of your community</p>
+      <div class="mast-r">
+        <button class="village-pick" id="villageBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="villageLabel">Choose your village</span></button>
+      </div>
     </div>
   </div>
-  <p class="tagline">In the heart of your community</p>
 </header>
 
 <nav class="secnav" id="secnav" aria-label="Main">
@@ -143,13 +148,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Lets Netlify Forms detect the Work with us enquiry form, which the app draws on the page -->
+<!-- Lets Netlify Forms detect the Advertise with us enquiry form (still named work-enquiry, so existing set-ups keep working), which the app draws on the page -->
 <form name="newsletter-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="email"><input name="lists"><input name="source"></form>
-<form name="work-enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="topic"><input name="name"><input name="organisation"><input name="email"><input name="telephone"><textarea name="aims"></textarea><input name="heard"></form>
+<form name="work-enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="topic"><input name="interest"><input name="source"><input name="name"><input name="organisation"><input name="email"><input name="telephone"><textarea name="aims"></textarea><input name="heard"></form>
 <form name="reader-contribution" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden><input name="bot-field"><input name="kind"><input name="topic"><input name="name"><input name="email"><input name="village"><input name="event-name"><input name="event-date"><input name="event-time"><input name="venue"><input name="moment-type"><input name="signed"><input name="headline"><textarea name="message"></textarea><input type="file" name="photo"><input name="permission"></form>
 <form name="business-listing" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden><input name="bot-field"><input name="business-name"><input name="category"><input name="category-secondary"><input name="village"><textarea name="description"></textarea><input name="address"><input name="hide-address"><input name="areas-served"><input name="opening-hours"><input name="phone"><input name="business-email"><input name="website"><input name="facebook"><input name="instagram"><input name="linkedin"><input type="file" name="logo"><input name="submitter-name"><input name="submitter-role"><input name="submitter-email"><input name="submitter-phone"><input name="interest"><input name="marketing-consent"><input name="consent-wording"><input name="consent-date"><input name="confirm-authorised"><input name="confirm-accurate"><input name="confirm-terms"><input name="confirm-images"><input name="reference"><input name="source"><input name="status"></form>
-<script src="assets/js/data.js?v=26"></script>
-<script src="assets/js/ads.js?v=26"></script>
-<script src="assets/js/app.js?v=26"></script>
+<script src="assets/js/data.js?v=29"></script>
+<script src="assets/js/ads.js?v=29"></script>
+<script src="assets/js/app.js?v=29"></script>
 </body>
 </html>

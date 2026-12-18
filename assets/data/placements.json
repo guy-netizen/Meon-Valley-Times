@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-18",
   "note": "Prototype inventory. All bookings are fictional samples.",
   "formats": {
     "super-leaderboard": {
@@ -102,7 +102,7 @@
       "name": "Homepage premium leaderboard",
       "page": "Home",
       "section": "home",
-      "position": "Below the main navigation, above the lead story",
+      "position": "Top of the homepage, above the Meon Valley Times masthead",
       "format": "super-leaderboard",
       "opportunity": "advertising",
       "route": "home",

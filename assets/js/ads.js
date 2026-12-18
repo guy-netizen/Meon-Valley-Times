@@ -66,7 +66,7 @@ window.MVT_ADS = (() => {
   const add = (id, o) => placements.push({ id, type: 'rotating', house: null, ...o });
 
   // Homepage
-  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Below the main navigation, above the lead story', format: 'super-leaderboard', type: 'exclusive' });
+  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Top of the homepage, above the Meon Valley Times masthead', format: 'super-leaderboard', type: 'exclusive' });
   add('HOME-RAIL-MREC-1', { name: 'Homepage sidebar rectangle', page: 'Home', section: 'home', position: 'Right-hand column, between News in brief and Most read', format: 'mrec' });
   add('HOME-MID-LB', { name: 'Homepage mid-page banner', page: 'Home', section: 'home', position: 'Between the news and the Local life and community sections', format: 'leaderboard' });
   add('HOME-RAIL-MREC-2', { name: 'Homepage lower sidebar rectangle', page: 'Home', section: 'home', position: 'Beside Discover local businesses, lower down the page', format: 'mrec', house: 'newsletter' });
@@ -153,6 +153,52 @@ window.MVT_ADS = (() => {
     p.conditions = c;
   }
 
+  /* ---------- Customer-facing showcase ----------
+     The simple "See your business on our website" page (visualiser.html) presents the inventory above as a
+     few understandable opportunities. Each example points at an existing placement id, so the simple page and
+     the detailed internal view (placements.html) always use the same configuration. Nothing here adds,
+     renames or changes a placement; examples whose placement does not exist are left out.
+     pick      optional second choice (village, section, guide or campaign): [key, label, group?]
+     examples  (key) => [[placement id, plain-English name], ...] */
+  const VKEY = v => slug(v).toUpperCase();
+  const showcase = [
+    { id: 'front-page', name: 'Front page advertising', img: 'assets/img/photos/street.jpg',
+      short: 'Be seen on our homepage, where most readers start.',
+      desc: 'Your advert on the Meon Valley Times homepage, alongside the latest local news. Choose the banner at the very top, above our masthead, or a position further down the page.',
+      examples: () => [['HOME-TOP-SLB', 'Banner at the top of the homepage'], ['HOME-MID-LB', 'Banner between the news'], ['HOME-RAIL-MREC-1', 'Advert beside the news']] },
+    { id: 'village', name: 'Village page advertising', img: 'assets/img/photos/village.jpg',
+      short: 'Reach people following news from your own village.',
+      desc: 'Each of our 21 villages has its own page of local news, events and businesses. Advertise on the page for your village, or the villages you serve.',
+      pick: { label: 'Choose a village', def: 'BISHOPS-WALTHAM', options: SITE.villages.map(v => [VKEY(v), v]) },
+      examples: k => [[`VIL-${k}-LB`, 'Banner on the village page'], [`VIL-${k}-MREC`, 'Advert beside the village news']] },
+    { id: 'news', name: 'News and section advertising', img: 'assets/img/photos/council.jpg',
+      short: 'Appear alongside the news and sections readers follow.',
+      desc: 'Advertise on a news section or on What&rsquo;s on, or within our news stories. Adverts never appear on sensitive stories.',
+      pick: { label: 'Choose a section', def: 'NEWS-NEWS', options: [...SITE.sections.filter(s => !s.hidden && s.id !== 'crime').map(s => ['NEWS-' + s.id.toUpperCase(), s.name]), ['WO-HUB', "What's on"]] },
+      examples: k => [[`${k}-LB`, 'Banner on the section page'], [`${k}-MREC`, 'Advert beside the stories'], ['ART-INLINE-MREC', 'Advert within a news story']] },
+    { id: 'guide', name: 'Guide sponsorship', img: 'assets/img/photos/chalk-stream.jpg',
+      short: 'Support a Discover local guide that readers use to find local businesses.',
+      desc: 'Become the named supporter of one of our Discover local guides. Your business is recognised under the guide introduction as &ldquo;Supported by&rdquo;. One supporter per guide.',
+      pick: { label: 'Choose a guide', def: 'FOOD', options: [...SITE.guides.map(g => [g.id.toUpperCase(), g.name]), ['HUB', 'Discover local (all guides)']] },
+      examples: k => [[`DL-${k}-PARTNER`, 'Guide supporter'], [`DL-${k}-LB`, 'Banner in the guide']] },
+    { id: 'moments', name: 'Meon Moments sponsorship', img: 'assets/img/photos/moment-volunteer.jpg',
+      short: 'Help celebrate the thank-yous and milestones of valley life.',
+      desc: 'Meon Moments shares readers&rsquo; thank-yous, milestones and little moments of valley life. One founding supporter is recognised under the introduction and credited in the homepage feature. There is no display advertising on Meon Moments.',
+      examples: () => [['MOMENTS-PARTNER', 'Founding supporter']] },
+    { id: 'campaigns', name: 'Seasonal campaigns and community initiatives', img: 'assets/img/photos/carols.jpg',
+      short: 'Get behind a seasonal campaign or a community initiative.',
+      desc: 'Support one of our seasonal campaigns, such as Christmas dining, or a community initiative such as A greener Meon Valley. Partners are recognised as &ldquo;Supported by&rdquo; and have no say over our journalism.',
+      pick: { label: 'Choose a campaign or initiative', def: 'CAMP-CHRISTMAS-DINING', options: [
+        ...SITE.campaigns.filter(c => c.ads).map(c => ['CAMP-' + c.id.toUpperCase(), c.name, 'Seasonal campaigns']),
+        ...initiativeThemes.map(t => SITE.themes.find(x => x.id === t)).filter(Boolean).map(t => ['LL-' + t.id.toUpperCase(), t.name, 'Community initiatives']),
+        ['VIF', 'Village in focus', 'Community initiatives']] },
+      examples: k => [[`${k}-PARTNER`, 'Campaign or initiative partner'], [`${k}-LB`, 'Banner on the page']] },
+    { id: 'profile', name: 'Enhanced business profiles', img: 'assets/img/ads/bakery.jpg',
+      short: 'Stand out in Discover local, our business directory.',
+      desc: 'A fuller listing in Discover local, with your opening hours, village and an offer for readers. Every business can list for free; an enhanced profile helps you stand out.',
+      examples: () => [['DL-LISTING-ENHANCED', 'Enhanced profile in the directory']] },
+  ].map(o => ({ ...o, examplesFor(k) { return o.examples(k).filter(([id]) => placements.some(p => p.id === id)); } }));
+
   /* ---------- Bookings (fictional samples) ----------
      kind        display (labelled Advertisement) or partner (labelled Supported by)
      placements  placement ids this booking can fill
@@ -195,5 +241,5 @@ window.MVT_ADS = (() => {
 
   const reporting = { impressions: false, clicks: false, note: 'Not built. Placement and booking ids are written onto each slot (data-placement, data-booking) so an analytics or ad server can count them later.' };
 
-  return { formats, opportunities, placements, bookings, house, reporting };
+  return { formats, opportunities, placements, bookings, house, reporting, showcase };
 })();
