@@ -149,6 +149,40 @@ window.MVT = (() => {
     { id: 'GRP-0012', name: 'Botley Players', cat: 'music', village: 'Botley', desc: 'Amateur dramatics group staging a spring play and a family pantomime each year.', who: 'Actors, backstage crew and helpers aged 14 and over', meets: 'Rehearsals on Monday and Thursday evenings', cost: 'Annual membership', tags: 'drama theatre panto pantomime acting', welcome: 'contact', sample: true },
   ];
 
+  /* ---------- Discover local: "Find your people" guide (Guy, 18 Dec) ----------
+     An editorial page, separate from the community groups directory, that Marie develops over time.
+     Content lives here as plain entries so it can be updated without changing the page code:
+     - sections: the six themes, each with an introduction and calls to action. A link can open the
+       directory already filtered, e.g. '#community-groups/charity' (any groupCats id).
+     - stories: ids of published articles to feature in that section.
+     - items: extra entries Marie adds (opportunities, profiles, projects). Each needs a title, a summary
+       and a link. Anything marked sample: true is prototype content, shown in development view only.
+     On the rebuilt site the same fields become a page and a content collection in the CMS. */
+  const findPeople = {
+    name: 'Find your people',
+    desc: 'Discover new interests, meet local people, volunteer and get more involved in life across the Meon Valley.',
+    intro: 'Clubs, volunteers, neighbours and newcomers all help make the Meon Valley a good place to live. Whether you have an hour a month or want to try something completely new, here are some ways to get involved.',
+    img: 'village', alt: 'Neighbours chatting over a garden gate in a flint-cottage village lane',
+    sections: [
+      { id: 'give-time', title: 'Give a little time', intro: 'Local charities, environmental groups and community organisations rely on volunteers. Even a couple of hours can make a real difference.',
+        links: [['Find a volunteering opportunity', '#community-groups/charity'], ['Environment and nature groups', '#community-groups/nature']], stories: ['droxford-wildlife'] },
+      { id: 'try-new', title: 'Try something new', intro: 'From choirs and drama groups to walking, crafts and sport, there are clubs across the valley for every age and ability.',
+        links: [['Hobbies and special interests', '#community-groups/hobbies'], ['Music and performing arts', '#community-groups/music'], ['Sports and fitness', '#community-groups/sport']], stories: ['bw-clubhouse'] },
+      { id: 'connections', title: 'Make new connections', intro: 'New to the area, or simply want to meet more people? Social clubs, lunch clubs and local events are a friendly place to start.',
+        links: [['Social and friendship groups', '#community-groups/social'], ["See what's on", '#whats-on']] },
+      { id: 'difference', title: 'Make a difference', intro: 'Fundraising, community projects and local causes all need people to give their time, ideas or support.',
+        links: [['Charities and volunteering', '#community-groups/charity'], ['Community and residents\u2019 groups', '#community-groups/residents']], stories: ['drone-calendar'] },
+      { id: 'people', title: 'Meet the people behind our community', intro: 'Stories about the volunteers, organisers and groups who make things happen in our villages.',
+        links: [['Read more good news', '#t-good-news']] },
+      { id: 'village-life', title: 'Get involved in village life', intro: 'Share your news, tell us about your group or help us shape our monthly Village in focus feature.',
+        links: [['Village in focus', '#village-in-focus'], ['Our villages', '#villages']], share: true },
+    ],
+    items: [
+      { section: 'people', title: 'Example: a profile of a local volunteer', summary: 'How a profile would appear here once Marie has written and published it.', href: '#t-good-news', sample: true },
+      { section: 'give-time', title: 'Example: a volunteering opportunity', summary: 'Opportunities are added only once the organisation has confirmed the details.', href: '#community-groups/charity', sample: true },
+    ],
+  };
+
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
   const photos = {
     police: ['bw-robbery-charge', 'bw-knife-arrest', 'bw-arrest-video', 'mobile-police', 'wickham-burglary'],
@@ -420,5 +454,5 @@ window.MVT = (() => {
         title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
     ],
   };
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes, groupCats, groups };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes, groupCats, groups, findPeople };
 })();
