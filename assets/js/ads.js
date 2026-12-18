@@ -66,7 +66,7 @@ window.MVT_ADS = (() => {
   const add = (id, o) => placements.push({ id, type: 'rotating', house: null, ...o });
 
   // Homepage
-  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Below the main navigation, above the lead story', format: 'super-leaderboard', type: 'exclusive' });
+  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Top of the homepage, above the Meon Valley Times masthead', format: 'super-leaderboard', type: 'exclusive' });
   add('HOME-RAIL-MREC-1', { name: 'Homepage sidebar rectangle', page: 'Home', section: 'home', position: 'Right-hand column, between News in brief and Most read', format: 'mrec' });
   add('HOME-MID-LB', { name: 'Homepage mid-page banner', page: 'Home', section: 'home', position: 'Between the news and the Local life and community sections', format: 'leaderboard' });
   add('HOME-RAIL-MREC-2', { name: 'Homepage lower sidebar rectangle', page: 'Home', section: 'home', position: 'Beside Discover local businesses, lower down the page', format: 'mrec', house: 'newsletter' });
