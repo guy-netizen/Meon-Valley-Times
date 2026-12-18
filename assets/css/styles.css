@@ -1428,3 +1428,15 @@ html.viz .inv-tag,html.viz .slot-empty,html.viz .pb-empty,html.viz .slot-off,htm
 .wk-interest span{display:block;font-size:13px;color:var(--muted, #6b6e70)}
 .wk-enq-more{margin-top:24px}
 .wk4-viz-shots .m{border:0;border-radius:0;box-shadow:none;background:none;width:27%;bottom:-24px}
+
+/* Advertiser logo in the advert template (optional creative.logo): a white tile, logo kept in proportion */
+.cr>.cr-logo{position:relative;z-index:2;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;padding:5px 8px;height:62px;max-width:150px}
+.cr-logo img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.cr-mrec>.cr-logo{position:absolute;top:12px;left:12px;height:52px;max-width:130px}
+.dir-card .mono.has-logo{border-radius:10px;background:#fff;border:1px solid var(--rule);padding:6px;overflow:hidden}
+.dir-card .mono.has-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+@media (max-width:640px){
+  .cr-super-leaderboard>.cr-logo,.cr-leaderboard>.cr-logo{height:44px;max-width:80px;padding:3px 5px}
+}
+.dir-card .mono.has-logo{width:96px;height:60px;padding:5px}
+@media (max-width:640px){.cr-super-leaderboard>.cr-logo,.cr-leaderboard>.cr-logo{max-width:100px}}

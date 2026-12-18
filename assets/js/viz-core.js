@@ -24,9 +24,9 @@ window.MVT_VIZCORE = (() => {
     drop(AA.bookings, x => x.advertiser === b.name);
     for (const x of AA.bookings) x.placements = x.placements.filter(i => i !== p.id);
     drop(MM.partners, x => x.name === b.name);
-    if (DISPLAY.includes(p.format)) AA.bookings.unshift({ ...booking, kind: 'display', label: 'Advertisement', placements: [p.id], creative: { img: b.image || 'assets/img/photos/village.jpg', head: b.head, sub: b.sub, cta: b.cta, tone: 'green' } });
+    if (DISPLAY.includes(p.format)) AA.bookings.unshift({ ...booking, kind: 'display', label: 'Advertisement', placements: [p.id], creative: { img: b.image || 'assets/img/photos/village.jpg', logo: b.logo || '', head: b.head, sub: b.sub, cta: b.cta, tone: 'green' } });
     else if (p.format === 'partner') AA.bookings.unshift({ ...booking, kind: 'partner', label: 'Supported by', placements: [p.id], logo: { text: b.name, sub: b.village, tone: 'green' }, desc: b.desc });
-    else if (p.format === 'profile') MM.partners.unshift({ name: b.name, line: b.head, cat: b.cat || MM.partners[0]?.cat || '', type: b.type || MM.partners[0]?.type || '', tags: '', village: b.village, hours: 'Mon to Sat, 9am to 5pm', offer: b.sub, featured: true });
+    else if (p.format === 'profile') MM.partners.unshift({ name: b.name, logo: b.logo || '', line: b.head, cat: b.cat || MM.partners[0]?.cat || '', type: b.type || MM.partners[0]?.type || '', tags: '', village: b.village, hours: 'Mon to Sat, 9am to 5pm', offer: b.sub, featured: true });
     else if (p.format === 'featured-listing') { for (const e of MM.events) delete e.featured; MM.events.unshift({ title: b.head, when: '2026-12-19', time: '10am', where: b.village, cat: 'Community', free: false, featured: b.name }); }
     else if (p.format === 'ad-feature') { const a = MM.articles.find(x => p.route === 'a-' + x.id); if (a) { a.partner = b.name; a.title = b.head; a.excerpt = b.sub; if (b.image) a.photo = b.image; } }
     try { w.MVT_RENDER(); } catch (e) { console.warn(e); }

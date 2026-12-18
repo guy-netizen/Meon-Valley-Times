@@ -144,3 +144,5 @@ img{max-width:100%}
   .sv-phone{width:min(290px,78vw)}
   .sv-desk .sv-fwrap{height:300px}
 }
+.sv-hint{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.sv-file{margin:6px 0 0;font-size:13px}.sv-file span{color:var(--olive);font-weight:600}.sv-file[hidden]{display:none}

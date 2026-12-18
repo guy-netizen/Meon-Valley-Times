@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/showcase.css?v=1">
+<link rel="stylesheet" href="assets/css/showcase.css?v=2">
 </head>
 <body>
 <header class="sv-top">
@@ -57,8 +57,12 @@
         <div class="sv-brand-head"><h3 id="brandH">Try it with your business</h3><button type="button" class="sv-x" id="brandClose" aria-label="Close">&times;</button></div>
         <p class="sv-note">Everything stays in this browser. Nothing is uploaded, saved by us or published.</p>
         <label for="b-name">Business name</label><input id="b-name" maxlength="40" autocomplete="organization">
-        <label for="b-logo">Logo <span>(optional)</span></label><input id="b-logo" type="file" accept="image/*">
-        <label for="b-image">Photograph <span>(optional)</span></label><input id="b-image" type="file" accept="image/*">
+        <label for="b-logo">Logo <span>(optional)</span></label><input id="b-logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+        <p class="sv-file" id="logoState" hidden><span>Logo added</span> <button type="button" class="sv-link" data-clear="logo">Remove</button></p>
+        <p class="sv-hint" id="logoHint"></p>
+        <label for="b-image">Photograph <span>(optional)</span></label><input id="b-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <p class="sv-file" id="imageState" hidden><span>Photograph added</span> <button type="button" class="sv-link" data-clear="image">Remove</button></p>
+        <p class="sv-hint" id="imageHint"></p>
         <label for="b-head">Headline or message</label><input id="b-head" maxlength="60">
         <label for="b-c1">Brand colour <span>(optional)</span></label><input id="b-c1" type="color" value="#35401a">
         <details class="sv-more"><summary>More options</summary>
@@ -112,9 +116,9 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=28"></script>
-<script src="assets/js/ads.js?v=28"></script>
-<script src="assets/js/viz-core.js?v=1"></script>
-<script src="assets/js/showcase.js?v=1"></script>
+<script src="assets/js/data.js?v=29"></script>
+<script src="assets/js/ads.js?v=29"></script>
+<script src="assets/js/viz-core.js?v=2"></script>
+<script src="assets/js/showcase.js?v=2"></script>
 </body>
 </html>

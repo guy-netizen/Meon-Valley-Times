@@ -74,7 +74,7 @@
     if (o.pick) $('#pick').value = pickKey(o);
     $('#exBox').hidden = l.length < 2;
     $('#exList').innerHTML = l.map(([, name], i) => `<label class="sv-chip"><input type="radio" name="ex" value="${i}"${i === st.ex ? ' checked' : ''}><span>${esc(name)}</span></label>`).join('');
-    enquiryLinks();
+    enquiryLinks(); hints();
     writeHash();
     stale.desktop = stale.mobile = true;
     loadVisible();
@@ -157,7 +157,21 @@
     $('#b-name').placeholder = 'Your business name'; $('#b-head').placeholder = 'For example, Fresh bread every morning';
     $('#b-sub').placeholder = BLANK.sub; $('#b-cta').placeholder = BLANK.cta; $('#b-desc').placeholder = 'Up to 120 characters';
   }
+  /* Where the logo and photograph appear in the chosen position, so an upload never seems to do nothing. */
+  const WHERE = {
+    logo: { display: 'Shown beside your headline in this advert.', partner: 'Shown in the supporter box.', profile: 'Shown on your directory listing.' },
+    image: { display: 'Used as the background of this advert.', partner: 'Supporter recognition shows your logo, name and description, not a photograph.', profile: 'Directory listings show your logo, not a photograph.' },
+  };
+  function hints() {
+    const f = placement().format, kind = C.DISPLAY.includes(f) ? 'display' : f;
+    for (const k of ['logo', 'image']) {
+      $(`#${k}Hint`).textContent = WHERE[k][kind] || (k === 'logo' ? 'This position does not show a logo.' : 'This position does not show a photograph.');
+      $(`#${k}State`).hidden = !mine[k];
+    }
+  }
+  document.addEventListener('click', e => { const k = e.target.closest('[data-clear]')?.dataset.clear; if (!k) return; delete mine[k]; $('#b-' + k).value = ''; changed(); });
   function status() {
+    hints();
     $('#showing').innerHTML = own() ? 'Showing your business. Only you can see this preview: nothing has been uploaded or published.'
       : `Showing an example business, ${esc(EXAMPLE.name)}. <button type="button" class="sv-link" data-try>Try it with your business</button>`;
   }
