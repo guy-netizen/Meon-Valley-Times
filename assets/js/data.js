@@ -102,7 +102,6 @@ window.MVT = (() => {
     { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', type: 'bakery', tags: 'bread sourdough cakes pastries', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
     { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', type: 'pub', tags: 'pub food rooms accommodation quiz', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
     { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', type: 'garden-centre', tags: 'plants gardening logs firewood christmas trees', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
-    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', type: 'charity', tags: 'food parcels donations volunteering support', village: "Bishop's Waltham", area: 'valley', hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
     { name: 'Kingfisher Plumbing and Heating', line: 'Boilers, bathrooms and emergency call-outs', cat: 'Home', type: 'plumber', tags: 'plumbing heating boiler servicing bathrooms leaks', village: 'Soberton', area: 'valley', hours: 'Mon to Sat, 8am to 6pm', offer: '' },
     { name: 'Brightwire Electrical', line: 'Rewiring, EV chargers and safety checks', cat: 'Home', type: 'electrician', tags: 'electrics rewiring ev charger lighting fuse board', village: 'Denmead', area: 'valley', hours: 'Mon to Fri, 8am to 5pm', offer: '' },
     { name: 'The Old Forge Café', line: 'Breakfasts, light lunches and homemade cakes', cat: 'Food & drink', type: 'cafe', tags: 'coffee tea breakfast lunch cakes', village: 'Hambledon', hours: 'Tue to Sun, 8.30am to 4pm', offer: '' },
@@ -118,7 +117,7 @@ window.MVT = (() => {
     { id: 'florist', name: 'Florists', one: 'florist', guide: 'shopping' }, { id: 'accountant', name: 'Accountants', one: 'accountant', guide: 'shopping' }, { id: 'garage', name: 'Garages', one: 'garage', guide: 'shopping' },
     { id: 'hairdresser', name: 'Hairdressers', one: 'hairdresser', guide: 'shopping' }, { id: 'shop', name: 'Shops', one: 'shop', guide: 'shopping' },
     { id: 'vet', name: 'Veterinary practices', one: 'vet', guide: 'health' }, { id: 'fitness', name: 'Fitness', one: 'gym', guide: 'health' },
-    { id: 'charity', name: 'Charities and community groups', one: 'charity', guide: '' },
+    { id: 'charity', name: 'Charity shops', one: 'charity shop', guide: 'shopping' },
   ];
 
   /* ---------- Discover local: community groups (Guy, 18 Dec) ----------
@@ -147,6 +146,7 @@ window.MVT = (() => {
     { id: 'GRP-0010', name: 'Waltham Chase Residents Association', cat: 'residents', village: 'Waltham Chase', desc: 'Representing residents on local issues and organising community events through the year.', who: 'Residents of Waltham Chase', meets: 'Open meetings every quarter', cost: 'Free', tags: 'residents association neighbourhood planning', welcome: 'yes', sample: true },
     { id: 'GRP-0011', name: 'Meon Valley Carers Café', cat: 'health', village: 'Wickham', area: 'valley', desc: 'An informal drop-in where unpaid carers can relax, share experiences and find support.', who: 'Unpaid carers and the people they care for', meets: 'First Monday of the month, 10am to 12pm', cost: 'Free', tags: 'carers support wellbeing dementia', cat2: 'social', welcome: 'yes', sample: true },
     { id: 'GRP-0012', name: 'Botley Players', cat: 'music', village: 'Botley', desc: 'Amateur dramatics group staging a spring play and a family pantomime each year.', who: 'Actors, backstage crew and helpers aged 14 and over', meets: 'Rehearsals on Monday and Thursday evenings', cost: 'Annual membership', tags: 'drama theatre panto pantomime acting', welcome: 'contact', sample: true },
+    { id: 'GRP-0013', name: 'Meon Valley Foodbank', cat: 'charity', village: "Bishop's Waltham", area: 'valley', desc: 'Food parcels and support for local families, with donation points in six villages.', meets: 'Tuesdays and Fridays, 10am to 12pm', cost: 'Free', tags: 'food parcels donations volunteering support', welcome: 'contact', sample: true },
   ];
 
   /* ---------- Discover local: "Find your people" guide (Guy, 18 Dec) ----------

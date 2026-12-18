@@ -2,7 +2,7 @@
 // Pages, manifest and icons: network first (so updates show straight away), cache as fallback.
 // Data (.json): network first too, so map and placement updates show straight away.
 // Other same-origin files: cache first.
-const CACHE = 'mvt-v31';
+const CACHE = 'mvt-v32';
 const SHELL = ['./', 'index.html', 'assets/css/styles.css?v=27', 'assets/js/data.js?v=27', 'assets/js/ads.js?v=27', 'assets/js/app.js?v=27', 'assets/img/logo.png', 'assets/img/logo-white.png', 'assets/img/hills.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
