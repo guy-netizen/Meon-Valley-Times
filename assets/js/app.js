@@ -118,6 +118,7 @@ const ADS = window.MVT_ADS;
 const pad = n => String(n).padStart(2, '0');
 const TODAY_S = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(TODAY.getDate())}`;
 let usedAdv = new Set();
+let topAd = ''; // the header banner (HOME-TOP-SLB), set by home() and drawn above the masthead
 const preview = () => document.documentElement.classList.contains('inv');
 /* Placement visualiser (visualiser.html loads the site with ?viz): conditional positions are always drawn,
    so a prospect can see where they sit, and prompts that would cover the page stay hidden. */
@@ -185,8 +186,9 @@ function home() {
   const good = [...inTheme('good-news')].sort((x, y) => !!y.photo - !!x.photo).slice(0, 4);
   const nost = inTheme('nostalgia');
   const areaChips = areas.map(x => `<div class="area"><h3>${esc(x.name)}</h3><p>${x.villages.map(v => `<a href="${vLink(v)}">${esc(v)}</a>`).join('')}</p></div>`).join('');
+  topAd = slot('HOME-TOP-SLB'); // header banner: drawn above the masthead by render()
   return `
-  <div class="wrap">${slot('HOME-TOP-SLB')}
+  <div class="wrap">
     <section class="w-top" aria-label="Latest news">
       <div class="w-lead">
         <article class="lead">${lead.photo ? `<a href="${link(lead)}" tabindex="-1" aria-hidden="true">${pic(lead)}</a>` : ''}${kicker(lead)}<a href="${link(lead)}"><h2 class="hl">${esc(lead.title)}</h2></a><p class="ex">${esc(lead.excerpt)}</p><div class="meta"><time>${when(lead)}</time>${saveBtn(lead)}</div></article>
@@ -1256,7 +1258,7 @@ function render() {
   if (ANCHORS.includes(h)) { if (!main.innerHTML) main.innerHTML = home(); $('#newsletter').hidden = false; document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); return; }
   // A link to a section on the page being read scrolls to it rather than changing page.
   const onPage = h && main.innerHTML && document.getElementById(h); if (onPage && main.contains(onPage) && onPage.matches('section[id]')) { onPage.scrollIntoView({ behavior: 'smooth' }); return; }
-  let html; usedAdv = new Set();
+  let html; usedAdv = new Set(); topAd = '';
   if (h === 'home') html = home();
   else if (h === 'news') html = newsView();
   else if (h === 'villages') html = villagesView();
@@ -1290,6 +1292,7 @@ function render() {
   else html = home();
   // Launched seasonal campaigns are highlighted on the page that hosts them.
   if (!h.startsWith('c-') && h !== 'home' && h !== 'local-life') { const cs = campStrip(h); if (cs) html = html.replace(/<\/header>/, '</header>' + cs.replace('camp-strip', 'camp-strip in-page')); }
+  $('#topAd').innerHTML = topAd;
   main.innerHTML = html;
   initMaps();
   dirInit();
