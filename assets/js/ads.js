@@ -66,7 +66,7 @@ window.MVT_ADS = (() => {
   const add = (id, o) => placements.push({ id, type: 'rotating', house: null, ...o });
 
   // Homepage
-  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Below the main navigation, above the lead story', format: 'super-leaderboard', type: 'exclusive' });
+  add('HOME-TOP-SLB', { name: 'Homepage premium leaderboard', page: 'Home', section: 'home', position: 'Top of the homepage, above the Meon Valley Times masthead', format: 'super-leaderboard', type: 'exclusive' });
   add('HOME-RAIL-MREC-1', { name: 'Homepage sidebar rectangle', page: 'Home', section: 'home', position: 'Right-hand column, between News in brief and Most read', format: 'mrec' });
   add('HOME-MID-LB', { name: 'Homepage mid-page banner', page: 'Home', section: 'home', position: 'Between the news and the Local life and community sections', format: 'leaderboard' });
   add('HOME-RAIL-MREC-2', { name: 'Homepage lower sidebar rectangle', page: 'Home', section: 'home', position: 'Beside Discover local businesses, lower down the page', format: 'mrec', house: 'newsletter' });
@@ -188,7 +188,7 @@ window.MVT_ADS = (() => {
 
   const house = {
     newsletter: { head: 'Local news, straight to your inbox', sub: 'Our free weekly newsletter arrives every Friday.', cta: 'Subscribe free', href: '#newsletter' },
-    listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: '#add-business' },
+    listing: { head: 'Add your business for free', sub: 'Help local people find you in Discover local.', cta: 'Add your business', href: 'https://tally.so/r/xVdEeE?source=our-villages' },
     app: { head: 'Get the Meon Valley Times app', sub: 'Free. Local news one tap from your home screen, with stories saved to read offline.', cta: 'Get the app', href: '#app', install: true },
     contribute: { head: 'Got a story?', sub: 'Tell us what’s happening in your village. We read everything.', cta: 'Contact the newsdesk', href: 'mailto:newsdesk@meonvalleytimes.co.uk' },
   };

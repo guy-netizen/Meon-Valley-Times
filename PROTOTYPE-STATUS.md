@@ -6,6 +6,8 @@ On the site itself, sample content is marked "Illustrative sample" where it coul
 ## Works now, in the browser
 - **Navigation and pages:** every section, village, Local life theme, guide, campaign, Meon Moments, About us and the four Work with us pages (`#work-with-us`, `#advertise`, `#partnerships`, `#community-projects`).
 - **Discover local directory:** search, business type, village, sort and clear. The filtering runs in the browser over the sample listings.
+- **Community groups directory (18 Dec):** second tab in Discover local (#community-groups) with its own search, type of group, village and sort, plus "A guide to community groups" in the guides row and a Community groups section on village pages. Listings are 12 samples in MVT.groups (data.js), shaped like the Hub's Community groups tab. "Add your community group" links go to the live Tally form https://tally.so/r/Eq1Mjr (source tags: directory-header, discover-local, discover-local-empty, menu), which feeds the Hub tab "Community group submissions (Tally)". Free listings only: never businesses, opportunities or marketing lists.
+- **Discover local refinements (18 Dec):** "Add your business" button beside the business directory heading (Tally xVdEeE, source directory-header). The fifth guide is now "Find your people" (#find-your-people), an editorial page with six sections driven by MVT.findPeople in data.js: section text, links (directory deep links such as #community-groups/charity), featured stories and extra entries. Sample entries show in development view only. No ad slots on the new page. Guy 18 Dec: charities sit in Community groups (Foodbank moved to GRP-0013); the business type "Charity shops" stays for charities with a public trading activity. Discover local intro now covers businesses and community groups.
 - **Latest news (`#s-news`):** lists the newest stories from every news category, so it needs no separate tagging. Its placements (`NEWS-NEWS-*`) now appear like those on any other section.
 - **Coverage map (About us, Our villages):** draws ONS parish boundaries and village labels from `assets/data/meon-map.json`.
 - **"See your business on our website" (`visualiser.html`):**
@@ -20,7 +22,6 @@ Decision (Guy, 10 December): the prototype is for reviewing and demonstrating th
 - **Forms** are front-end demonstrations. In the code they post to Netlify Forms, which is switched off. There are five:
   - contact Andrea (`work-enquiry`)
   - reader contributions and moments (`reader-contribution`)
-  - add your business (`business-listing`)
   - newsletter sign-up (`newsletter-signup`)
   - the partnership finder enquiry, on the separate work-with-us site
 - **Because form detection is off,** every form tells the person it couldn't send and offers an email address instead. None of them claims a submission was received when it wasn't.

@@ -102,7 +102,6 @@ window.MVT = (() => {
     { name: 'The Corner Bakehouse', line: 'Sourdough and pastries since 1976', cat: 'Food & drink', type: 'bakery', tags: 'bread sourdough cakes pastries', village: 'Swanmore', hours: 'Tue to Sat, 7am to 2pm', offer: '' },
     { name: 'The Drovers Arms', line: 'Village pub with rooms and a log fire', cat: 'Food & drink', type: 'pub', tags: 'pub food rooms accommodation quiz', village: 'West Meon', hours: 'Daily, 12 to 11pm', offer: 'Quiz night every Thursday' },
     { name: 'Meon Garden Centre', line: 'Plants, logs and Christmas trees', cat: 'Home', type: 'garden-centre', tags: 'plants gardening logs firewood christmas trees', village: 'West Meon', hours: 'Daily, 9am to 5pm', offer: 'Trees delivered free locally' },
-    { name: 'Meon Valley Foodbank', line: 'Food parcels and support for local families', cat: 'Charity', type: 'charity', tags: 'food parcels donations volunteering support', village: "Bishop's Waltham", area: 'valley', hours: 'Tue and Fri, 10am to 12pm', offer: 'Donation points in 6 villages', charity: true },
     { name: 'Kingfisher Plumbing and Heating', line: 'Boilers, bathrooms and emergency call-outs', cat: 'Home', type: 'plumber', tags: 'plumbing heating boiler servicing bathrooms leaks', village: 'Soberton', area: 'valley', hours: 'Mon to Sat, 8am to 6pm', offer: '' },
     { name: 'Brightwire Electrical', line: 'Rewiring, EV chargers and safety checks', cat: 'Home', type: 'electrician', tags: 'electrics rewiring ev charger lighting fuse board', village: 'Denmead', area: 'valley', hours: 'Mon to Fri, 8am to 5pm', offer: '' },
     { name: 'The Old Forge Café', line: 'Breakfasts, light lunches and homemade cakes', cat: 'Food & drink', type: 'cafe', tags: 'coffee tea breakfast lunch cakes', village: 'Hambledon', hours: 'Tue to Sun, 8.30am to 4pm', offer: '' },
@@ -118,8 +117,71 @@ window.MVT = (() => {
     { id: 'florist', name: 'Florists', one: 'florist', guide: 'shopping' }, { id: 'accountant', name: 'Accountants', one: 'accountant', guide: 'shopping' }, { id: 'garage', name: 'Garages', one: 'garage', guide: 'shopping' },
     { id: 'hairdresser', name: 'Hairdressers', one: 'hairdresser', guide: 'shopping' }, { id: 'shop', name: 'Shops', one: 'shop', guide: 'shopping' },
     { id: 'vet', name: 'Veterinary practices', one: 'vet', guide: 'health' }, { id: 'fitness', name: 'Fitness', one: 'gym', guide: 'health' },
-    { id: 'charity', name: 'Charities and community groups', one: 'charity', guide: '' },
+    { id: 'charity', name: 'Charity shops', one: 'charity shop', guide: 'shopping' },
   ];
+
+  /* ---------- Discover local: community groups (Guy, 18 Dec) ----------
+     Free listings for clubs, societies and voluntary groups, kept separate from the business directory.
+     Each listing mirrors a row of the Hub's "Community groups" tab: only approved, published groups appear.
+     Fields: id (GRP-####), name, cat (groupCats id), cat2 (optional second type), welcome (new members: 'yes', 'contact' or 'no'), village (one of the 21 villages), area 'valley' when it serves
+     the wider valley, desc, who (who it's for), meets (where and when), cost, web, facebook, instagram, email, phone, photo.
+     Any field can be left out; the card only shows what has been provided. All entries below are samples. */
+  const groupCats = [
+    { id: 'sport', name: 'Sports and fitness' }, { id: 'arts', name: 'Arts, crafts and creativity' }, { id: 'music', name: 'Music and performing arts' },
+    { id: 'young', name: 'Children and young people' }, { id: 'social', name: 'Social and friendship groups' }, { id: 'charity', name: 'Charities and volunteering' },
+    { id: 'nature', name: 'Environment and nature' }, { id: 'health', name: 'Health and wellbeing' }, { id: 'faith', name: 'Faith and worship' },
+    { id: 'history', name: 'History and heritage' }, { id: 'hobbies', name: 'Hobbies and special interests' }, { id: 'residents', name: "Community and residents' groups" },
+    { id: 'other', name: 'Other' },
+  ];
+  const groups = [
+    { id: 'GRP-0001', name: 'Meon Valley Walkers', cat: 'sport', village: 'West Meon', area: 'valley', desc: 'Friendly guided walks of four to eight miles on the South Downs Way and the Meon Valley Trail.', who: 'Adults of all ages with a reasonable level of fitness', meets: 'Saturdays at 9.30am, starting points vary', cost: 'Free', tags: 'walking rambling hiking countryside', cat2: 'health', welcome: 'yes', sample: true },
+    { id: 'GRP-0002', name: "Bishop's Waltham Community Choir", cat: 'music', village: "Bishop's Waltham", desc: 'A welcoming choir singing everything from folk to pop. No auditions and no need to read music.', who: 'Anyone who enjoys singing', meets: "Tuesdays, 7.30 to 9pm, St Peter's church hall", cost: '£5 a session', tags: 'singing choir songs', welcome: 'yes', sample: true },
+    { id: 'GRP-0003', name: 'Wickham Youth Football Club', cat: 'young', village: 'Wickham', desc: 'Grassroots football with teams from under-7s to under-16s, run by volunteer coaches.', who: 'Boys and girls aged 6 to 16', meets: 'Saturday mornings, Wickham recreation ground', cost: 'Termly subscription', tags: 'football soccer kids juniors sport', cat2: 'sport', welcome: 'contact', sample: true },
+    { id: 'GRP-0004', name: 'Droxford Village Craft Circle', cat: 'arts', village: 'Droxford', desc: 'Knitting, sewing and crafting over tea and cake. Bring your own project or learn something new.', who: 'Adults, beginners welcome', meets: 'Second Wednesday of the month, 2 to 4pm, village hall', cost: '£2 towards refreshments', tags: 'knitting sewing quilting crafts', cat2: 'social', welcome: 'yes', sample: true },
+    { id: 'GRP-0005', name: 'Hambledon Local History Society', cat: 'history', village: 'Hambledon', desc: 'Talks, research and walks exploring the history of Hambledon and the surrounding parishes.', who: 'Anyone interested in local history', meets: 'Monthly talks, September to May', cost: 'Annual membership, visitors welcome', tags: 'history heritage archive talks', welcome: 'yes', sample: true },
+    { id: 'GRP-0006', name: 'Friends of the River Meon', cat: 'nature', village: 'Soberton', area: 'valley', desc: 'Volunteers caring for the chalk stream through litter picks, planting days and wildlife surveys.', who: 'Volunteers of all ages, under-16s with an adult', meets: 'Monthly work parties at different sites along the river', cost: 'Free', tags: 'river conservation wildlife volunteering chalk stream', cat2: 'charity', welcome: 'yes', sample: true },
+    { id: 'GRP-0007', name: 'Swanmore Lunch Club', cat: 'social', village: 'Swanmore', desc: 'A hot two-course lunch and good company for older residents, with transport available on request.', who: 'Older residents and anyone living alone', meets: 'Thursdays at 12.30pm, Swanmore village hall', cost: '£6 including lunch', tags: 'lunch older people companionship loneliness', cat2: 'charity', welcome: 'yes', sample: true },
+    { id: 'GRP-0008', name: 'Denmead Bowls Club', cat: 'sport', village: 'Denmead', desc: 'Outdoor flat green bowls in summer and short mat bowls through the winter. Free taster sessions.', who: 'All ages and abilities', meets: 'Daily in season, club nights Wednesday and Friday', cost: 'Annual membership', tags: 'bowls lawn bowls', welcome: 'yes', sample: true },
+    { id: 'GRP-0009', name: 'Upper Meon Gardening Club', cat: 'hobbies', village: 'East Meon', desc: 'Talks, plant swaps, garden visits and an annual summer show.', who: 'Gardeners of every level', meets: 'Third Thursday of the month, 7.30pm, East Meon village hall', cost: 'Annual membership', tags: 'gardening plants horticulture flower show', welcome: 'yes', sample: true },
+    { id: 'GRP-0010', name: 'Waltham Chase Residents Association', cat: 'residents', village: 'Waltham Chase', desc: 'Representing residents on local issues and organising community events through the year.', who: 'Residents of Waltham Chase', meets: 'Open meetings every quarter', cost: 'Free', tags: 'residents association neighbourhood planning', welcome: 'yes', sample: true },
+    { id: 'GRP-0011', name: 'Meon Valley Carers Café', cat: 'health', village: 'Wickham', area: 'valley', desc: 'An informal drop-in where unpaid carers can relax, share experiences and find support.', who: 'Unpaid carers and the people they care for', meets: 'First Monday of the month, 10am to 12pm', cost: 'Free', tags: 'carers support wellbeing dementia', cat2: 'social', welcome: 'yes', sample: true },
+    { id: 'GRP-0012', name: 'Botley Players', cat: 'music', village: 'Botley', desc: 'Amateur dramatics group staging a spring play and a family pantomime each year.', who: 'Actors, backstage crew and helpers aged 14 and over', meets: 'Rehearsals on Monday and Thursday evenings', cost: 'Annual membership', tags: 'drama theatre panto pantomime acting', welcome: 'contact', sample: true },
+    { id: 'GRP-0013', name: 'Meon Valley Foodbank', cat: 'charity', village: "Bishop's Waltham", area: 'valley', desc: 'Food parcels and support for local families, with donation points in six villages.', meets: 'Tuesdays and Fridays, 10am to 12pm', cost: 'Free', tags: 'food parcels donations volunteering support', welcome: 'contact', sample: true },
+  ];
+
+  /* ---------- Discover local: "Find your people" guide (Guy, 18 Dec) ----------
+     An editorial page, separate from the community groups directory, that Marie develops over time.
+     Content lives here as plain entries so it can be updated without changing the page code:
+     - sections: the six themes, each with an introduction and calls to action. A link can open the
+       directory already filtered, e.g. '#community-groups/charity' (any groupCats id).
+     - stories: ids of published articles to feature in that section.
+     - items: extra entries Marie adds (opportunities, profiles, projects). Each needs a title, a summary
+       and a link. Anything marked sample: true is prototype content, shown in development view only.
+     On the rebuilt site the same fields become a page and a content collection in the CMS. */
+  const findPeople = {
+    name: 'Find your people',
+    desc: 'Discover new interests, meet local people, volunteer and get more involved in life across the Meon Valley.',
+    intro: 'Clubs, volunteers, neighbours and newcomers all help make the Meon Valley a good place to live. Whether you have an hour a month or want to try something completely new, here are some ways to get involved.',
+    img: 'village', alt: 'Neighbours chatting over a garden gate in a flint-cottage village lane',
+    sections: [
+      { id: 'give-time', title: 'Give a little time', intro: 'Local charities, environmental groups and community organisations rely on volunteers. Even a couple of hours can make a real difference.',
+        links: [['Find a volunteering opportunity', '#community-groups/charity'], ['Environment and nature groups', '#community-groups/nature']], stories: ['droxford-wildlife'] },
+      { id: 'try-new', title: 'Try something new', intro: 'From choirs and drama groups to walking, crafts and sport, there are clubs across the valley for every age and ability.',
+        links: [['Hobbies and special interests', '#community-groups/hobbies'], ['Music and performing arts', '#community-groups/music'], ['Sports and fitness', '#community-groups/sport']], stories: ['bw-clubhouse'] },
+      { id: 'connections', title: 'Make new connections', intro: 'New to the area, or simply want to meet more people? Social clubs, lunch clubs and local events are a friendly place to start.',
+        links: [['Social and friendship groups', '#community-groups/social'], ["See what's on", '#whats-on']] },
+      { id: 'difference', title: 'Make a difference', intro: 'Fundraising, community projects and local causes all need people to give their time, ideas or support.',
+        links: [['Charities and volunteering', '#community-groups/charity'], ['Community and residents\u2019 groups', '#community-groups/residents']], stories: ['drone-calendar'] },
+      { id: 'people', title: 'Meet the people behind our community', intro: 'Stories about the volunteers, organisers and groups who make things happen in our villages.',
+        links: [['Read more good news', '#t-good-news']] },
+      { id: 'village-life', title: 'Get involved in village life', intro: 'Share your news, tell us about your group or help us shape our monthly Village in focus feature.',
+        links: [['Village in focus', '#village-in-focus'], ['Our villages', '#villages']], share: true },
+    ],
+    items: [
+      { section: 'people', title: 'Example: a profile of a local volunteer', summary: 'How a profile would appear here once Marie has written and published it.', href: '#t-good-news', sample: true },
+      { section: 'give-time', title: 'Example: a volunteering opportunity', summary: 'Opportunities are added only once the organisation has confirmed the details.', href: '#community-groups/charity', sample: true },
+    ],
+  };
 
   // Photo-real illustrative images generated with AI for the prototype (assets/img/photos).
   const photos = {
@@ -305,7 +367,7 @@ window.MVT = (() => {
       { id: 'basic', name: 'Basic business listing', monthly: null, annual: null, priceLabel: 'Free', tag: 'Start here',
         who: 'Any local business, sole trader or home-based business',
         inc: ['Business name, category and short description', 'Contact details, website and social links', 'Opening hours and areas served', 'Your logo or photograph', 'Checked by our team before publication'],
-        cta: { label: 'Add your business for free', href: '#add-business' } },
+        cta: { label: 'Add your business for free', href: 'https://tally.so/r/xVdEeE?source=packages' } },
       { id: 'enhanced', name: 'Enhanced business profile', monthly: 12, annual: 120,
         who: 'Businesses that want to stand out in Discover local',
         inc: ['Everything in the basic listing', 'Longer description and photo gallery', 'Featured offers and news on your profile', 'Higher placement in your category'] },
@@ -392,5 +454,5 @@ window.MVT = (() => {
         title: 'To the driver who stopped', text: 'When my car broke down in the rain on the Hambledon road, you stopped, lent me your phone and waited with me for the recovery van. You didn&rsquo;t have to. Thank you.', from: 'Mark, Denmead', example: true },
     ],
   };
-  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes };
+  return { SITE, sections, areas, villages, slug, articles, events, partners, commercial, themes, initiatives, vifSchedule, lens, competition, campaigns, guides, tools, contacts, villageGeo, sampleBody: body, moments, bizTypes, groupCats, groups, findPeople };
 })();
