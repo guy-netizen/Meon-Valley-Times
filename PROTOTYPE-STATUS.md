@@ -10,10 +10,13 @@ On the site itself, sample content is marked "Illustrative sample" where it coul
 - **Discover local refinements (18 Dec):** "Add your business" button beside the business directory heading (Tally xVdEeE, source directory-header). The fifth guide is now "Find your people" (#find-your-people), an editorial page with six sections driven by MVT.findPeople in data.js: section text, links (directory deep links such as #community-groups/charity), featured stories and extra entries. Sample entries show in development view only. No ad slots on the new page. Guy 18 Dec: charities sit in Community groups (Foodbank moved to GRP-0013); the business type "Charity shops" stays for charities with a public trading activity. Discover local intro now covers businesses and community groups.
 - **Latest news (`#s-news`):** lists the newest stories from every news category, so it needs no separate tagging. Its placements (`NEWS-NEWS-*`) now appear like those on any other section.
 - **Coverage map (About us, Our villages):** draws ONS parish boundaries and village labels from `assets/data/meon-map.json`.
-- **"See your business on our website" (`visualiser.html`):**
-  - shows all 267 placements on the real pages at desktop and mobile width, with measured sizes;
-  - lets a business try its own branding, which stays in its browser;
-  - downloads the inventory as a CSV.
+- **"See your business on our website" (`visualiser.html`, for prospective advertisers):**
+  - seven plain-English opportunities (front page, village pages, news and sections, guide sponsorship, Meon Moments, seasonal campaigns and initiatives, enhanced profiles), each with a village, section, guide or campaign to choose where it applies;
+  - a ready-made example on the real pages, in a browser window and in a phone; one preview at a time with a Desktop / Mobile switch on smaller screens;
+  - "Try it with your business" (name, logo, photo, message, colour; more options folded away), which stays in the visitor's browser;
+  - "Enquire about this opportunity" opens the enquiry form (`#enquire`) with the chosen opportunity filled in and sent as the `interest` field.
+- **Placement visualiser, internal (`placements.html`):** all 267 placements with IDs, measured sizes, creative specifications and the CSV download, for the commercial team. Not linked from public pages. Both visualisers read `assets/js/ads.js` (the simple page's groupings are `showcase` there) and share `assets/js/viz-core.js`. On the production site this page needs real access control; the prototype site as a whole is password protected.
+- **Advertise with us (`#advertise-with-us`):** renamed from "Work with us" on 18 Dec. `#work-with-us`, `work-with-us.html` and `/work-with-us` still open it; the `work-with-us` source tags and the `work-enquiry` form name are unchanged.
 - **Saved stories, choosing a village, share links, Copy link and Get the app (installable).** These use the browser's own storage and features.
 - **Advertising rules:** dates, rotation, one advertiser per page, no advertising on sensitive stories, and house promotions when a position is unsold. These all run from `assets/js/ads.js`.
 
